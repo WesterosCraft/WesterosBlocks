@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "westerosblocks:block/wood/spruce/all",
-    "side": "westerosblocks:block/wood/spruce/all",
-    "bottom": "westerosblocks:block/wood/spruce/all"
-  }
-}
