@@ -13,6 +13,11 @@ import com.westerosblocks.WesterosBlocks;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
+/**
+ * Exporter for {@code particle} emitter blocks. Builds model JSON by hand (Gson) because the
+ * emitter uses a custom 4x4x4 element not expressible via a vanilla {@code Model} template;
+ * the JSON is still emitted through {@code generator.modelCollector} (the idiomatic sink).
+ */
 public class ParticleEmitterExporter extends BaseBlockExporter {
 
     public static void registerCustomParticleEmitterBlock(BlockStateModelGenerator generator, Block block, BlockDefinition definition) {
@@ -25,8 +30,7 @@ public class ParticleEmitterExporter extends BaseBlockExporter {
         generator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(block, modelId));
 
         if (definition.hasCustomItemTexture()) {
-            String blockName = getBlockName(block);
-            Identifier itemTextureId = Identifier.of("westerosblocks", "item/" + blockName);
+            Identifier itemTextureId = WesterosBlocks.id("item/" + getBlockName(block));
             registerSimpleItemModel(generator, block, itemTextureId);
         } else if (definition.hasItemTexture()) {
             Identifier itemTextureId = createBlockIdentifier(definition.getItemTexture());

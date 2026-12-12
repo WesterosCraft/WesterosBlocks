@@ -4,7 +4,10 @@ import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
+import net.minecraft.block.Waterloggable;
 import net.minecraft.entity.ai.pathing.NavigationType;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.fluid.Fluid;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.Item;
@@ -28,7 +31,7 @@ import java.util.List;
 
 import com.westerosblocks.data.BlockDefinition;
 
-public class WCLayerBlock extends Block implements WCBlockDef {
+public class WCLayerBlock extends Block implements WCBlockDef, Waterloggable {
     protected BlockDefinition def;
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
     public static final IntProperty LAYERS = Properties.LAYERS;
@@ -48,9 +51,11 @@ public class WCLayerBlock extends Block implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            // TODO: Add getLayerCount() and isSoftLayer() to BlockDefinition
-            int layerCount = 8; // default value
-            boolean softLayer = false; // default value
+            // layerCount stays at 8, matching the 1.18.2 source (which also hardcoded it).
+            // softLayer is read from the definition so plants/snow can sink into soft layers
+            // (consumed by WCPlantBlock when placed on top of a layer block).
+            int layerCount = 8;
+            boolean softLayer = definition.isSoftLayer();
 
             // Apply custom block vision settings for layers
             AbstractBlock.Settings settings = definition.makeSettings()
@@ -126,6 +131,18 @@ public class WCLayerBlock extends Block implements WCBlockDef {
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+    }
+
+    // A full layer block (LAYERS == layerCount) is a solid cube and cannot hold water;
+    // only partial layers waterlog. Mirrors the 1.18.2 placeLiquid/canPlaceLiquid guards.
+    @Override
+    public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+        return state.get(LAYERS) < layerCount && Waterloggable.super.canFillWithFluid(player, world, pos, state, fluid);
+    }
+
+    @Override
+    public boolean tryFillWithFluid(WorldAccess world, BlockPos pos, BlockState state, FluidState fluidState) {
+        return state.get(LAYERS) < layerCount && Waterloggable.super.tryFillWithFluid(world, pos, state, fluidState);
     }
 
     @Override

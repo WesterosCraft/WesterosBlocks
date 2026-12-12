@@ -1,16 +1,20 @@
 package com.westerosblocks.data;
 
 import com.google.gson.annotations.SerializedName;
+import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.MapColor;
 import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.util.shape.VoxelShapes;
 
 import java.util.*;
 import java.util.function.UnaryOperator;
 
 /**
- * Represents a block definition loaded from JSON files in definitions/block_definitions directory.
+ * Represents a block definition loaded from the "blocks" section of definitions/WesterosBlocks.json.
  * These definitions are used to automatically register blocks with their properties.
  */
 public class BlockDefinition {
@@ -73,6 +77,14 @@ public class BlockDefinition {
      */
     @SerializedName("colorMults")
     private List<String> colorMults;
+
+    /**
+     * Map color used by paper maps and minimap mods (Xaero, Dynmap). Name of a constant from
+     * {@link net.minecraft.block.MapColor} (e.g. "STONE_GRAY", "OAK_TAN"). Optional — if omitted,
+     * a sensible color is derived from {@link #soundGroup}.
+     */
+    @SerializedName("mapColor")
+    String mapColor;
 
     /**
      * Custom texture path for item form (overrides default block texture)
@@ -142,12 +154,6 @@ public class BlockDefinition {
      */
     @SerializedName("noCollision")
     private Boolean noCollision;
-
-    /**
-     * Block should have XZ random offset (like plants)
-     */
-    @SerializedName("doOffsetXZ")
-    private Boolean doOffsetXZ;
 
     /**
      * What block material to connect to (e.g., "material" for webs)
@@ -364,6 +370,36 @@ public class BlockDefinition {
                 return null;
             }
             return randomTextures.get(index);
+        }
+
+        @FunctionalInterface
+        public interface TextureSetVisitor {
+            /**
+             * @param setIdx 0-based texture set index
+             * @param set    the texture set, or {@code null} for the synthetic
+             *               single iteration performed when a custom-model state
+             *               has no texture sets defined
+             */
+            void visit(int setIdx, RandomTextureVariant set);
+        }
+
+        /**
+         * Iterates every texture set in this state. For custom-model states with
+         * no texture sets, performs exactly one iteration with {@code set=null}
+         * so callers can still emit a model reference. Non-custom states with no
+         * texture sets iterate zero times.
+         */
+        public void forEachTextureSet(TextureSetVisitor visitor) {
+            int count = getRandomTextureSetCount();
+            if (count == 0) {
+                if (isCustomModel()) {
+                    visitor.visit(0, null);
+                }
+                return;
+            }
+            for (int i = 0; i < count; i++) {
+                visitor.visit(i, randomTextures.get(i));
+            }
         }
 
         public String getTextureByIndex(int index) {
@@ -943,7 +979,7 @@ public class BlockDefinition {
     }
 
     public boolean isLegacyModel() {
-        return isLegacyModel != null && !isLegacyModel.isEmpty();
+        return options != null && Boolean.TRUE.equals(options.getLegacyModel());
     }
 
     public String getLegacyModel() {
@@ -1010,6 +1046,19 @@ public class BlockDefinition {
         return collisionBoxes != null && !collisionBoxes.isEmpty();
     }
 
+    // Ports 1.18.2 makeCollisionBoxShape(): union of collisionBoxes (0..1 coords),
+    // defaulting to a full cube when none are defined.
+    public VoxelShape makeCollisionBoxShape() {
+        if (collisionBoxes == null || collisionBoxes.isEmpty()) {
+            return VoxelShapes.fullCube();
+        }
+        VoxelShape s = VoxelShapes.empty();
+        for (BoundingBox b : collisionBoxes) {
+            s = VoxelShapes.union(s, VoxelShapes.cuboid(b.xMin, b.yMin, b.zMin, b.xMax, b.yMax, b.zMax));
+        }
+        return s;
+    }
+
     public String getRenderLayer() {
         return renderLayer;
     }
@@ -1026,12 +1075,12 @@ public class BlockDefinition {
         return options != null && Boolean.TRUE.equals(options.getLayerSensitive());
     }
 
-    public boolean hasNoCollision() {
-        return Boolean.TRUE.equals(noCollision);
+    public boolean isSoftLayer() {
+        return options != null && Boolean.TRUE.equals(options.getSoftLayer());
     }
 
-    public boolean isDoOffsetXZ() {
-        return Boolean.TRUE.equals(doOffsetXZ);
+    public boolean hasNoCollision() {
+        return Boolean.TRUE.equals(noCollision);
     }
 
     public List<RandomTextureVariant> getRandomTextures() {
@@ -1071,6 +1120,10 @@ public class BlockDefinition {
 
     public boolean isAllowUnsupported() {
         return options != null && Boolean.TRUE.equals(options.getAllowUnsupported());
+    }
+
+    public boolean isMountedSlabDefaultTop() {
+        return options != null && "top".equalsIgnoreCase(options.getMountedSlabDefault());
     }
 
     public boolean isAllowHalfBreak() {
@@ -1137,6 +1190,42 @@ public class BlockDefinition {
         return luminance != null ? luminance : 0;
     }
 
+    public boolean hasPerStateLuminance() {
+        if (states == null) return false;
+        for (StateVariant sv : states) {
+            if (sv.luminance != null) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Overrides the settings luminance function with one that reads the
+     * per-state {@code luminance} field from {@link StateVariant}. Falls back
+     * to the top-level luminance when a state has none. If no state defines
+     * a luminance, the settings are returned unchanged so the top-level value
+     * already applied by {@link #makeSettings()} remains in effect.
+     */
+    public AbstractBlock.Settings applyStateLuminance(
+            AbstractBlock.Settings settings,
+            ModProperties.StateProperty stateProperty) {
+        if (!hasPerStateLuminance() || stateProperty == null || states == null) {
+            return settings;
+        }
+        int fallback = getLuminance();
+        Map<String, Integer> byState = new HashMap<>();
+        for (StateVariant sv : states) {
+            int lum = sv.luminance != null ? sv.luminance : fallback;
+            byState.put(sv.getStateID(), lum);
+        }
+        return settings.luminance(state -> {
+            if (state.contains(stateProperty)) {
+                Integer v = byState.get(state.get(stateProperty));
+                if (v != null) return v;
+            }
+            return fallback;
+        });
+    }
+
     public boolean hasCustomModel() {
         return Boolean.TRUE.equals(isCustomModel);
     }
@@ -1196,6 +1285,13 @@ public class BlockDefinition {
     public String getWallSize() {
         if (options != null && options.getWallSize() != null) {
             return options.getWallSize();
+        }
+        return "normal";
+    }
+
+    public String getWallModel() {
+        if (options != null && options.getWallModel() != null) {
+            return options.getWallModel();
         }
         return "normal";
     }
@@ -1429,6 +1525,148 @@ public class BlockDefinition {
         return SOUND_GROUP_MAP.getOrDefault(soundGroup.toLowerCase(), BlockSoundGroup.STONE);
     }
 
+    public String getMapColor() {
+        return mapColor;
+    }
+
+    public boolean hasMapColor() {
+        return mapColor != null && !mapColor.isEmpty();
+    }
+
+    private static final Map<String, MapColor> SOUND_GROUP_TO_MAP_COLOR = createSoundGroupMapColorMap();
+
+    private static Map<String, MapColor> createSoundGroupMapColorMap() {
+        Map<String, MapColor> map = new HashMap<>();
+        map.put("wood", MapColor.OAK_TAN);
+        map.put("bamboo", MapColor.OAK_TAN);
+        map.put("ladder", MapColor.OAK_TAN);
+        map.put("stone", MapColor.STONE_GRAY);
+        map.put("anvil", MapColor.STONE_GRAY);
+        map.put("gravel", MapColor.STONE_GRAY);
+        map.put("nether_bricks", MapColor.DARK_RED);
+        map.put("netherite", MapColor.BLACK);
+        map.put("metal", MapColor.IRON_GRAY);
+        map.put("lantern", MapColor.IRON_GRAY);
+        map.put("sand", MapColor.PALE_YELLOW);
+        map.put("powder", MapColor.PALE_YELLOW);
+        map.put("snow", MapColor.WHITE);
+        map.put("grass", MapColor.DIRT_BROWN);
+        map.put("plant", MapColor.DARK_GREEN);
+        map.put("cloth", MapColor.WHITE_GRAY);
+        map.put("wool", MapColor.WHITE_GRAY);
+        map.put("glass", MapColor.CLEAR);
+        map.put("slime", MapColor.PALE_GREEN);
+        return map;
+    }
+
+    /**
+     * Lookup table from MapColor name (our public JSON API) to the actual constant.
+     * <p>Direct field references — not reflection — because Loom remaps Yarn names
+     * (e.g. {@code MapColor.OAK_TAN}) to intermediary names (e.g. {@code field_16005})
+     * during build. Reflection by raw string fails on the production-remapped jar
+     * (server side), even though it works in dev. See: server boot logs reporting
+     * "Unknown mapColor 'OAK_TAN'" while dev/runDatagen reports none.
+     */
+    private static final Map<String, MapColor> NAMED_MAP_COLORS = createNamedMapColors();
+
+    private static Map<String, MapColor> createNamedMapColors() {
+        Map<String, MapColor> m = new HashMap<>();
+        m.put("CLEAR", MapColor.CLEAR);
+        m.put("PALE_GREEN", MapColor.PALE_GREEN);
+        m.put("PALE_YELLOW", MapColor.PALE_YELLOW);
+        m.put("WHITE_GRAY", MapColor.WHITE_GRAY);
+        m.put("BRIGHT_RED", MapColor.BRIGHT_RED);
+        m.put("PALE_PURPLE", MapColor.PALE_PURPLE);
+        m.put("IRON_GRAY", MapColor.IRON_GRAY);
+        m.put("DARK_GREEN", MapColor.DARK_GREEN);
+        m.put("WHITE", MapColor.WHITE);
+        m.put("LIGHT_BLUE_GRAY", MapColor.LIGHT_BLUE_GRAY);
+        m.put("DIRT_BROWN", MapColor.DIRT_BROWN);
+        m.put("STONE_GRAY", MapColor.STONE_GRAY);
+        m.put("WATER_BLUE", MapColor.WATER_BLUE);
+        m.put("OAK_TAN", MapColor.OAK_TAN);
+        m.put("OFF_WHITE", MapColor.OFF_WHITE);
+        m.put("ORANGE", MapColor.ORANGE);
+        m.put("MAGENTA", MapColor.MAGENTA);
+        m.put("LIGHT_BLUE", MapColor.LIGHT_BLUE);
+        m.put("YELLOW", MapColor.YELLOW);
+        m.put("LIME", MapColor.LIME);
+        m.put("PINK", MapColor.PINK);
+        m.put("GRAY", MapColor.GRAY);
+        m.put("LIGHT_GRAY", MapColor.LIGHT_GRAY);
+        m.put("CYAN", MapColor.CYAN);
+        m.put("PURPLE", MapColor.PURPLE);
+        m.put("BLUE", MapColor.BLUE);
+        m.put("BROWN", MapColor.BROWN);
+        m.put("GREEN", MapColor.GREEN);
+        m.put("RED", MapColor.RED);
+        m.put("BLACK", MapColor.BLACK);
+        m.put("GOLD", MapColor.GOLD);
+        m.put("DIAMOND_BLUE", MapColor.DIAMOND_BLUE);
+        m.put("LAPIS_BLUE", MapColor.LAPIS_BLUE);
+        m.put("EMERALD_GREEN", MapColor.EMERALD_GREEN);
+        m.put("SPRUCE_BROWN", MapColor.SPRUCE_BROWN);
+        m.put("DARK_RED", MapColor.DARK_RED);
+        m.put("TERRACOTTA_WHITE", MapColor.TERRACOTTA_WHITE);
+        m.put("TERRACOTTA_ORANGE", MapColor.TERRACOTTA_ORANGE);
+        m.put("TERRACOTTA_MAGENTA", MapColor.TERRACOTTA_MAGENTA);
+        m.put("TERRACOTTA_LIGHT_BLUE", MapColor.TERRACOTTA_LIGHT_BLUE);
+        m.put("TERRACOTTA_YELLOW", MapColor.TERRACOTTA_YELLOW);
+        m.put("TERRACOTTA_LIME", MapColor.TERRACOTTA_LIME);
+        m.put("TERRACOTTA_PINK", MapColor.TERRACOTTA_PINK);
+        m.put("TERRACOTTA_GRAY", MapColor.TERRACOTTA_GRAY);
+        m.put("TERRACOTTA_LIGHT_GRAY", MapColor.TERRACOTTA_LIGHT_GRAY);
+        m.put("TERRACOTTA_CYAN", MapColor.TERRACOTTA_CYAN);
+        m.put("TERRACOTTA_PURPLE", MapColor.TERRACOTTA_PURPLE);
+        m.put("TERRACOTTA_BLUE", MapColor.TERRACOTTA_BLUE);
+        m.put("TERRACOTTA_BROWN", MapColor.TERRACOTTA_BROWN);
+        m.put("TERRACOTTA_GREEN", MapColor.TERRACOTTA_GREEN);
+        m.put("TERRACOTTA_RED", MapColor.TERRACOTTA_RED);
+        m.put("TERRACOTTA_BLACK", MapColor.TERRACOTTA_BLACK);
+        m.put("DULL_RED", MapColor.DULL_RED);
+        m.put("DULL_PINK", MapColor.DULL_PINK);
+        m.put("DARK_CRIMSON", MapColor.DARK_CRIMSON);
+        m.put("TEAL", MapColor.TEAL);
+        m.put("DARK_AQUA", MapColor.DARK_AQUA);
+        m.put("DARK_DULL_PINK", MapColor.DARK_DULL_PINK);
+        m.put("BRIGHT_TEAL", MapColor.BRIGHT_TEAL);
+        m.put("DEEPSLATE_GRAY", MapColor.DEEPSLATE_GRAY);
+        m.put("RAW_IRON_PINK", MapColor.RAW_IRON_PINK);
+        m.put("LICHEN_GREEN", MapColor.LICHEN_GREEN);
+        return m;
+    }
+
+    /**
+     * Resolves a {@link MapColor} from a string name matching a constant on
+     * {@link MapColor} (e.g. "STONE_GRAY"). Case-insensitive. Returns null on miss.
+     */
+    private static MapColor resolveNamedMapColor(String name) {
+        if (name == null || name.isEmpty()) {
+            return null;
+        }
+        return NAMED_MAP_COLORS.get(name.toUpperCase(Locale.ROOT));
+    }
+
+    /**
+     * Resolves the effective {@link MapColor} for this definition. Checks the explicit
+     * {@code mapColor} field first, then falls back to a soundGroup-derived default.
+     * Returns null if no sensible color can be determined (caller should leave settings unchanged).
+     */
+    public MapColor resolveMapColor() {
+        if (hasMapColor()) {
+            MapColor named = resolveNamedMapColor(mapColor);
+            if (named != null) {
+                return named;
+            }
+            WesterosBlocks.LOGGER.warn("Unknown mapColor '{}' on block '{}' — using soundGroup fallback",
+                    mapColor, blockName);
+        }
+        if (soundGroup != null) {
+            return SOUND_GROUP_TO_MAP_COLOR.get(soundGroup.toLowerCase(Locale.ROOT));
+        }
+        return null;
+    }
+
     /**
      * Creates AbstractBlock.Settings from this block definition.
      * This is the primary method for creating block settings with default behavior.
@@ -1471,6 +1709,16 @@ public class BlockDefinition {
 
         // Apply sound group
         settings = settings.sounds(getBlockSoundGroup());
+
+        // Apply map color (used by paper maps + minimap mods like Xaero/Dynmap).
+        // Explicit mapColor wins; otherwise derive from soundGroup. Skip when copyFrom
+        // is set with no explicit override so we inherit the source block's color.
+        if (hasMapColor() || copyFrom == null) {
+            MapColor resolved = resolveMapColor();
+            if (resolved != null) {
+                settings = settings.mapColor(resolved);
+            }
+        }
 
         // Apply luminance (light level 0-15)
         int light = getLuminance();

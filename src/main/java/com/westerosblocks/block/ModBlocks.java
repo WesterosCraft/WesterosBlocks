@@ -16,6 +16,7 @@ import net.minecraft.util.Identifier;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,6 +34,7 @@ public class ModBlocks {
         Map.entry("slab", new WCSlabBlock.Factory()),
         Map.entry("fire", new WCFireBlock.Factory()),
         Map.entry("ladder", new WCLadderBlock.Factory()),
+        Map.entry("oriented_ladder", new WCOrientedLadderBlock.Factory()),
         Map.entry("vines", new WCVinesBlock.Factory()),
         Map.entry("pane", new WCPaneBlock.Factory()),
         Map.entry("fence", new WCFenceBlock.Factory()),
@@ -67,13 +69,11 @@ public class ModBlocks {
         Map.entry("mounted_slab", new WCMountedSlabBlock.Factory()),
         Map.entry("awning", new WCAwningBlock.Factory()),
         Map.entry("bigdoor", new WCBigDoorBlock.Factory()),
+        Map.entry("talldoor", new WCTallDoorBlock.Factory()),
         Map.entry("bunting", new WCBuntingBlock.Factory()),
-        Map.entry("balcony", new WCBalconyBlock.Factory())
+        Map.entry("balcony", new WCBalconyBlock.Factory()),
+        Map.entry("mounted_mirror", new WCMountedMirrorBlock.Factory())
     );
-
-    static {
-        registerBlocksFromDefinitions();
-    }
 
     private static void registerBlocksFromDefinitions() {
         try {
@@ -93,7 +93,7 @@ public class ModBlocks {
             for (BlockDefinition definition : registry.getAllDefinitions()) {
                 try {
                     // Skip test blocks in production (blocks in westeros_test_tab)
-                    if (!isDevelopment && "westeros_test_tab".equals(definition.getCreativeTab())) {
+                    if (!isDevelopment && WesterosCreativeModeTabs.isTestBlock(definition)) {
                         skippedCount++;
                         WesterosBlocks.LOGGER.debug("Skipped test block (production): {}", definition.getBlockName());
                         continue;
@@ -171,8 +171,11 @@ public class ModBlocks {
                 return;
             }
 
-            // Group blocks by creative tab
-            Map<String, List<Block>> blocksByTab = new HashMap<>();
+            // Group blocks by creative tab. LinkedHashMap preserves JSON declaration
+            // order so each tab lists blocks in the order their definitions were loaded
+            // (file-walk order, then JSON array order within each file) rather than
+            // alphabetically by label.
+            Map<String, List<Block>> blocksByTab = new LinkedHashMap<>();
 
             for (BlockDefinition definition : registry.getAllDefinitions()) {
                 String creativeTab = definition.getCreativeTab();
@@ -181,19 +184,18 @@ public class ModBlocks {
                 Block block = AUTO_REGISTERED_BLOCKS.get(blockName);
 
                 if (block != null && creativeTab != null && !creativeTab.isEmpty()) {
-                    blocksByTab.computeIfAbsent(creativeTab, k -> new ArrayList<>()).add(block);
+                    blocksByTab.computeIfAbsent(creativeTab, k -> new ArrayList<>())
+                               .add(block);
                 }
             }
 
-            // Register blocks to their creative tabs
             int totalRegistered = 0;
             for (Map.Entry<String, List<Block>> entry : blocksByTab.entrySet()) {
                 String tabName = entry.getKey();
                 List<Block> blocks = entry.getValue();
 
                 if (!blocks.isEmpty()) {
-                    Block[] blockArray = blocks.toArray(new Block[0]);
-                    WesterosCreativeModeTabs.addToTab(tabName, blockArray);
+                    WesterosCreativeModeTabs.addToTab(tabName, blocks.toArray(new Block[0]));
 
                     totalRegistered += blocks.size();
                     WesterosBlocks.LOGGER.info("Added {} blocks to creative tab '{}'", blocks.size(), tabName);
@@ -211,6 +213,10 @@ public class ModBlocks {
     public static void registerModBlocks() {
         WesterosBlocks.LOGGER.info("Registering Mod Blocks for " + WesterosBlocks.MOD_ID);
 
+        // Build and register all blocks from JSON definitions, then group them into
+        // creative tabs. Called explicitly (and in order) from WesterosBlocks.onInitialize()
+        // after the BlockDefinitionRegistry has been initialized — no static-init side effects.
+        registerBlocksFromDefinitions();
         registerAutoBlocksToCreativeTabs();
     }
 

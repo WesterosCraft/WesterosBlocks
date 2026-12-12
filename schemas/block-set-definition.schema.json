@@ -66,6 +66,14 @@
         "items": { "type": "string" }
       }
     },
+    "altRandomTextures": {
+      "type": "object",
+      "description": "Per-variant random texture sets (e.g. {'slab': [{'textures': ['all','directional1','all']}, ...]}). The variant picks randomly among the entries; used for CTM blocks like slate.",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/AltRandomTextureEntry" }
+      }
+    },
     "textures": {
       "type": "object",
       "description": "Texture map for variants. Keys: 'all', 'sides', 'bottom', 'top', 'north', 'south', 'east', 'west', 'arrow-slit', 'window-frame', 'cover', etc.",
@@ -229,6 +237,74 @@
       "type": "string",
       "pattern": "^#[0-9A-Fa-f]{6}$",
       "description": "Color multiplier (hex)"
+    },
+    "mapColor": {
+      "type": "string",
+      "description": "MapColor used by paper maps and minimap mods (Xaero, Dynmap). Name of a constant on net.minecraft.block.MapColor (case-insensitive). If omitted, derived from soundGroup.",
+      "enum": [
+        "CLEAR",
+        "PALE_GREEN",
+        "PALE_YELLOW",
+        "WHITE_GRAY",
+        "BRIGHT_RED",
+        "PALE_PURPLE",
+        "IRON_GRAY",
+        "DARK_GREEN",
+        "WHITE",
+        "LIGHT_BLUE_GRAY",
+        "DIRT_BROWN",
+        "STONE_GRAY",
+        "WATER_BLUE",
+        "OAK_TAN",
+        "OFF_WHITE",
+        "ORANGE",
+        "MAGENTA",
+        "LIGHT_BLUE",
+        "YELLOW",
+        "LIME",
+        "PINK",
+        "GRAY",
+        "LIGHT_GRAY",
+        "CYAN",
+        "PURPLE",
+        "BLUE",
+        "BROWN",
+        "GREEN",
+        "RED",
+        "BLACK",
+        "GOLD",
+        "DIAMOND_BLUE",
+        "LAPIS_BLUE",
+        "EMERALD_GREEN",
+        "SPRUCE_BROWN",
+        "DARK_RED",
+        "TERRACOTTA_WHITE",
+        "TERRACOTTA_ORANGE",
+        "TERRACOTTA_MAGENTA",
+        "TERRACOTTA_LIGHT_BLUE",
+        "TERRACOTTA_YELLOW",
+        "TERRACOTTA_LIME",
+        "TERRACOTTA_PINK",
+        "TERRACOTTA_GRAY",
+        "TERRACOTTA_LIGHT_GRAY",
+        "TERRACOTTA_CYAN",
+        "TERRACOTTA_PURPLE",
+        "TERRACOTTA_BLUE",
+        "TERRACOTTA_BROWN",
+        "TERRACOTTA_GREEN",
+        "TERRACOTTA_RED",
+        "TERRACOTTA_BLACK",
+        "DULL_RED",
+        "DULL_PINK",
+        "DARK_CRIMSON",
+        "TEAL",
+        "DARK_AQUA",
+        "DARK_DULL_PINK",
+        "BRIGHT_TEAL",
+        "DEEPSLATE_GRAY",
+        "RAW_IRON_PINK",
+        "LICHEN_GREEN"
+      ]
     }
   },
   "$defs": {
@@ -240,6 +316,24 @@
           "type": "object",
           "description": "Texture map that will be expanded based on variant requirements",
           "additionalProperties": { "type": "string" }
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "Selection weight"
+        }
+      },
+      "required": ["textures"]
+    },
+    "AltRandomTextureEntry": {
+      "type": "object",
+      "description": "Per-variant random texture entry. Textures are a positional list (same convention as altTextures), not a keyed map.",
+      "properties": {
+        "textures": {
+          "type": "array",
+          "description": "Positional texture list for the variant",
+          "items": { "type": "string" }
         },
         "weight": {
           "type": "integer",
@@ -279,6 +373,14 @@
             "items": { "type": "string" }
           }
         },
+        "altRandomTextures": {
+          "type": "object",
+          "description": "Per-variant random texture sets for this state",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/AltRandomTextureEntry" }
+          }
+        },
         "textures": {
           "type": "object",
           "description": "Texture map for this state",
@@ -298,7 +400,7 @@
       "properties": {
         "tool": {
           "type": "string",
-          "enum": ["pickaxe", "axe", "shovel", "hoe"],
+          "enum": ["pickaxe", "axe", "shovel", "hoe", "sword", "shears"],
           "description": "Tool type required"
         },
         "level": {
@@ -406,6 +508,11 @@
           "type": "string",
           "enum": ["normal", "short"],
           "description": "Wall height: 'normal' (16 blocks) or 'short' (13 blocks)"
+        },
+        "wallModel": {
+          "type": "string",
+          "enum": ["normal", "hedge"],
+          "description": "Model variant: 'normal' (solid wall) or 'hedge' (leafy crossing-plane geometry)"
         },
         "bedType": {
           "type": "string",

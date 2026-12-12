@@ -31,7 +31,6 @@ public class ModTextureKey {
     public static final TextureKey TEXTURE_16 = TextureKey.of("txt16");
     public static final TextureKey TEXTURE_17 = TextureKey.of("txt17");
     public static final TextureKey LADDER = TextureKey.of("ladder");
-    public static final TextureKey FLOWER_POT = TextureKey.of("flowerpot");
     public static final TextureKey FLOWERPOT = TextureKey.of("flowerpot");
     public static final TextureKey DIRT = TextureKey.of("dirt");
     public static final TextureKey PLANT = TextureKey.of("plant");
@@ -50,6 +49,7 @@ public class ModTextureKey {
     public static final TextureKey FAN = TextureKey.of("fan");
     public static final TextureKey TABLE = TextureKey.of("table");
     public static final TextureKey BENCH = TextureKey.of("bench");
+    public static final TextureKey MIDDLE = TextureKey.of("middle");
     public static final TextureKey ZERO = TextureKey.of("0");
 
     private static final TextureKey[] TXT_N_KEYS = new TextureKey[18];

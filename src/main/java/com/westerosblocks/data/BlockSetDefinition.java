@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Represents a block set definition loaded from JSON files in definitions/block_set_definitions directory.
+ * Represents a block set definition loaded from the "blockSets" section of definitions/WesterosBlocks.json.
  * Block sets define a base block with multiple variants (solid, stairs, slab, wall, fence, etc.)
  * that share common properties but may have variant-specific overrides.
  *
@@ -44,6 +44,16 @@ public class BlockSetDefinition {
     /** Alternative textures for specific variants (e.g., {"solid": ["tex1", "tex2", "tex3"]}) */
     @SerializedName("altTextures")
     private Map<String, List<String>> altTextures;
+
+    /**
+     * Alternative <em>random</em> textures for specific variants, e.g.
+     * {"slab": [{"textures": ["all", "directional1", "all"]}, ...]}. Each entry is a
+     * positional texture list (same convention as {@link #altTextures}) plus an optional
+     * weight; the variant picks randomly among them. Needed for CTM blocks like slate
+     * whose slab face cycles through several connected-texture tiles.
+     */
+    @SerializedName("altRandomTextures")
+    private Map<String, List<AltRandomTextureEntry>> altRandomTextures;
 
     /** Block hardness */
     @SerializedName("hardness")
@@ -89,6 +99,10 @@ public class BlockSetDefinition {
     @SerializedName("colorMult")
     private String colorMult;
 
+    /** Map color name (constant on net.minecraft.block.MapColor, e.g. "STONE_GRAY"). Optional override. */
+    @SerializedName("mapColor")
+    private String mapColor;
+
     /**
      * Texture map for variants.
      * Supports special keys: "all", "sides", "bottom", "top", "west", "east", "south", "north"
@@ -123,6 +137,21 @@ public class BlockSetDefinition {
         public Integer getWeight() { return weight != null ? weight : 1; }
     }
 
+    /**
+     * Per-variant random texture entry. Unlike {@link RandomTextureEntry}, the textures are
+     * a positional list (same convention as {@code altTextures}), not a keyed map.
+     */
+    public static class AltRandomTextureEntry {
+        @SerializedName("textures")
+        private List<String> textures;
+
+        @SerializedName("weight")
+        private Integer weight;
+
+        public List<String> getTextures() { return textures; }
+        public Integer getWeight() { return weight != null ? weight : 1; }
+    }
+
     /** State records for blocks with multiple states */
     @SerializedName("states")
     private List<StateRecord> states;
@@ -147,6 +176,9 @@ public class BlockSetDefinition {
         @SerializedName("altTextures")
         private Map<String, List<String>> altTextures;
 
+        @SerializedName("altRandomTextures")
+        private Map<String, List<AltRandomTextureEntry>> altRandomTextures;
+
         @SerializedName("textures")
         private Map<String, String> textures;
 
@@ -158,6 +190,7 @@ public class BlockSetDefinition {
         public Float getLightValue() { return lightValue; }
         public String getColorMult() { return colorMult; }
         public Map<String, List<String>> getAltTextures() { return altTextures; }
+        public Map<String, List<AltRandomTextureEntry>> getAltRandomTextures() { return altRandomTextures; }
         public Map<String, String> getTextures() { return textures; }
         public Map<String, String> getOverlayTextures() { return overlayTextures; }
     }
@@ -172,6 +205,7 @@ public class BlockSetDefinition {
     public Map<String, OptionsProperties> getOptions() { return options; }
     public Map<String, List<String>> getAltCustomTags() { return altCustomTags; }
     public Map<String, List<String>> getAltTextures() { return altTextures; }
+    public Map<String, List<AltRandomTextureEntry>> getAltRandomTextures() { return altRandomTextures; }
 
     public Float getHardness() { return hardness; }
     public String getSoundGroup() { return soundGroup; }
@@ -185,6 +219,7 @@ public class BlockSetDefinition {
     public Boolean getNonOpaque() { return nonOpaque; }
     public String getRenderLayer() { return renderLayer; }
     public String getColorMult() { return colorMult; }
+    public String getMapColor() { return mapColor; }
 
     public Map<String, String> getTextures() { return textures; }
     public Map<String, String> getOverlayTextures() { return overlayTextures; }

@@ -1,0 +1,77 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#all"
+  },
+  "elements": [
+    {
+      "__comment": "Closed row 0 hinge right (canonical NORTH): in-cell panel on south face, door slice v[10.6667,16.0], 3px edge slice on west/east.",
+      "from": [
+        0,
+        0,
+        13
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            10.6667,
+            16.0,
+            16.0
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            16.0,
+            10.6667,
+            0.0,
+            16.0
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            10.6667,
+            3.0,
+            16.0
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            10.6667,
+            0.0,
+            16.0
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            16.0,
+            10.6667,
+            0.0,
+            11.6667
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            16.0,
+            15.0,
+            0.0,
+            16.0
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ package com.westerosblocks.datagen.providers;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.westerosblocks.WesterosCreativeModeTabs;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -21,13 +22,11 @@ public class ModLanguageProvider extends FabricLanguageProvider {
                 generateTranslationsFromDefinitions(translationBuilder);
 
                 translationBuilder.add("container.westerosblocks.furnace", "Furnace");
+                translationBuilder.add("entity.westerosblocks.rope_entity", "Rope");
                 // Items
                 translationBuilder.add("tag.item.westerosblocks.c.shield", "shield");
                 translationBuilder.add("item.westerosblocks.longclaw", "Longclaw");
                 translationBuilder.add("item.westerosblocks.valyrian_steel_ingot", "Valyrian Steel Ingot");
-                // translationBuilder.add("item.westerosblocks.lannister_shield", "Lannister
-                // Shield");
-//                translationBuilder.add("item.westerosblocks.stark_kite_shield", "Stark Kite Shield");
                 translationBuilder.add("item.westerosblocks.tully_heater_shield", "Tully Heater Shield");
                 translationBuilder.add("item.westerosblocks.hedge_knight_heater_shield", "Hedge Knight Heater Shield");
                 translationBuilder.add("item.westerosblocks.laughing_tree_heater_shield", "Laughing Tree Heater Shield");
@@ -41,10 +40,6 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
                 // Config translations
                 translationBuilder.add("item_obliterator.disabled_item", "Disabled Item");
-                translationBuilder.add("config.westerosblocks.title", "WesterosBlocks Config");
-                translationBuilder.add("config.westerosblocks.category.general", "General");
-                translationBuilder.add("config.westerosblocks.dumpWorldPainterCSV", "Dump WorldPainter CSV");
-                translationBuilder.add("config.westerosblocks.dumpWorldPainterCSV.tooltip", "Export block data to WorldPainter CSV format");
 
         }
 
@@ -57,7 +52,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
                 for (BlockDefinition definition : registry.getAllDefinitions()) {
                         // Skip test blocks
-                        if ("westeros_test_tab".equals(definition.getCreativeTab())) {
+                        if (WesterosCreativeModeTabs.isTestBlock(definition)) {
                                 continue;
                         }
 

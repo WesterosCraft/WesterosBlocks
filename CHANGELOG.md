@@ -1,5 +1,214 @@
 # Changelog
 
+## July 2026
+
+### New Blocks
+
+- `ambrose_banner`
+- `appleton_banner`
+- `ashford_banner`
+- `ball_banner`
+- `bridges_banner`
+- `bushy_banner`
+- `chester_of_greenshield_banner`
+- `cockshaw_banner`
+- `cordwayner_banner`
+- `dunn_banner`
+- `footly_banner`
+- `graceford_banner`
+- `graves_banner`
+- `grimm_of_greyshield_banner`
+- `hastwyck_banner`
+- `hunt_banner`
+- `hutcheson_banner`
+- `inchfield_banner`
+- `kidwell_banner`
+- `leygood_banner`
+- `lowther_banner`
+- `lyberr_banner`
+- `meadows_banner`
+- `middlebury_banner`
+- `norcross_banner`
+- `norridge_banner`
+- `oldflowers_banner`
+- `orme_banner`
+- `osgrey_of_standfast_banner`
+- `pommingham_banner`
+- `redding_banner`
+- `rhysling_banner`
+- `risley_banner`
+- `roxton_banner`
+- `serry_of_southshield_banner`
+- `shermer_banner`
+- `sloane_banner`
+- `tyrell_of_brightwater_keep_banner`
+- `uffering_banner`
+- `varner_banner`
+- `webber_banner`
+- `westbrook_banner`
+- `willum_banner`
+- `wythers_banner`
+- `yelshire_banner`
+
+### Updated Blocks
+
+- `tall_door` — renamed from `big_narrow_door`; now a 1x3 multiblock (was 2x3)
+
+### Other
+
+- Removed `doOffsetXZ` feature — Polytone `xz_offset_blocks.json` no longer generated; flowers/plants (109 blocks) no longer get a random XZ offset.
+
+## June 2026
+
+### New Blocksets
+
+- `beavertail_shingle_oak_bleached` — solid/stairs/slab/wall/fence/tip/carpet
+- `beavertail_shingle_oak_pale` — solid/stairs/slab/wall/fence/tip/carpet
+- `beavertail_shingle_oak_light` — solid/stairs/slab/wall/fence/tip/carpet
+- `beavertail_shingle_oak` — solid/stairs/slab/wall/fence/tip/carpet
+- `beavertail_shingle_oak_dark` — solid/stairs/slab/wall/fence/tip/carpet
+- `beavertail_shingle_oak_deep` — solid/stairs/slab/wall/fence/tip/carpet
+- `snowy_grass_light` — solid/slab/stairs
+- `snowy_grass_medium` — solid/slab/stairs
+- `snowy_grass_heavy` — solid/slab/stairs
+
+### New Blocks
+
+- `big_narrow_door`
+- `oak_step_stairs`
+- `dirt_layer`
+- `dirt_light_layer`
+- `dirt_medium_layer`
+- `weirwood_log`
+- `mossy_weirwood_log`
+- `thin_weirwood_log`
+- `6sided_weirwood`
+- `6sided_redwood`
+- `oak_ladder`
+- `spruce_ladder`
+- `northern_ladder`
+- `birch_ladder`
+- `steep_oak_ladder`
+- `thin_stripped_birch_log`
+- `thin_stripped_dark_northern_log`
+- `thin_stripped_grey_log`
+- `thin_stripped_jungle_log`
+- `thin_stripped_oak_birch_log`
+- `thin_stripped_oak_jungle_log`
+- `thin_stripped_oak_log`
+- `thin_stripped_spruce_log`
+- `thin_stripped_white_log`
+- `birch_window_shutters_flat`
+- `birch_window_shutters_2_flat`
+- `dorne_red_window_shutters_flat`
+- `green_lannisport_window_shutters_flat`
+- `grey_wood_window_shutters_flat`
+- `grey_wood_window_shutters_2_flat`
+- `jungle_window_shutters_flat`
+- `jungle_window_shutters_2_flat`
+- `northern_wood_window_shutters_flat`
+- `northern_window_shutters_2_flat`
+- `oak_window_shutters_flat`
+- `oak_window_shutters_2_flat`
+- `reach_blue_window_shutters_flat`
+- `spruce_window_shutters_flat`
+- `spruce_window_shutters_2_flat`
+- `white_wood_window_shutters_2_flat`
+- `borrell_banner`
+- `breakstone_banner`
+- `buckler_banner`
+- `cafferen_banner`
+- `cole_banner`
+- `donniger_banner`
+- `elesham_banner`
+- `fell_banner`
+- `gower_banner`
+- `grandison_banner`
+- `hardyng_banner`
+- `hasty_banner`
+- `herston_banner`
+- `horpe_banner`
+- `kellington_banner`
+- `lipps_banner`
+- `lonmouth_banner`
+- `lynderly_banner`
+- `moore_banner`
+- `morrigen_banner`
+- `peasebury_banner`
+- `pryor_banner`
+- `rogers_banner`
+- `royce_of_the_moongate_banner`
+- `ruthermont_banner`
+- `seaworth_banner`
+- `shett_of_gull_tower_banner`
+- `shett_of_gulltown_banner`
+- `staedmon_banner`
+- `swygert_banner`
+- `templeton_banner`
+- `tollett_banner`
+- `tudbury_banner`
+- `upcliff_banner`
+- `wagstaff_banner`
+- `wensington_banner`
+- `wydman_banner`
+
+### Updated Blocks
+
+- Bench blocks gained a manual `offset` (left/middle/right) toggle via sneak + right-click: `oak`/`birch`/`spruce`/`jungle`/`northern_bench`.
+- Oriented ladders are now waterloggable.
+- Fixed `layer` blocks being destroyed by flowing water instead of waterlogging (restored `Waterloggable`).
+- Fixed plaster blocks using the `grass` sound group instead of `stone` (smooth + rough sets).
+- Fixed particle emitters culling neighbouring block faces (now `nonOpaque`).
+- Renamed thatch fur sets from numbered ids to descriptive names (world-affecting).
+- Renamed wood shingle sets from numbered ids to descriptive names (world-affecting).
+- Renamed thatch `gray`→`grey` textures/definitions.
+- Fixed `*_vertical_planks` naming (birch, jungle, spruce, oak_jungle, oak_orange).
+- Reworked beam brace models into separate top/bottom (oak/spruce/jungle/grey/oak_jungle/birch).
+- Expanded `mounted_slab` definition (additional states/variants).
+- Fixed grass stairs connect behaviour and `grass_block` CTM.
+- Fixed `WCBalconyBlock` collision.
+- Fixed `sausages_leg_of_ham` CTM and added cold (snowy-biome) texture variants.
+- Hedge wall model tweaks (oak/spruce/birch/jungle hedge).
+- Removed the mirror test block (`mirror_test`).
+- Thatch and roof-tile stairs are now directional — the stair top/bottom faces use a 90°-rotated `*_top` sprite (sides keep the original) with `noUvlock`, so the tile run follows the slope instead of flipping side-facing. Other variants (solid/slab/wall/fence/tip/carpet) render the plain tile texture. Applied to all `imbrex_tegula_*`, `wood_shingle_*`, `beavertail_shingle_*`, and non-snowy `thatch_*` sets.
+
+### Other
+
+- Reworked `WorldPainterExporter` (CSV export).
+- Added `westerosblocks.accesswidener`.
+- Dependency bumps and `fabric.mod.json` / `build.gradle` / `gradle.properties` updates.
+- Added raised 3D rail templates (`template_3d_rail_raised_ne`/`_sw`).
+- `web` definition update; dirt CTM `all.properties` cleanup; `RopeRenderer`/rope entity tweaks.
+
+## May 2026
+
+- Thatch fur CTM expansion: added 3×3 repeat CTM for light, gray, and heather thatch variants. Each variant's source 96×96 texture is split into nine 32×32 tiles under `optifine/ctm/thatch/thatch_<color>_fur/repeat[N]/`, with an `all[N].properties` (or `heather[N].properties`) file driving the repeat. Base block textures replaced with the center tile so the non-CTM render still tiles cleanly.
+- New thatch block sets (full `solid`/`stairs`/`slab`/`wall`/`fence`/`tip`/`carpet` variants):
+  - `thatch_light_fur_1..7` (mapColors cycle `OAK_TAN` / `DIRT_BROWN` / `SPRUCE_BROWN`; replaces the prior `DEEPSLATE_GRAY` on light thatch)
+  - `thatch_gray_fur_1..7` (mapColors cycle `STONE_GRAY` / `IRON_GRAY` / `LIGHT_GRAY` / `TERRACOTTA_LIGHT_GRAY` / `DEEPSLATE_GRAY` / `TERRACOTTA_GRAY` / `GRAY`)
+  - `thatch_heather_fur_1..2` (mapColors `TERRACOTTA_PURPLE`, `TERRACOTTA_PINK`)
+
+## April 2026
+
+- Modified: `rope_ladder` reverted to the 1.18.2 flat-plane ladder model. Removed `isCustomModel` from the definition and deleted the custom 3D model files under `models/block/custom/rope_ladder/`; datagen now emits the standard `block/untinted/ladder` parented model.
+- Beam brace variants: `spruce_beam_brace`, `jungle_beam_brace`, `grey_beam_brace`, `oak_jungle_beam_brace`, `birch_beam_brace`
+- Pilot `oak_bigdoor` block. First bigdoor definition wired to AzureLib-animated open/close swing via a new `WCBigDoorBlockEntity` + `WCBigDoorBlockEntityRenderer`. Static per-part models are emitted empty; the BlockEntity renderer draws the full 3×3 door. Geo/animation assets at `assets/westerosblocks/geo/block/bigdoor.geo.json` and `assets/westerosblocks/animations/block/bigdoor.animation.json` are scaffolded starter files — refine in Blockbench. Note: `BigDoorPart.getOffset` was corrected so the LEFT column is placed on the door's actual left (CCW of FACING) — any doors placed from builds prior to this change will have inverted L/R columns and should be re-placed.
+- `oak_bigdoor` follow-ups: hinge pivot fix, collision detection fix, item icon fix
+- Hedge models + connectivity tweaks for `oak_hedge`, `spruce_hedge`, `birch_hedge`, `jungle_hedge`
+- `oak_balcony` wall model + updated balcony textures
+- Birch horizontal stripped log textures + CTM: `birch_horizontal_stripped_log`
+- Custom torch model + candle model tweaks; unlit torch fix
+- Painting transparency fixes (via new painting mixin)
+- Wall tinting + inventory tinting fixes on tinted solid blocks
+- Water tint fix
+- Grass fix; vanilla slab/stair and vanilla wood fixes
+- Fancy door item texture fixes: `oak_door_2`, `spruce_door_2`, `birch_door_2`, `jungle_door_2`, `northern_door_2`, `grey_door_2`, `white_door_2`
+- Paper, slab, and bench block fixes
+- `chili_pepper_crate` (chili ristra) texture desaturated
+- `test_arrow_slit` validation pass
+- Purple hanging flowers (`hanging_flowers_purple`) + web polish
+- Modified: Light emission fix for `safe_fire`, `lantern`, `red_lantern`, `candle_altar`. `StateVariant.luminance` is now applied at runtime (previously only the top-level `luminance` was wired to `AbstractBlock.Settings.luminance`), so lit/unlit states drive block light. Also bumped `safe_fire` luminance from 1 to 15 to match vanilla fire.
+
 ## March 2026
 
 - Onion crop block

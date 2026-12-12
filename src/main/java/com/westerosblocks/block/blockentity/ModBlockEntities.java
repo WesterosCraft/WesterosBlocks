@@ -2,6 +2,7 @@ package com.westerosblocks.block.blockentity;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.block.ModBlocks;
+import com.westerosblocks.block.blockentity.custom.WCBigDoorBlockEntity;
 import com.westerosblocks.block.blockentity.custom.WCFurnaceBlockEntity;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.BlockDefinitionRegistry;
@@ -15,10 +16,6 @@ import java.util.HashMap;
 
 public class ModBlockEntities {
     public static HashMap<String, BlockEntityType<?>> customEntitiesByName = new HashMap<>();
-
-    static {
-        registerFurnaceBlockEntities();
-    }
 
     private static void registerFurnaceBlockEntities() {
         BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
@@ -43,6 +40,28 @@ public class ModBlockEntities {
         }
     }
 
+    private static void registerBigDoorBlockEntities() {
+        BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
+
+        if (!registry.isInitialized()) {
+            WesterosBlocks.LOGGER.warn("BlockDefinitionRegistry not initialized - skipping big door block entity registration");
+            return;
+        }
+
+        for (BlockDefinition definition : registry.getByType("bigdoor")) {
+            Block block = ModBlocks.getAutoRegisteredBlock(definition.getBlockName());
+            if (block != null) {
+                BlockEntityType<?> blockEntityType = register(definition.getBlockName(),
+                        BlockEntityType.Builder.create(
+                                (pos, state) -> new WCBigDoorBlockEntity(pos, state, definition.getBlockName()),
+                                block
+                        ).build(null)
+                );
+                customEntitiesByName.put(definition.getBlockName(), blockEntityType);
+            }
+        }
+    }
+
     public static BlockEntityType<?> getBlockEntityType(String name) {
         return customEntitiesByName.get(name);
     }
@@ -53,5 +72,9 @@ public class ModBlockEntities {
 
     public static void registerModBlockEntities() {
         WesterosBlocks.LOGGER.info("Registering Mod Entities for " + WesterosBlocks.MOD_ID);
+        // Registration is invoked explicitly here (from onInitialize, after ModBlocks has
+        // registered the blocks these entities attach to) rather than via a static initializer.
+        registerFurnaceBlockEntities();
+        registerBigDoorBlockEntities();
     }
 }

@@ -79,10 +79,9 @@ public abstract class BaseBlockExporter {
         }
         
         // If the texture path includes a namespace
-        if (texturePath.contains(":")) {
-            String namespace = texturePath.substring(0, texturePath.indexOf(':'));
-            String path = texturePath.substring(texturePath.indexOf(':') + 1);
-            return Identifier.of(namespace, path);
+        int colon = texturePath.indexOf(':');
+        if (colon >= 0) {
+            return Identifier.of(texturePath.substring(0, colon), texturePath.substring(colon + 1));
         }
         // No namespace, use mod ID and prepend "block/"
         return WesterosBlocks.id("block/" + texturePath);
@@ -268,6 +267,21 @@ public abstract class BaseBlockExporter {
     }
 
     /**
+     * Creates a variant carrying only a Y-axis rotation (no model). Used by exporters that
+     * supply the model via a separate blockstate coordinate (e.g. beam, mounted_mirror).
+     * The rotation is omitted entirely when {@code rotation == 0}.
+     *
+     * @param rotation Y-axis rotation in degrees (0, 90, 180, or 270)
+     */
+    protected static BlockStateVariant rotationOnlyVariant(int rotation) {
+        BlockStateVariant variant = BlockStateVariant.create();
+        if (rotation != 0) {
+            variant.put(VariantSettings.Y, toYRotation(rotation));
+        }
+        return variant;
+    }
+
+    /**
      * Converts degrees to VariantSettings.Rotation enum.
      *
      * @param degrees Rotation in degrees (0, 90, 180, or 270)
@@ -386,19 +400,6 @@ public abstract class BaseBlockExporter {
     }
 
     /**
-     * Returns a model name with variant index and type suffix.
-     * Example: {@code getModelName("base", 0, "bottom")} returns {@code "base_v1_bottom"}.
-     *
-     * @param baseName The base name
-     * @param variantIndex The 0-based variant index
-     * @param suffix The type suffix (e.g., "bottom", "top", "inner")
-     * @return The model name with suffixes
-     */
-    protected static String getModelName(String baseName, int variantIndex, String suffix) {
-        return baseName + "_v" + (variantIndex + 1) + "_" + suffix;
-    }
-
-    /**
      * Returns the stateID or "base" if null.
      *
      * @param stateID The state ID, possibly null
@@ -443,6 +444,47 @@ public abstract class BaseBlockExporter {
     }
 
     /**
+     * Builds weighted, rotated BlockStateVariants from pre-computed model IDs.
+     * Pairs each ID with the weight of the texture set at the same index.
+     *
+     * @param state         The state variant (used only to look up texture-set weights)
+     * @param modelIds      Pre-computed model IDs (one per texture set, in order)
+     * @param rotationCount 1 for no rotation, 4 for 0/90/180/270° variants
+     */
+    protected static List<BlockStateVariant> buildVariants(
+            BlockDefinition.StateVariant state, List<Identifier> modelIds, int rotationCount) {
+        List<BlockStateVariant> variants = new ArrayList<>();
+        for (int i = 0; i < modelIds.size(); i++) {
+            BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(i);
+            int weight = (set != null) ? set.getWeight() : 1;
+            for (int rot = 0; rot < rotationCount; rot++) {
+                variants.add(createWeightedVariant(modelIds.get(i), rot * 90, weight));
+            }
+        }
+        return variants;
+    }
+
+    /**
+     * Builds weighted, rotated BlockStateVariants for a single state, constructing
+     * model IDs from {@code idForModel + "_v" + (setIdx+1)}. Dispatches between
+     * custom-model and generated-model IDs automatically.
+     */
+    protected static List<BlockStateVariant> buildStateVariants(
+            Block block, BlockDefinition.StateVariant state, String idForModel, int rotationCount) {
+        List<BlockStateVariant> variants = new ArrayList<>();
+        state.forEachTextureSet((setIdx, set) -> {
+            int weight = (set != null) ? set.getWeight() : 1;
+            Identifier modelId = state.isCustomModel()
+                    ? createCustomModelId(block, getModelName(idForModel, setIdx))
+                    : createNestedModelId(block, getModelName(idForModel, setIdx));
+            for (int rot = 0; rot < rotationCount; rot++) {
+                variants.add(createWeightedVariant(modelId, rot * 90, weight));
+            }
+        });
+        return variants;
+    }
+
+    /**
      * Creates a VariantsBlockStateSupplier with optionally-rotated weighted variants.
      *
      * @param block The block
@@ -481,162 +523,6 @@ public abstract class BaseBlockExporter {
 
         public int size() {
             return modelIds.size();
-        }
-    }
-
-    /**
-     * Helper class mimicking old 1.18.2 StateObject.addVariant() pattern.
-     * Collects variants with simple string conditions, then builds appropriate BlockStateVariantMap.
-     *
-     * This is shared across all exporters that need to build blockstates with multiple properties.
-     */
-    protected static class BlockStateBuilder {
-        private final Block block;
-        private final com.westerosblocks.utils.ModProperties.StateProperty stateProperty;
-
-        // Maps condition string (e.g., "symmetrical=true,state=state0") to list of variants
-        private final java.util.Map<String, List<BlockStateVariant>> variants = new java.util.HashMap<>();
-
-        public BlockStateBuilder(Block block, com.westerosblocks.utils.ModProperties.StateProperty stateProperty) {
-            this.block = block;
-            this.stateProperty = stateProperty;
-        }
-
-        /**
-         * Adds a variant with condition string and optional stateID.
-         * Mimics: so.addVariant("symmetrical=true", variant, stateIDs)
-         *
-         * @param cond Base condition string (e.g., "symmetrical=true" or "")
-         * @param variant The BlockStateVariant to add
-         * @param stateID Optional state ID (null if no states)
-         */
-        public void addVariant(String cond, BlockStateVariant variant, String stateID) {
-            String key;
-            if (stateID == null) {
-                // No state property, just use condition
-                key = cond;
-            } else {
-                // Combine condition with state: "cond,state=stateID"
-                key = cond + (cond.isEmpty() ? "" : ",") + "state=" + stateID;
-            }
-
-            variants.computeIfAbsent(key, k -> new ArrayList<>()).add(variant);
-        }
-
-        /**
-         * Builds and registers the blockstate with the generator.
-         * Analyzes collected variants and creates appropriate BlockStateVariantMap.
-         */
-        public void register(BlockStateModelGenerator generator) {
-            if (variants.isEmpty()) {
-                return;
-            }
-
-            // Analyze what properties we have by looking at the keys
-            boolean hasSymmetrical = variants.keySet().stream().anyMatch(k -> k.contains("symmetrical="));
-            boolean hasStates = variants.keySet().stream().anyMatch(k -> k.contains("state="));
-
-            if (hasSymmetrical && hasStates) {
-                // Case 1: Both SYMMETRICAL and STATE properties
-                registerDoubleProperty(generator);
-            } else if (hasStates) {
-                // Case 2: STATE property only
-                registerStateProperty(generator);
-            } else if (hasSymmetrical) {
-                // Case 3: SYMMETRICAL property only
-                registerSymmetricalProperty(generator);
-            } else {
-                // Case 4: No properties (simple variants)
-                registerSimple(generator);
-            }
-        }
-
-        private void registerDoubleProperty(BlockStateModelGenerator generator) {
-            BlockStateVariantMap.DoubleProperty<Boolean, String> variantMap =
-                BlockStateVariantMap.create(com.westerosblocks.block.custom.WCSolidBlock.SYMMETRICAL, stateProperty);
-
-            for (java.util.Map.Entry<String, List<BlockStateVariant>> entry : variants.entrySet()) {
-                String key = entry.getKey();
-                List<BlockStateVariant> variantList = entry.getValue();
-
-                // Parse "symmetrical=true,state=state0"
-                boolean symmetrical = key.contains("symmetrical=true");
-                String stateID = extractStateID(key);
-
-                if (variantList.size() == 1) {
-                    variantMap.register(symmetrical, stateID, variantList.get(0));
-                } else {
-                    variantMap.register(symmetrical, stateID, variantList);
-                }
-            }
-
-            generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(variantMap));
-        }
-
-        private void registerStateProperty(BlockStateModelGenerator generator) {
-            BlockStateVariantMap.SingleProperty<String> variantMap =
-                BlockStateVariantMap.create(stateProperty);
-
-            for (java.util.Map.Entry<String, List<BlockStateVariant>> entry : variants.entrySet()) {
-                String key = entry.getKey();
-                List<BlockStateVariant> variantList = entry.getValue();
-                String stateID = extractStateID(key);
-
-                if (variantList.size() == 1) {
-                    variantMap.register(stateID, variantList.get(0));
-                } else {
-                    variantMap.register(stateID, variantList);
-                }
-            }
-
-            generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(variantMap));
-        }
-
-        private void registerSymmetricalProperty(BlockStateModelGenerator generator) {
-            // Collect by symmetrical value
-            List<BlockStateVariant> symTrue = new ArrayList<>();
-            List<BlockStateVariant> symFalse = new ArrayList<>();
-
-            for (java.util.Map.Entry<String, List<BlockStateVariant>> entry : variants.entrySet()) {
-                boolean isSymmetrical = entry.getKey().contains("symmetrical=true");
-                if (isSymmetrical) {
-                    symTrue.addAll(entry.getValue());
-                } else {
-                    symFalse.addAll(entry.getValue());
-                }
-            }
-
-            BlockStateVariantMap variantMap = BlockStateVariantMap.create(com.westerosblocks.block.custom.WCSolidBlock.SYMMETRICAL)
-                .register(true, symTrue)
-                .register(false, symFalse);
-
-            generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(variantMap));
-        }
-
-        private void registerSimple(BlockStateModelGenerator generator) {
-            List<BlockStateVariant> allVariants = new ArrayList<>();
-            for (List<BlockStateVariant> variantList : variants.values()) {
-                allVariants.addAll(variantList);
-            }
-
-            generator.blockStateCollector.accept(
-                VariantsBlockStateSupplier.create(block, allVariants.toArray(new BlockStateVariant[0])));
-        }
-
-        /**
-         * Extracts state ID from key like "symmetrical=true,state=state0" -> "state0"
-         */
-        private String extractStateID(String key) {
-            int stateIndex = key.indexOf("state=");
-            if (stateIndex >= 0) {
-                String stateValue = key.substring(stateIndex + 6); // Skip "state="
-                int commaIndex = stateValue.indexOf(',');
-                if (commaIndex >= 0) {
-                    stateValue = stateValue.substring(0, commaIndex);
-                }
-                return stateValue;
-            }
-            return null;
         }
     }
 
@@ -711,5 +597,20 @@ public abstract class BaseBlockExporter {
 
     protected static void registerParentedItemModel(BlockStateModelGenerator generator, Block block, Identifier modelId) {
         generator.registerParentedItemModel(block, modelId);
+    }
+
+    /** Item-pass variant of {@link #registerSimpleItemModel(BlockStateModelGenerator, Block, Identifier)}. */
+    protected static void registerSimpleItemModel(ItemModelGenerator generator, Block block, Identifier textureId) {
+        Models.GENERATED.upload(ModelIds.getItemModelId(block.asItem()),
+                TextureMap.layer0(textureId), generator.writer);
+    }
+
+    /** Item-pass variant of {@link #registerParentedItemModel(BlockStateModelGenerator, Block, Identifier)}. Writes a plain {@code {"parent": modelId}} JSON. */
+    protected static void registerParentedItemModel(ItemModelGenerator generator, Block block, Identifier modelId) {
+        generator.writer.accept(ModelIds.getItemModelId(block.asItem()), () -> {
+            com.google.gson.JsonObject json = new com.google.gson.JsonObject();
+            json.addProperty("parent", modelId.toString());
+            return json;
+        });
     }
 }

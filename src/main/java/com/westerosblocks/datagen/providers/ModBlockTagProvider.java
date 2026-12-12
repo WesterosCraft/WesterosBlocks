@@ -1,5 +1,6 @@
 package com.westerosblocks.datagen.providers;
 import com.westerosblocks.WesterosBlocks;
+import com.westerosblocks.WesterosCreativeModeTabs;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 import com.westerosblocks.data.BlockTagDefinition;
@@ -29,7 +30,7 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
      * Check if a block definition is a test block (should be excluded from production)
      */
     private boolean isTestBlock(BlockDefinition definition) {
-        return "westeros_test_tab".equals(definition.getCreativeTab());
+        return WesterosCreativeModeTabs.isTestBlock(definition);
     }
 
     @Override
@@ -54,7 +55,7 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
         FabricTagProvider<Block>.FabricTagBuilder flowersTagBuilder = getOrCreateTagBuilder(BlockTags.FLOWERS);
         FabricTagProvider<Block>.FabricTagBuilder railTagBuilder = getOrCreateTagBuilder(BlockTags.RAILS);
         FabricTagProvider<Block>.FabricTagBuilder sandTagBuilder = getOrCreateTagBuilder(BlockTags.SAND);
-        FabricTagProvider<Block>.FabricTagBuilder torchBuilder = getOrCreateTagBuilder(BlockTags.WALL_POST_OVERRIDE);
+        FabricTagProvider<Block>.FabricTagBuilder wallPostOverrideBuilder = getOrCreateTagBuilder(BlockTags.WALL_POST_OVERRIDE);
         FabricTagProvider<Block>.FabricTagBuilder wallTagBuilder = getOrCreateTagBuilder(BlockTags.WALLS);
         FabricTagProvider<Block>.FabricTagBuilder coralTagBuilder = getOrCreateTagBuilder(BlockTags.CORALS);
         FabricTagProvider<Block>.FabricTagBuilder wallCoralTagBuilder = getOrCreateTagBuilder(BlockTags.WALL_CORALS);
@@ -96,6 +97,14 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
                     doorTagBuilder.add(block);
                     break;
 
+                case "bigdoor": {
+                    FabricTagProvider<Block>.FabricTagBuilder bigDoorBuilder = customTagBuilders.computeIfAbsent(
+                        "big_door", t -> getOrCreateTagBuilder(TagKey.of(RegistryKeys.BLOCK, WesterosBlocks.id(t)))
+                    );
+                    bigDoorBuilder.add(block);
+                    break;
+                }
+
                 case "log":
                     logTagBuilder.add(block);
                     break;
@@ -113,6 +122,7 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
                     break;
 
                 case "ladder":
+                case "oriented_ladder":
                     // Only add if climbable
                     if (!definition.isNoClimb()) {
                         ladderTagBuilder.add(block);
@@ -164,11 +174,11 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
                     break;
 
                 case "torch":
-                    torchBuilder.add(block);
+                    wallPostOverrideBuilder.add(block);
                     // Also add the wall variant if it exists
                     Block wallTorchBlock = ModBlocks.getAutoRegisteredBlock("wall_" + blockName);
                     if (wallTorchBlock != null) {
-                        torchBuilder.add(wallTorchBlock);
+                        wallPostOverrideBuilder.add(wallTorchBlock);
                     }
                     break;
 
@@ -190,6 +200,12 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
                     break;
             }
 
+            // Blocks that opt in via the hasClimb option (e.g. steep ladders, which are
+            // cuboid-nsew rather than the "ladder" type) join the climbable tag.
+            if (definition.hasClimb()) {
+                ladderTagBuilder.add(block);
+            }
+
             // Add to custom tags declared in block definitions (e.g., polished_stone_ctm, wool_ctm)
             List<String> customTags = definition.getCustomTags();
             if (customTags != null) {
@@ -202,4 +218,4 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
             }
         }
     }
-}
+}

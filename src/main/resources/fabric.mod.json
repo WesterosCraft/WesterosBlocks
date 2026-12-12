@@ -15,26 +15,20 @@
   "entrypoints": {
     "main": ["com.westerosblocks.WesterosBlocks"],
     "fabric-datagen": ["com.westerosblocks.WesterosBlocksDataGenerator"],
-    "client": ["com.westerosblocks.WesterosBlocksClient"],
-    "modmenu": ["com.westerosblocks.config.ModMenuIntegration"]
+    "client": ["com.westerosblocks.WesterosBlocksClient"]
   },
   "mixins": ["westerosblocks.mixins.json"],
+  "accessWidener": "westerosblocks.accesswidener",
   "depends": {
-    "fabricloader": ">=0.16.14",
+    "fabricloader": ">=0.18.4",
     "minecraft": "1.21.1",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "azurelib": "*",
+    "shield_api": "*"
   },
   "suggests": {
     "polytone": "*",
-    "continuity": "*"
-  },
-  "custom": {
-    "modmenu": {
-      "links": {
-        "modmenu.discord": "https://discord.com/invite/pBS5TH4"
-      },
-      "update_checker": true
-    }
+    "westeroscontinuity": "*"
   }
 }

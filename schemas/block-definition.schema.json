@@ -36,6 +36,7 @@
             "log",
             "torch",
             "ladder",
+            "oriented_ladder",
             "fire",
             "bed",
             "chair",
@@ -64,9 +65,12 @@
             "bench",
             "trapdoor",
             "bigdoor",
+            "talldoor",
             "bunting",
             "mounted_slab",
-            "balcony"
+            "beam_horizontal",
+            "balcony",
+            "mounted_mirror"
           ]
         },
         "label": {
@@ -203,6 +207,74 @@
           "type": "array",
           "items": { "type": "string" },
           "description": "Array of colormap paths for multi-colormap tinting"
+        },
+        "mapColor": {
+          "type": "string",
+          "description": "MapColor used by paper maps and minimap mods (Xaero, Dynmap). Name of a constant on net.minecraft.block.MapColor (case-insensitive). If omitted, derived from soundGroup.",
+          "enum": [
+            "CLEAR",
+            "PALE_GREEN",
+            "PALE_YELLOW",
+            "WHITE_GRAY",
+            "BRIGHT_RED",
+            "PALE_PURPLE",
+            "IRON_GRAY",
+            "DARK_GREEN",
+            "WHITE",
+            "LIGHT_BLUE_GRAY",
+            "DIRT_BROWN",
+            "STONE_GRAY",
+            "WATER_BLUE",
+            "OAK_TAN",
+            "OFF_WHITE",
+            "ORANGE",
+            "MAGENTA",
+            "LIGHT_BLUE",
+            "YELLOW",
+            "LIME",
+            "PINK",
+            "GRAY",
+            "LIGHT_GRAY",
+            "CYAN",
+            "PURPLE",
+            "BLUE",
+            "BROWN",
+            "GREEN",
+            "RED",
+            "BLACK",
+            "GOLD",
+            "DIAMOND_BLUE",
+            "LAPIS_BLUE",
+            "EMERALD_GREEN",
+            "SPRUCE_BROWN",
+            "DARK_RED",
+            "TERRACOTTA_WHITE",
+            "TERRACOTTA_ORANGE",
+            "TERRACOTTA_MAGENTA",
+            "TERRACOTTA_LIGHT_BLUE",
+            "TERRACOTTA_YELLOW",
+            "TERRACOTTA_LIME",
+            "TERRACOTTA_PINK",
+            "TERRACOTTA_GRAY",
+            "TERRACOTTA_LIGHT_GRAY",
+            "TERRACOTTA_CYAN",
+            "TERRACOTTA_PURPLE",
+            "TERRACOTTA_BLUE",
+            "TERRACOTTA_BROWN",
+            "TERRACOTTA_GREEN",
+            "TERRACOTTA_RED",
+            "TERRACOTTA_BLACK",
+            "DULL_RED",
+            "DULL_PINK",
+            "DARK_CRIMSON",
+            "TEAL",
+            "DARK_AQUA",
+            "DARK_DULL_PINK",
+            "BRIGHT_TEAL",
+            "DEEPSLATE_GRAY",
+            "RAW_IRON_PINK",
+            "LICHEN_GREEN"
+          ]
         },
         "renderLayer": {
           "type": "string",
@@ -444,17 +516,8 @@
           "default": "flame"
         },
         "options": {
-          "oneOf": [
-            {
-              "type": "string",
-              "description": "Legacy string format (e.g., 'unconnect:false,no-uvlock')"
-            },
-            {
-              "type": "object",
-              "description": "Structured options properties (validated based on blockType)"
-            }
-          ],
-          "description": "Options-specific properties. Supports legacy string format or structured object format."
+          "type": ["string", "object"],
+          "description": "Options-specific properties. Supports legacy string format or structured object format. Validated per blockType by the allOf conditions below."
         }
       },
       "allOf": [
@@ -613,6 +676,22 @@
                 "oneOf": [
                   { "type": "string" },
                   { "$ref": "#/$defs/LadderOptionsProperties" }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "blockType": { "const": "oriented_ladder" } },
+            "required": ["blockType"]
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "$ref": "#/$defs/OrientedLadderOptionsProperties" }
                 ]
               }
             }
@@ -916,7 +995,23 @@
               "options": {
                 "oneOf": [
                   { "type": "string" },
-                  { "$ref": "#/$defs/AllowUnsupportedOnlyOptionsProperties" }
+                  { "$ref": "#/$defs/MountedSlabOptionsProperties" }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "blockType": { "const": "beam_horizontal" } },
+            "required": ["blockType"]
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "$ref": "#/$defs/BeamOptionsProperties" }
                 ]
               }
             }
@@ -988,6 +1083,22 @@
         },
         {
           "if": {
+            "properties": { "blockType": { "const": "talldoor" } },
+            "required": ["blockType"]
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "$ref": "#/$defs/BigdoorOptionsProperties" }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
             "properties": { "blockType": { "const": "crop" } },
             "required": ["blockType"]
           },
@@ -1029,6 +1140,22 @@
                 "oneOf": [
                   { "type": "string" },
                   { "$ref": "#/$defs/RotateRandomOnlyOptionsProperties" }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "blockType": { "const": "layer" } },
+            "required": ["blockType"]
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "$ref": "#/$defs/LayerOptionsProperties" }
                 ]
               }
             }
@@ -1076,6 +1203,11 @@
           "type": "string",
           "enum": ["normal", "short"],
           "description": "Wall height: 'normal' (16 blocks) or 'short' (13 blocks)"
+        },
+        "wallModel": {
+          "type": "string",
+          "enum": ["normal", "hedge"],
+          "description": "Model variant: 'normal' (solid wall) or 'hedge' (leafy crossing-plane geometry)"
         },
         "toggleOnUse": {
           "type": "boolean",
@@ -1201,6 +1333,25 @@
         "noClimb": {
           "type": "boolean",
           "description": "Disable climbing (visual-only ladder)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrientedLadderOptionsProperties": {
+      "type": "object",
+      "description": "Type properties for oriented_ladder blocks (floor/wall mount + ROTATED toggle)",
+      "properties": {
+        "allowUnsupported": {
+          "type": "boolean",
+          "description": "Ladder can be placed without a support block"
+        },
+        "noClimb": {
+          "type": "boolean",
+          "description": "Disable climbing (visual-only ladder)"
+        },
+        "toggleOnUse": {
+          "type": "boolean",
+          "description": "Allow creative players to toggle the ROTATED state by right-clicking with an empty hand"
         }
       },
       "additionalProperties": false
@@ -1394,6 +1545,48 @@
       },
       "additionalProperties": false
     },
+    "MountedSlabOptionsProperties": {
+      "type": "object",
+      "description": "Type properties for mounted_slab blocks",
+      "properties": {
+        "allowUnsupported": {
+          "type": "boolean",
+          "description": "Block can be placed without a support block"
+        },
+        "mountedSlabDefault": {
+          "type": "string",
+          "enum": ["top", "bottom"],
+          "description": "Which HALF a default/legacy-loaded block uses when no 'half' is stored (default: bottom)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LayerOptionsProperties": {
+      "type": "object",
+      "description": "Type properties for layer blocks",
+      "properties": {
+        "softLayer": {
+          "type": "boolean",
+          "description": "Plants/snow placed on top sink into the layer (soft surface, like snow)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BeamOptionsProperties": {
+      "type": "object",
+      "description": "Type properties for beam_horizontal blocks (allowUnsupported, and toggleOnUse for multi-state size cycling)",
+      "properties": {
+        "allowUnsupported": {
+          "type": "boolean",
+          "description": "Block can be placed without a support block"
+        },
+        "toggleOnUse": {
+          "type": "boolean",
+          "description": "Allow creative players to cycle states by right-clicking (requires a states array)"
+        }
+      },
+      "additionalProperties": false
+    },
     "RotateRandomOnlyOptionsProperties": {
       "type": "object",
       "description": "Type properties for blocks that only support rotateRandom",
@@ -1499,6 +1692,17 @@
           "items": { "$ref": "#/$defs/CuboidElement" },
           "description": "Cuboid elements for this state"
         },
+        "luminance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "description": "Light level emitted while this state is active (0-15). Overrides the top-level luminance for that state."
+        },
+        "colorMult": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Color multiplier applied while this state is active"
+        },
         "rotYOffset": {
           "type": "integer",
           "description": "Y-axis rotation offset in degrees"
@@ -1576,7 +1780,7 @@
       "properties": {
         "tool": {
           "type": "string",
-          "enum": ["pickaxe", "axe", "shovel", "hoe", "sword"],
+          "enum": ["pickaxe", "axe", "shovel", "hoe", "sword", "shears"],
           "description": "Tool type required"
         },
         "level": {

@@ -28,6 +28,7 @@ public class OptionsProperties {
         this.betterFoliage = other.betterFoliage;
         this.overlay = other.overlay;
         this.allowUnsupported = other.allowUnsupported;
+        this.mountedSlabDefault = other.mountedSlabDefault;
         this.noParticle = other.noParticle;
         this.locked = other.locked;
         this.alwaysOn = other.alwaysOn;
@@ -36,12 +37,14 @@ public class OptionsProperties {
         this.noClimb = other.noClimb;
         this.toggleOnUse = other.toggleOnUse;
         this.layerSensitive = other.layerSensitive;
+        this.softLayer = other.softLayer;
         this.symmetrical = other.symmetrical;
         this.noBreakUnder = other.noBreakUnder;
         this.allowHalfBreak = other.allowHalfBreak;
         this.hasClimb = other.hasClimb;
         this.hasDown = other.hasDown;
         this.wallSize = other.wallSize;
+        this.wallModel = other.wallModel;
         this.bedType = other.bedType;
         this.rotateRandom = other.rotateRandom;
     }
@@ -77,6 +80,10 @@ public class OptionsProperties {
     @SerializedName("allowUnsupported")
     private Boolean allowUnsupported;
 
+    // Mounted slab properties: which HALF a freshly-loaded/default block uses ("top" or "bottom")
+    @SerializedName("mountedSlabDefault")
+    private String mountedSlabDefault;
+
     @SerializedName("noParticle")
     private Boolean noParticle;
 
@@ -107,6 +114,10 @@ public class OptionsProperties {
     @SerializedName("layerSensitive")
     private Boolean layerSensitive;
 
+    // Layer block: plants/snow placed on top sink into the layer (soft surface)
+    @SerializedName("softLayer")
+    private Boolean softLayer;
+
     @SerializedName("symmetrical")
     private Boolean symmetrical;
 
@@ -127,6 +138,9 @@ public class OptionsProperties {
     // Wall properties
     @SerializedName("wallSize")
     private String wallSize;
+
+    @SerializedName("wallModel")
+    private String wallModel;
 
     // Bed properties
     @SerializedName("bedType")
@@ -173,6 +187,10 @@ public class OptionsProperties {
         return allowUnsupported;
     }
 
+    public String getMountedSlabDefault() {
+        return mountedSlabDefault;
+    }
+
     public Boolean getNoParticle() {
         return noParticle;
     }
@@ -205,6 +223,10 @@ public class OptionsProperties {
         return layerSensitive;
     }
 
+    public Boolean getSoftLayer() {
+        return softLayer;
+    }
+
     public Boolean getSymmetrical() {
         return symmetrical;
     }
@@ -227,6 +249,10 @@ public class OptionsProperties {
 
     public String getWallSize() {
         return wallSize;
+    }
+
+    public String getWallModel() {
+        return wallModel;
     }
 
     public String getBedType() {
@@ -274,6 +300,10 @@ public class OptionsProperties {
         this.allowUnsupported = allowUnsupported;
     }
 
+    public void setMountedSlabDefault(String mountedSlabDefault) {
+        this.mountedSlabDefault = mountedSlabDefault;
+    }
+
     public void setNoParticle(Boolean noParticle) {
         this.noParticle = noParticle;
     }
@@ -306,6 +336,10 @@ public class OptionsProperties {
         this.layerSensitive = layerSensitive;
     }
 
+    public void setSoftLayer(Boolean softLayer) {
+        this.softLayer = softLayer;
+    }
+
     public void setSymmetrical(Boolean symmetrical) {
         this.symmetrical = symmetrical;
     }
@@ -328,6 +362,10 @@ public class OptionsProperties {
 
     public void setWallSize(String wallSize) {
         this.wallSize = wallSize;
+    }
+
+    public void setWallModel(String wallModel) {
+        this.wallModel = wallModel;
     }
 
     public void setBedType(String bedType) {
