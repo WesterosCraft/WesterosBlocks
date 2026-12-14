@@ -31,6 +31,8 @@ dependency (only `suggests` in `fabric.mod.json`), so nothing here runs in the
 | `assets/westerosblocks/polytone/custom_particles/*.json` | 6 custom particle types | hand-made |
 | `assets/westerosblocks/particles/*.json` | sprite lists for those particles (vanilla format) | hand-made |
 | `assets/minecraft/polytone/fluid_modifiers/water.json` | water tint and fog use `westerosblocks:water` | hand-made |
+| `assets/westerosblocks/dynmap/blockstateoverrides.json` | Dynmap tint list: block -> `westerosblocks:colormap/<id>` | `ModDynmapProvider` (datagen) |
+| `assets/westerosblocks/textures/colormap/*.png` | copies of the colormaps that list uses | `ModDynmapProvider` (datagen) |
 
 The generated files go to `src/main/generated/`, which is gitignored. Run
 `runDatagen` before building or they are missing from the jar.
@@ -61,6 +63,25 @@ The generated files go to `src/main/generated/`, which is gitignored. Run
   index.
 - To add a colormap: add the PNG to `polytone/colormaps/`, point a block's
   `colorMult` at it, run `runDatagen`.
+
+### Dynmap
+
+Dynmap (with DynmapBlockScan) renders the server map without Polytone. Without
+help it tints every face that has a `tintindex` with the vanilla grass
+colormap, so stone and other recoloured blocks come out green.
+`ModDynmapProvider` writes `assets/westerosblocks/dynmap/blockstateoverrides.json`
+with a `tinting` entry for every block `ModPolytoneProvider` tints (both read
+`BlockColormaps`), and copies each colormap it names from
+`polytone/colormaps/` to `textures/colormap/`, where Dynmap looks for
+`westerosblocks:colormap/<id>`.
+
+- A Dynmap override uses one colormap for the whole block. Blocks tinted only by
+  `grass` are left out, since Dynmap's own grass tint already fits them and an
+  override would tint every face.
+- Blocks with `colorMults` get their first colormap that is not `grass`
+  (`bushy_grass_*` gets its leaf colormap).
+- Nothing to edit by hand: change `colorMult`/`colorMults` or `color_maps.json`
+  and run `runDatagen`.
 
 ### Particle emitters
 
