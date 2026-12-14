@@ -20,6 +20,29 @@ This branch (`fabric-1.21.1`) is a port of the upstream **Forge 1.18.2** mod to
   `BlockState`, `Identifier`, `VoxelShape`, `appendProperties`.
 - Versions live in `gradle.properties`.
 
+## Docs and links
+
+Read these before changing behaviour:
+
+- GitHub wiki: https://github.com/WesterosCraft/WesterosBlocks/wiki
+  ([Block Definition File](https://github.com/WesterosCraft/WesterosBlocks/wiki/Block-Definition-File),
+  [Custom Block Types](https://github.com/WesterosCraft/WesterosBlocks/wiki/Custom-Block-Types)).
+  It was last edited in February 2025 and may predate this port; where it
+  disagrees with `schemas/` and the code, the repo wins.
+- Reference docs in this repo: [docs/polytone.md](docs/polytone.md),
+  [docs/connected-textures.md](docs/connected-textures.md),
+  [docs/azurelib.md](docs/azurelib.md) (see the sections below).
+- Player page on WesterosCraft: https://westeroscraft.com/docs/modpack/westerosblocks
+- Modrinth: https://modrinth.com/mod/westerosblocks. Its "Wiki" link
+  (`westeroscraft.github.io/WesterosBlocks/`) returns 404.
+- WesterosCraft modpack: https://modrinth.com/modpack/the-westeroscraft-modpack
+- Upstream docs for the dependencies: Polytone
+  https://github.com/MehVahdJukaar/polytone/wiki, Continuity
+  https://github.com/PepperCode1/Continuity/wiki, AzureLib
+  https://moddedmc.wiki/en/project/azurelib/latest/docs, Shield API
+  https://github.com/FabricExtras/ShieldAPI
+- Fabric docs for 1.21.1: https://docs.fabricmc.net/1.21.1/develop/
+
 ## Hard rule: existing worlds must load unchanged
 
 The server has large builds made of these blocks. **Never change the registry
