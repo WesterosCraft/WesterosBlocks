@@ -66281,6 +66281,9 @@
       "altCustomTags": {
         "solid": [
           "wool_block_ctm"
+        ],
+        "stairs,slab": [
+          "wool_block_ctm"
         ]
       },
       "baseLabel": "Black Wool",
@@ -66530,6 +66533,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -67226,6 +67232,9 @@
       "altCustomTags": {
         "solid": [
           "wool_block_ctm"
+        ],
+        "stairs,slab": [
+          "wool_block_ctm"
         ]
       },
       "baseLabel": "Brown Wool",
@@ -67901,6 +67910,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -68910,6 +68922,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -70508,6 +70523,9 @@
       "altCustomTags": {
         "solid": [
           "wool_block_ctm"
+        ],
+        "stairs,slab": [
+          "wool_block_ctm"
         ]
       },
       "baseLabel": "Green Wool",
@@ -71184,6 +71202,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -73420,6 +73441,9 @@
       "altCustomTags": {
         "solid": [
           "wool_block_ctm"
+        ],
+        "stairs,slab": [
+          "wool_block_ctm"
         ]
       },
       "baseLabel": "Light Blue Wool",
@@ -73462,6 +73486,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -73638,6 +73665,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -75850,6 +75880,9 @@
       "altCustomTags": {
         "solid": [
           "wool_block_ctm"
+        ],
+        "stairs,slab": [
+          "wool_block_ctm"
         ]
       },
       "baseLabel": "Orange Wool",
@@ -77789,6 +77822,9 @@
       "altCustomTags": {
         "solid": [
           "wool_block_ctm"
+        ],
+        "stairs,slab": [
+          "wool_block_ctm"
         ]
       },
       "baseLabel": "Pink Wool",
@@ -78246,6 +78282,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -79347,6 +79386,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },
@@ -85255,6 +85297,9 @@
       "altCustomTags": {
         "solid": [
           "wool_block_ctm"
+        ],
+        "stairs,slab": [
+          "wool_block_ctm"
         ]
       },
       "baseLabel": "White Wool",
@@ -86239,6 +86284,9 @@
       ],
       "altCustomTags": {
         "solid": [
+          "wool_block_ctm"
+        ],
+        "stairs,slab": [
           "wool_block_ctm"
         ]
       },

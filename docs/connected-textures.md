@@ -269,7 +269,7 @@ hand (or by one-off scripts).
 |---|---|---|
 | `westerosblocks:polished_stone_ctm` | 26 (`ashlar_full/*/all`, all also `connect_to_states=connectstate`) | block sets' `customTags` (every variant of the 26 `*_polished` sets) |
 | `westerosblocks:wool_ctm` | 16 (`wool/*/all`) | block sets' `customTags` (the 16 wool sets) |
-| `westerosblocks:wool_block_ctm` | 16 (`wool/*/block`) | `altCustomTags.solid` of the wool sets, plus vanilla wool in `block_tags.json` |
+| `westerosblocks:wool_block_ctm` | 16 (`wool/*/block`) | `altCustomTags.solid` and `altCustomTags["stairs,slab"]` of the wool sets, plus vanilla wool in `block_tags.json` |
 | `westerosblocks:wood_ctm` | 18 | `altCustomTags.solid` of the 14 wood sets, plus vanilla planks in `block_tags.json` |
 | `westerosblocks:plank_ctm` | 17 | `altCustomTags["stairs,slab,wall,hopper,tip"]` of the wood sets, plus vanilla wooden stairs and slabs |
 | `westerosblocks:connect_grassy_sand` | 3 (`grassy_sand/side_*`) | `block_tags.json` (sand, grassy sand, its slab and layer) |

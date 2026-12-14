@@ -29,6 +29,6 @@
   },
   "suggests": {
     "polytone": "*",
-    "westeroscontinuity": "*"
+    "westeros-continuity": "*"
   }
 }

@@ -139,13 +139,17 @@ public class BlockSetExpander {
         if (blockSet.getColorMult() != null) def.colorMult = blockSet.getColorMult();
         if (blockSet.getMapColor() != null) def.mapColor = blockSet.getMapColor();
 
-        // 3. Custom tags
-        if (altCustomTags != null && altCustomTags.containsKey(variant)) {
-            List<String> tags = altCustomTags.get(variant);
-            if (!tags.isEmpty()) def.customTags = tags;
-        } else if (blockSet.getCustomTags() != null) {
-            def.customTags = blockSet.getCustomTags();
+        // 3. Custom tags — merge base + variant-specific (alt) tags
+        List<String> mergedTags = new ArrayList<>();
+        if (blockSet.getCustomTags() != null) {
+            mergedTags.addAll(blockSet.getCustomTags());
         }
+        if (altCustomTags != null && altCustomTags.containsKey(variant)) {
+            for (String t : altCustomTags.get(variant)) {
+                if (!mergedTags.contains(t)) mergedTags.add(t);
+            }
+        }
+        if (!mergedTags.isEmpty()) def.customTags = mergedTags;
 
         // 4. Options — direct assignment, no Gson
         if (options != null && options.containsKey(variant)) {
