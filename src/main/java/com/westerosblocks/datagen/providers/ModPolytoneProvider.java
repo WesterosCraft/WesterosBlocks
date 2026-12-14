@@ -5,11 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.westerosblocks.WesterosBlocks;
-import com.westerosblocks.WesterosCreativeModeTabs;
-import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.BlockDefinitionRegistry;
-import com.westerosblocks.data.ColorMapDefinition;
-import com.westerosblocks.data.ColorMapEntry;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.DataOutput;
 import net.minecraft.data.DataProvider;
@@ -17,7 +13,6 @@ import net.minecraft.data.DataWriter;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
 
-import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
@@ -43,55 +38,16 @@ public class ModPolytoneProvider implements DataProvider {
 
         // Blocks with several colorMults, keyed by their ordered colormap ids. Each list
         // entry maps to the tint index of the same position (colorMults[0] -> tintindex 0).
+        // Polytone 1.21.1 replaces (not merges) the colormap when two modifiers target one
+        // block, so these get one indexed colormap instead of one file per colormap.
         Map<List<String>, List<String>> blocksByIndexedColormaps = new HashMap<>();
 
-        // Group blocks by their colorMult value(s)
-        for (BlockDefinition definition : registry.getAllDefinitions()) {
-            // Skip test blocks (blocks in westeros_test_tab)
-            if (WesterosCreativeModeTabs.isTestBlock(definition)) {
-                continue;
+        for (BlockColormaps.Entry entry : BlockColormaps.collect()) {
+            if (entry.indexed()) {
+                blocksByIndexedColormaps.computeIfAbsent(entry.colormapIds(), k -> new ArrayList<>()).add(entry.blockId());
+            } else {
+                blocksByColormap.computeIfAbsent(entry.colormapIds().get(0), k -> new ArrayList<>()).add(entry.blockId());
             }
-
-            String blockId = WesterosBlocks.MOD_ID + ":" + definition.getBlockName();
-
-            // Multiple colorMults: one modifier with an indexed colormap. Polytone 1.21.1
-            // replaces (not merges) the colormap when two modifiers target one block, so
-            // listing the block under each colormap separately would tint every index the same.
-            if (definition.hasColorMults()) {
-                List<String> colormapIds = definition.getColorMults().stream()
-                        .map(this::extractColormapId)
-                        .toList();
-                blocksByIndexedColormaps.computeIfAbsent(colormapIds, k -> new ArrayList<>()).add(blockId);
-                continue;
-            }
-
-            // Single colorMult: one colormap for every tint index
-            if (definition.hasColorMult()) {
-                String colorMult = definition.getColorMult();
-                String colormapId = extractColormapId(colorMult);
-                blocksByColormap.computeIfAbsent(colormapId, k -> new ArrayList<>()).add(blockId);
-            }
-        }
-
-        // Merge vanilla blocks from color_maps.json
-        ColorMapDefinition colorMaps = registry.getColorMaps();
-        int vanillaBlockCount = 0;
-        if (colorMaps != null && colorMaps.hasColorMaps()) {
-            for (ColorMapEntry entry : colorMaps.getColorMaps()) {
-                if (entry.hasColorMult() && entry.hasBlockNames()) {
-                    String colorMult = entry.getColorMult();
-                    // Skip hex colors (e.g., "#FFFFFF") as they don't reference colormap textures
-                    if (colorMult.startsWith("#")) {
-                        WesterosBlocks.LOGGER.debug("Skipping hex color {} for blocks: {}", colorMult, entry.getBlockNames());
-                        continue;
-                    }
-                    String colormapId = extractColormapId(colorMult);
-                    List<String> blockIds = entry.getBlockNames();
-                    blocksByColormap.computeIfAbsent(colormapId, k -> new ArrayList<>()).addAll(blockIds);
-                    vanillaBlockCount += blockIds.size();
-                }
-            }
-            WesterosBlocks.LOGGER.info("Added {} vanilla/external blocks from color_maps.json", vanillaBlockCount);
         }
 
         if (blocksByColormap.isEmpty() && blocksByIndexedColormaps.isEmpty()) {
@@ -142,16 +98,6 @@ public class ModPolytoneProvider implements DataProvider {
         Identifier fileId = Identifier.of(WesterosBlocks.MOD_ID, fileName);
         futures.add(DataProvider.writeToPath(writer, json, blockModifiersPathResolver.resolveJson(fileId)));
         futures.add(DataProvider.writeToPath(writer, json, itemModifiersPathResolver.resolveJson(fileId)));
-    }
-
-    /**
-     * Extracts the colormap identifier from a colorMult value.
-     * E.g., "westerosblocks:sand" -> "sand", the older "textures/colormap/sand" -> "sand",
-     * "birch" -> "birch". Colormaps live in assets/westerosblocks/polytone/colormaps/.
-     */
-    private String extractColormapId(String colorMult) {
-        String id = colorMult.substring(colorMult.indexOf(':') + 1);
-        return id.substring(id.lastIndexOf('/') + 1);
     }
 
     @Override
