@@ -9,7 +9,7 @@
     "homepage": "https://www.westeroscraft.com",
     "sources": "https://github.com/WesterosCraft/WesterosBlocks"
   },
-  "license": "CC0-1.0",
+  "license": ["Apache-2.0", "LicenseRef-WesterosBlocks-Assets"],
   "icon": "icon.png",
   "environment": "*",
   "entrypoints": {

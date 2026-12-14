@@ -23,3 +23,9 @@ WesterosBlocks is a Minecraft 1.21.1 Fabric mod that adds thousands of custom bl
 # Clean build artifacts
 ./gradlew clean
 ```
+
+## License
+
+- **Code:** [Apache License 2.0](LICENSE). Copyright WesterosCraft and the WesterosBlocks contributors.
+- **Textures, models and sounds:** not covered by Apache. See [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Credit is required and they may not be sold.
+- **Third-party art and sounds:** under their own creators' terms. See [CONTRIBUTORS.md](CONTRIBUTORS.md).

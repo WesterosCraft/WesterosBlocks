@@ -83,6 +83,7 @@ jar {
     from("LICENSE") {
         rename { "${it}_${inputs.properties.archivesName}" }
     }
+    from("LICENSE-ASSETS.md", "CONTRIBUTORS.md")
 }
 
 tasks.withType(AbstractArchiveTask).configureEach {
