@@ -1,5 +1,34 @@
 # Changelog
 
+## December 2026 (2.7.5+mc1.21.1)
+
+Replaces the 2.7.3 and 2.7.4 betas on Modrinth. Those files were built without
+the generated block states, models, names and tags, so blocks showed up broken.
+Use this version instead.
+
+### New Blocks
+
+- `small_ceramic_jar`
+- `jungle_ladder`
+- `birch_step_stairs`
+- `jungle_step_stairs`
+- `northern_step_stairs`
+- `spruce_step_stairs`
+- 27 Westerlands house banners (listed under November 2026)
+
+### Updated Blocks
+
+- `tall_door` — works with redstone, plays the open/close sounds of its wood type, and has correct left- and right-hinge models.
+- Full wool blocks connect to matching wool stairs and slabs without a border line.
+- Walls, fences, panes, balconies and vines no longer draw all their random textures on top of each other.
+- Bushy grass uses the right tint on both its grass and its leaves.
+
+### Other
+
+- Requires AzureLib 3.2.11, Shield API 2.2.0 and Fabric API 0.116.19 or newer on both client and server.
+- Removed thousands of unused textures.
+- Code is licensed under Apache 2.0. Textures, models and sounds have their own terms in `LICENSE-ASSETS.md`.
+
 ## November 2026
 
 ### New Blocks
