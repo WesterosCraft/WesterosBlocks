@@ -1,27 +1,27 @@
+# WesterosBlocks
 
-## Project Overview
+Thousands of decorative building blocks for the [WesterosCraft](https://westeroscraft.com/) server and modpack. Blocks are declared in JSON (`src/main/resources/definitions/WesterosBlocks.json`) and turned into blocks, models, tags and translations at startup and in datagen.
 
-WesterosBlocks is a Minecraft 1.21.1 Fabric mod that adds thousands of custom blocks with a data-driven JSON definition system. The mod uses a sophisticated block registration and data generation architecture to create blocks from JSON definitions rather than hardcoding them.
+Minecraft 1.21.1, Fabric, Java 21. Mod id `westerosblocks`. Install on both client and server.
 
-**Mod ID**: `westerosblocks`
-**Minecraft Version**: 1.21.1
-**Mod Loader**: Fabric
-**Java Version**: 21
+- Download: [Modrinth](https://modrinth.com/mod/westerosblocks), or the [WesterosCraft modpack](https://modrinth.com/modpack/the-westeroscraft-modpack)
+- Player guide: [westeroscraft.com/docs/modpack/westerosblocks](https://westeroscraft.com/docs/modpack/westerosblocks)
+- Block definition format: [wiki](https://github.com/WesterosCraft/WesterosBlocks/wiki) and the JSON schemas in `schemas/`
+- Contributor and agent notes: [AGENTS.md](AGENTS.md), [docs/](docs/)
 
-## Build Commands
+## Requirements
+
+- [Fabric API](https://modrinth.com/mod/fabric-api) 0.116.19 or newer
+- [AzureLib](https://modrinth.com/mod/azurelib) 3.2.11 or newer
+- [Shield API](https://modrinth.com/mod/shield-api) 2.2.0 or newer
+- Recommended on clients: [Polytone](https://modrinth.com/mod/polytone) and [WesterosContinuity](https://modrinth.com/mod/westeroscontinuity), which the textures are made for
+
+## Building
 
 ```bash
-# Build the mod (creates JAR in build/libs/)
-./gradlew build
-
-# Run Minecraft client with the mod
-./gradlew runClient
-
-# Run data generation (generates block states, models, lang files)
-./gradlew runDatagen
-
-# Clean build artifacts
-./gradlew clean
+./gradlew runDatagen   # generate blockstates, models, tags and lang first
+./gradlew build        # jar in build/libs/
+./gradlew runClient    # dev client
 ```
 
 ## License
