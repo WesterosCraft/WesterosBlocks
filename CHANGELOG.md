@@ -1,5 +1,11 @@
 # Changelog
 
+## December 2026 (2.7.7+mc1.21.1)
+
+### Other
+
+- Stone and other recoloured blocks no longer show up green on the Dynmap web map. The mod now includes a tint list that Dynmap reads through DynmapBlockScan. Nothing changes in game.
+
 ## December 2026 (2.7.6+mc1.21.1)
 
 Replaces the 2.7.3 and 2.7.4 betas on Modrinth. Those files were built without
