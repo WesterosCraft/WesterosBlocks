@@ -11,7 +11,7 @@ of decorative blocks for the WesterosCraft server. Blocks are data-driven: they
 are declared in JSON and turned into blocks, block states, models, tags and lang
 entries at startup and in datagen.
 
-This branch (`1.21.1-fabric`) is a port of the upstream **Forge 1.18.2** mod to
+This branch (`fabric-1.21.1`) is a port of the upstream **Forge 1.18.2** mod to
 **Fabric on Minecraft 1.21.1**.
 
 - Stay on Minecraft 1.21.1. Do not bump `minecraft_version`, Yarn, Fabric API or
@@ -204,11 +204,9 @@ block names and state values identical so 1.18.2 worlds still load.
 
 ## Git and pull requests
 
-- Work on a feature branch off `1.21.1-fabric` and open PRs against
-  `1.21.1-fabric` on **`jacobgranberry/WesterosBlocks`** (Jacob's fork).
-- **Never push to or open PRs on `WesterosCraft/WesterosBlocks`.** On Jacob's
-  machine that upstream repo is the `origin` remote and the fork is `fork`, so
-  push with `git push fork <branch>` there. Check `git remote -v` before pushing
-  anywhere.
+- `WesterosCraft/WesterosBlocks` (the `origin` remote) is the only repo to use.
+  `fabric-1.21.1` is the default branch and where work happens. The old
+  `jacobgranberry/WesterosBlocks` fork is retired; do not push to it.
+- Ask Jacob before pushing.
 - Keep PRs focused; several refactors may be open at once, so avoid unrelated
   edits to shared files.
