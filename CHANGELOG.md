@@ -1,6 +1,6 @@
 # Changelog
 
-## December 2026 (2.7.5+mc1.21.1)
+## December 2026 (2.7.6+mc1.21.1)
 
 Replaces the 2.7.3 and 2.7.4 betas on Modrinth. Those files were built without
 the generated block states, models, names and tags, so blocks showed up broken.
@@ -30,6 +30,8 @@ Use this version instead.
 - Requires AzureLib 3.2.11, Shield API 2.2.0 and Fabric API 0.116.19 or newer on both client and server.
 - Removed thousands of unused textures.
 - Corrected the mod id used to suggest WesterosContinuity (`westeros-continuity`).
+- The optional `blocksets.json` export no longer lists test blocks that are not in the released mod.
+- Removed three old biome names from the `grassy_sand` connected textures, which only caused log warnings.
 - Code is licensed under Apache 2.0. Textures, models and sounds have their own terms in `LICENSE-ASSETS.md`.
 
 ## November 2026

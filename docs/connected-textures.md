@@ -328,11 +328,9 @@ fixes change how existing builds look.
    `minecraft/optifine/ctm/{oak,spruce,jungle}_planks.properties` are `repeat`
    files, so their `connect_to_tag=westerosblocks:plank_ctm` does nothing. They
    still repeat-texture vanilla planks.
-5. **Pre-1.18 biome ids (2 files).** `grassy_sand/side_b.properties` and
-   `grassy_sand/side_default.properties` list `minecraft:taiga_mountains`,
-   `minecraft:extreme_hills` and `minecraft:taiga_hills`. They don't exist in
-   1.21.1, so they log a warning and match nothing. The modern ids are already
-   in the same lists, so behavior is right; remove them to quiet the log.
+5. **Fixed in 2.7.6:** `grassy_sand/side_b.properties` and
+   `grassy_sand/side_default.properties` listed three biome ids that don't
+   exist in 1.21.1 and logged warnings. They were removed; behavior is the same.
 6. **Fixed in 2.7.2:** `fabric.mod.json` suggested the wrong mod id for
    WesterosContinuity. It now uses `westeros-continuity`.
 7. **No-op lines.** `layer=` on 678 non-overlay files and `connect=` on 93

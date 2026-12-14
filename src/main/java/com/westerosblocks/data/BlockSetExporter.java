@@ -3,6 +3,7 @@ package com.westerosblocks.data;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.westerosblocks.WesterosBlocks;
+import com.westerosblocks.WesterosCreativeModeTabs;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.File;
@@ -43,8 +44,15 @@ public class BlockSetExporter {
 
         List<BlockSetDefinition> blockSets = BlockDefinitionRegistry.getInstance().getBlockSetDefinitions();
 
+        // Test blocks are only registered in development (see ModBlocks), so leave them out otherwise.
+        boolean isDevelopment = FabricLoader.getInstance().isDevelopmentEnvironment();
+
         BlockSetFile bsf = new BlockSetFile();
         for (BlockSetDefinition blockSet : blockSets) {
+            if (!isDevelopment && WesterosCreativeModeTabs.TEST_TAB_NAME.equals(blockSet.getCreativeTab())) {
+                continue;
+            }
+
             BlockSetFileSetDef bsfSet = new BlockSetFileSetDef();
             bsfSet.id = WesterosBlocks.MOD_ID + ":" + blockSet.getBaseBlockName();
             if (blockSet.getBaseLabel() != null) {
@@ -78,7 +86,7 @@ public class BlockSetExporter {
         try (FileWriter writer = new FileWriter(outputFile)) {
             Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
             gson.toJson(bsf, writer);
-            WesterosBlocks.LOGGER.info("Successfully exported {} block sets to {}", blockSets.size(), BLOCKSET_FILENAME);
+            WesterosBlocks.LOGGER.info("Successfully exported {} block sets to {}", bsf.blocksets.size(), BLOCKSET_FILENAME);
         } catch (IOException e) {
             WesterosBlocks.LOGGER.error("Failed to export " + BLOCKSET_FILENAME, e);
         }
