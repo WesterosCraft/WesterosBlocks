@@ -18,15 +18,18 @@ Use this version instead.
 
 ### Updated Blocks
 
-- `tall_door` — works with redstone, plays the open/close sounds of its wood type, and has correct left- and right-hinge models.
+- `tall_door` — works with redstone, plays the open/close sounds of its wood type, has correct left- and right-hinge models and an updated texture, and mobs can path through it only when it is open.
 - Full wool blocks connect to matching wool stairs and slabs without a border line.
-- Walls, fences, panes, balconies and vines no longer draw all their random textures on top of each other.
+- Fixed 162 blocks (84 walls, 75 fences, 2 vines, 1 pane) that drew all their random textures on top of each other. Each piece now picks one, as it did in 1.18.2, so existing builds with these blocks can look different.
 - Bushy grass uses the right tint on both its grass and its leaves.
+- Fixed the powered activator rail texture, which now animates.
+- `long_vase` — adjusted two of its rotated models.
 
 ### Other
 
 - Requires AzureLib 3.2.11, Shield API 2.2.0 and Fabric API 0.116.19 or newer on both client and server.
 - Removed thousands of unused textures.
+- Corrected the mod id used to suggest WesterosContinuity (`westeros-continuity`).
 - Code is licensed under Apache 2.0. Textures, models and sounds have their own terms in `LICENSE-ASSETS.md`.
 
 ## November 2026

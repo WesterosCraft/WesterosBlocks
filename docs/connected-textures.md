@@ -333,9 +333,8 @@ fixes change how existing builds look.
    `minecraft:extreme_hills` and `minecraft:taiga_hills`. They don't exist in
    1.21.1, so they log a warning and match nothing. The modern ids are already
    in the same lists, so behavior is right; remove them to quiet the log.
-6. **Wrong mod id in `fabric.mod.json`.** It `suggests` `westeroscontinuity`,
-   but the fork's id is `westeros-continuity`, so the hint never matches.
-   Harmless.
+6. **Fixed in 2.7.2:** `fabric.mod.json` suggested the wrong mod id for
+   WesterosContinuity. It now uses `westeros-continuity`.
 7. **No-op lines.** `layer=` on 678 non-overlay files and `connect=` on 93
    `fixed` files are ignored. `awning_red` uses `wool/red/all` but is not in
    `wool_ctm`, so its faces always show the unconnected tile (probably fine).
