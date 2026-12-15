@@ -23,7 +23,7 @@ Credit artists in `CONTRIBUTORS.md` when their work goes in.
 | 2 | Maester tools | New | `tham maester tools.zip` | done, unreleased | |
 | 3 | Red wood door and red wood shutter | New | `red wood door.zip` | done, unreleased | |
 | 4 | Peach basket and peach crate | New | `peaches.zip` | done, unreleased | |
-| 5 | Powdered snow | Unclear | `powder_snow.zip` | question | New block, or a retexture of vanilla powder snow? |
+| 5 | Powdered snow | Unclear | `powder_snow.zip` | done, unreleased | Jacob said yes on 2026-12-15. Replaces the look of vanilla powder snow: texture, block model and bucket icon in `assets/minecraft`. |
 | 6 | Silver tin bricks and gold crate | New | `metal variants.zip` | done, unreleased | Artist says block definitions are not included. `silver_tin_crate` and `iron_crate` already exist. |
 | 7 | Bookshelf Library | Fix | `bookshelf_library.zip` | question | Committed on `fabric-1.21.1` for side1 only. The zip had the same tile for side1 and side2, which Jacob says was not intended, so side2 keeps its old tile. Ask P00lsClosed for the right side2 tile. |
 | 8 | Reinforced oak fence, vine fences and grapevine fences: 9 PNGs replacing outdated plank textures | Fix | `Fence Fixes.zip` | done, unreleased | Committed on `fabric-1.21.1`. All 9 textures replaced. |
@@ -82,4 +82,4 @@ Checked 2026-12-14: every texture a zip's models name must exist in the zip or t
 
 Block names for each zip are in `CHANGELOG.md` under Unreleased. Only the new files went in: models were copied under the new block names in `models/block/custom/<name>/` and their textures moved to their own folders (`trophies/`, `citadel/`, `vases/`, `buckets/`, `iron_grate/`, `organ_jar/`, `firewood/`, `maester_tools/`). No existing model or texture was overwritten. The organ jar zip had two heart jars that differ only in the glass; one was added.
 
-Waiting on Jacob: `powder_snow.zip` (replaces vanilla powder snow), `3d_plate.zip` and `3d_pewter.zip` (change the existing plates), `watlle_fence_update.zip` (changes the existing wattle fences), and `fallen_leaves_.zip` (textures don't match the oak, weirwood, birch and jungle list).
+Waiting on Jacob: `3d_plate.zip` and `3d_pewter.zip` (change the existing plates), `watlle_fence_update.zip` (changes the existing wattle fences), and `fallen_leaves_.zip` (textures don't match the oak, weirwood, birch and jungle list).

@@ -49,5 +49,5 @@ Special thanks to Doku, Misa, Hickerydickery, WantedRobot, SMP, WhitefireNeo, Mo
 
 Texture work sent in by WesterosCraft players:
 
-* P00lsClosed - Fence texture fixes, Library Bookshelf fix, utility blocks, maester tools, red wood door and shutters, peach basket and crate, gold crate, silver tin bricks
+* P00lsClosed - Fence texture fixes, Library Bookshelf fix, utility blocks, maester tools, red wood door and shutters, peach basket and crate, gold crate, silver tin bricks, powder snow
 * Tobi - House banner fixes, pelts, wall trophies, cadaver, vases, buckets, iron grates, organ jars, firewood edges

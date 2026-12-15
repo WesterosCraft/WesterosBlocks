@@ -25,6 +25,7 @@ From Tobi (working names, may change before release):
 
 ### Updated Blocks
 
+- Vanilla powder snow has a new texture and bucket icon, and you can see its inside faces when you stand in it (P00lsClosed).
 - Reinforced oak fence, and the oak, birch, jungle and spruce fences with vines and with grapes, use the current plank textures again (P00lsClosed).
 - `bookshelf_library`: fixed one of its connected textures (P00lsClosed).
 - Fixed the textures of 15 house banners: Brune of Brownhollow, Cassel, Caswell, Gaunt, Grell, Grimm of Greyshield, Haigh, Hoare (old), Merryweather, Oakheart, Pommingham, Risley, Staunton, Whitehill and Yronwood (Tobi).
