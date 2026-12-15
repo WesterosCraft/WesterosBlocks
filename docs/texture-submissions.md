@@ -49,3 +49,20 @@ because Tobi's messages follow directly; confirm before crediting.
 | 20 | 3D plate, empty and full | Update | `3d_plate.zip` | received | Existing block `wooden_plate`; keep its `empty` and `food` states. |
 | 21 | 3D pewter, empty and full | Update | `3d_pewter.zip` | received | Probably existing block `pewter_plate`; keep its `empty` and `food` states. |
 | 22 | 3D iron grate: corner, side, top and edge | New | `iron grates.zip` | received | Zip also has rusted and disintegrating textures. Decide whether those become blocks too. |
+
+## Files that would overwrite existing ones
+
+Checked 2026-12-14 by comparing every file under `assets/westerosblocks/` in the zips with the repo and the generated assets. The fix zips (rows 7, 8, 13) only replace the textures they meant to. The zips for new blocks also carry existing model files, most likely reused as templates in Blockbench. Copying them in as they are would change blocks already placed on the server, so take only the new block's files and give its models new names.
+
+| Zip | Existing files it would replace |
+|---|---|
+| `3d_pewter.zip` | `pewter_plate` models (meant, row 21) and 3 `plate/` textures, including the shared `plate/food` |
+| `3d_plate.zip` | `wooden_plate` models (meant, row 20) and 2 `plate/` textures, including the shared `plate/food` |
+| `bucket.zip` | Models of `skull`, `generic_head`, `wight_head`, `helmet`, `cabbage`, `purple_cabbage`, `axe_block`, `cleaver_block`, `dagger_block`, `pickaxe_block`, `pitchfork_block` |
+| `cadavar.zip` | `skull` models |
+| `fallen_leaves_.zip` | `skull` and `helmet` models |
+| `firewood_edges.zip` | `piston_extension` and `sticky_piston_extension` models |
+| `iron grates.zip` | `axe_block`, `cleaver_block`, `dagger_block`, `pickaxe_block`, `pitchfork_block` models |
+| `organ_jar.zip` | Models of `glass_flagon`, `citadel_glass_candle_black/green`, `baelors_sphere_crone_yellow`, `baelors_sphere_father_green` |
+| `wall_skull&pelts_v2 (1).zip` | `skull`, `helmet`, `purple_cabbage` and `ghostskin` models |
+| `watlle_fence_update.zip` | `red_mushroom_1` to `_6` models, and the `wattle_fence_dark` and `wattle_fence_light` textures |
