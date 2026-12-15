@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+### New Blocks
+
+From P00lsClosed:
+
+- Utility blocks: `ask_first_utility_block`, `closed_utility_block`, `open_utility_block`, `test_on_plot_utility_block`
+- `maester_tools`: a flat set of maester's tools with four looks (use it to switch)
+- `red_door` and `red_window_shutters` in red wood
+- `peach_basket`, `peach_basket_slab`, `peach_crate` and `gold_crate`
+- Silver tin brick: `silver_tin_brick` with stairs, slab, wall, fence, hopper and tip
+
+From Tobi (working names, may change before release):
+
+- Pelts: `bear_pelt`, `lion_pelt`, `night_cat_pelt`
+- Wall trophies: `wall_boar_skull`, `wall_wolf_skull`, `wall_large_deer_skull`, `wall_small_deer_skull`, `antler_sconce`
+- `cadaver` (laid out for the Citadel)
+- `long_decorated_vase` and `round_vase`
+- Wooden buckets: `bucket_1` to `bucket_6` (empty and with different fillings)
+- Iron grates: `iron_grate`, `iron_grate_low`, `iron_grate_narrow`, `iron_grate_small`, `iron_grate_floor`
+- Organ jars: `organ_jar_eye`, `organ_jar_brain`, `organ_jar_heart`, `organ_jar_fetus`
+- Firewood edges: `firewood_edge_1` to `firewood_edge_3`
+
 ### Updated Blocks
 
 - Reinforced oak fence, and the oak, birch, jungle and spruce fences with vines and with grapes, use the current plank textures again (P00lsClosed).

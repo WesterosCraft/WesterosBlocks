@@ -2000,6 +2000,206 @@
       }
     },
     {
+      "blockName": "long_decorated_vase",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "pot",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Long Decorated Vase",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.381,
+        "xMax": 0.756,
+        "yMin": 0.063,
+        "yMax": 0.813,
+        "zMin": 0,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "round_vase",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "pot",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Round Vase",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.156,
+        "xMax": 0.844,
+        "yMin": 0,
+        "yMax": 0.813,
+        "zMin": 0.156,
+        "zMax": 0.844
+      }
+    },
+    {
+      "blockName": "bucket_1",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Bucket 1",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.255,
+        "xMax": 0.745,
+        "yMin": 0,
+        "yMax": 0.531,
+        "zMin": 0.267,
+        "zMax": 0.733
+      }
+    },
+    {
+      "blockName": "bucket_2",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Bucket 2",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.255,
+        "xMax": 0.745,
+        "yMin": 0,
+        "yMax": 0.531,
+        "zMin": 0.267,
+        "zMax": 0.733
+      }
+    },
+    {
+      "blockName": "bucket_3",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Bucket 3",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.255,
+        "xMax": 0.745,
+        "yMin": 0,
+        "yMax": 0.531,
+        "zMin": 0.267,
+        "zMax": 0.733
+      }
+    },
+    {
+      "blockName": "bucket_4",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Bucket 4",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.255,
+        "xMax": 0.745,
+        "yMin": 0,
+        "yMax": 0.531,
+        "zMin": 0.267,
+        "zMax": 0.733
+      }
+    },
+    {
+      "blockName": "bucket_5",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Bucket 5",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.255,
+        "xMax": 0.745,
+        "yMin": 0,
+        "yMax": 0.531,
+        "zMin": 0.244,
+        "zMax": 0.733
+      }
+    },
+    {
+      "blockName": "bucket_6",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Bucket 6",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.255,
+        "xMax": 0.745,
+        "yMin": 0,
+        "yMax": 0.531,
+        "zMin": 0.267,
+        "zMax": 0.733
+      }
+    },
+    {
       "blockName": "small_ceramic_jar",
       "blockType": "cuboid-16way",
       "strength": 3,
@@ -30858,6 +31058,76 @@
       "itemTextureIndex": 2
     },
     {
+      "blockName": "maester_tools",
+      "blockType": "cuboid-nsew",
+      "strength": 1,
+      "soundGroup": "metal",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_tool_blocks_tab",
+      "label": "Maester Tools",
+      "options": {
+        "toggleOnUse": true
+      },
+      "states": [
+        {
+          "stateID": "tools1",
+          "isCustomModel": true,
+          "boundingBox": {
+            "xMin": 0,
+            "xMax": 1,
+            "yMin": 0,
+            "yMax": 0.0625,
+            "zMin": 0,
+            "zMax": 1
+          }
+        },
+        {
+          "stateID": "tools2",
+          "isCustomModel": true,
+          "boundingBox": {
+            "xMin": 0,
+            "xMax": 1,
+            "yMin": 0,
+            "yMax": 0.0625,
+            "zMin": 0,
+            "zMax": 1
+          }
+        },
+        {
+          "stateID": "tools3",
+          "isCustomModel": true,
+          "boundingBox": {
+            "xMin": 0,
+            "xMax": 1,
+            "yMin": 0,
+            "yMax": 0.0625,
+            "zMin": 0,
+            "zMax": 1
+          }
+        },
+        {
+          "stateID": "tools4",
+          "isCustomModel": true,
+          "boundingBox": {
+            "xMin": 0,
+            "xMax": 1,
+            "yMin": 0,
+            "yMax": 0.0625,
+            "zMin": 0,
+            "zMax": 1
+          }
+        }
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true
+    },
+    {
       "blockName": "cleaver_block",
       "blockType": "cuboid-nsew",
       "strength": 5,
@@ -31310,6 +31580,231 @@
         "xMax": 0.7,
         "yMin": 0,
         "yMax": 1,
+        "zMin": 0,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "bear_pelt",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wool",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Bear Pelt",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 0.125,
+        "zMin": 0,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "lion_pelt",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wool",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Lion Pelt",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 0.125,
+        "zMin": 0,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "night_cat_pelt",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "wool",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Night Cat Pelt",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 0.125,
+        "zMin": 0,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "wall_boar_skull",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "bone",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Wall Boar Skull",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.281,
+        "xMax": 0.719,
+        "yMin": 0.125,
+        "yMax": 0.802,
+        "zMin": 0.399,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "wall_wolf_skull",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "bone",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Wall Wolf Skull",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.281,
+        "xMax": 0.719,
+        "yMin": 0.125,
+        "yMax": 0.802,
+        "zMin": 0.399,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "wall_large_deer_skull",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "bone",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Wall Large Deer Skull",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0.026,
+        "yMax": 1,
+        "zMin": 0.438,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "wall_small_deer_skull",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "bone",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Wall Small Deer Skull",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.106,
+        "xMax": 1,
+        "yMin": 0.026,
+        "yMax": 1,
+        "zMin": 0.703,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "antler_sconce",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "bone",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Antler Sconce",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.344,
+        "xMax": 0.656,
+        "yMin": 0.119,
+        "yMax": 0.719,
+        "zMin": 0.719,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "cadaver",
+      "blockType": "cuboid-16way",
+      "strength": 2,
+      "soundGroup": "cloth",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Cadaver",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 0.5,
         "zMin": 0,
         "zMax": 1
       }
@@ -31770,6 +32265,131 @@
       "itemTextureIndex": 4
     },
     {
+      "blockName": "iron_grate",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "metal",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_tool_blocks_tab",
+      "label": "Iron Grate",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 1,
+        "zMin": 0.441,
+        "zMax": 0.566
+      }
+    },
+    {
+      "blockName": "iron_grate_low",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "metal",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_tool_blocks_tab",
+      "label": "Low Iron Grate",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 0.563,
+        "zMin": 0.441,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "iron_grate_narrow",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "metal",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_tool_blocks_tab",
+      "label": "Narrow Iron Grate",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.563,
+        "yMin": 0,
+        "yMax": 1,
+        "zMin": 0.441,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "iron_grate_small",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "metal",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_tool_blocks_tab",
+      "label": "Small Iron Grate",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.563,
+        "yMin": 0,
+        "yMax": 0.563,
+        "zMin": 0.453,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "iron_grate_floor",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "metal",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_tool_blocks_tab",
+      "label": "Iron Floor Grate",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0.438,
+        "yMax": 0.563,
+        "zMin": 0,
+        "zMax": 1
+      }
+    },
+    {
       "blockName": "river_road_marker",
       "blockType": "cuboid-nsew",
       "strength": 5,
@@ -32218,6 +32838,81 @@
           ]
         }
       ]
+    },
+    {
+      "blockName": "firewood_edge_1",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Firewood Edge 1",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 0.7,
+        "zMin": 0,
+        "zMax": 0.931
+      }
+    },
+    {
+      "blockName": "firewood_edge_2",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Firewood Edge 2",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 1,
+        "zMin": 0,
+        "zMax": 1
+      }
+    },
+    {
+      "blockName": "firewood_edge_3",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "wood",
+      "harvestLevel": [
+        {
+          "tool": "axe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Firewood Edge 3",
+      "renderLayer": "cutout",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 1,
+        "yMin": 0,
+        "yMax": 0.75,
+        "zMin": 0,
+        "zMax": 1
+      }
     },
     {
       "blockName": "wagon_wheel__axle",
@@ -33943,6 +34638,110 @@
       ]
     },
     {
+      "blockName": "organ_jar_eye",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "glass",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Organ Jar with Eye",
+      "renderLayer": "translucent",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.25,
+        "xMax": 0.75,
+        "yMin": 0,
+        "yMax": 0.875,
+        "zMin": 0.25,
+        "zMax": 0.75
+      },
+      "alphaRender": true
+    },
+    {
+      "blockName": "organ_jar_brain",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "glass",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Organ Jar with Brain",
+      "renderLayer": "translucent",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.156,
+        "xMax": 0.844,
+        "yMin": 0,
+        "yMax": 0.875,
+        "zMin": 0.25,
+        "zMax": 0.75
+      },
+      "alphaRender": true
+    },
+    {
+      "blockName": "organ_jar_heart",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "glass",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Organ Jar with Heart",
+      "renderLayer": "translucent",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.156,
+        "xMax": 0.844,
+        "yMin": 0,
+        "yMax": 0.875,
+        "zMin": 0.25,
+        "zMax": 0.75
+      },
+      "alphaRender": true
+    },
+    {
+      "blockName": "organ_jar_fetus",
+      "blockType": "cuboid-nsew",
+      "strength": 2,
+      "soundGroup": "glass",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_decor_tab",
+      "label": "Organ Jar with Fetus",
+      "renderLayer": "translucent",
+      "nonOpaque": true,
+      "isCustomModel": true,
+      "boundingBox": {
+        "xMin": 0.156,
+        "xMax": 0.844,
+        "yMin": 0,
+        "yMax": 0.875,
+        "zMin": 0.25,
+        "zMax": 0.75
+      },
+      "alphaRender": true
+    },
+    {
       "blockName": "hemp_dense",
       "blockType": "cuboid",
       "soundGroup": "cloth",
@@ -35130,6 +35929,23 @@
       "textures": [
         "wood/oak/door_top",
         "wood/oak/door_bottom"
+      ],
+      "customItemTexture": true
+    },
+    {
+      "blockName": "red_door",
+      "blockType": "door",
+      "strength": 2,
+      "soundGroup": "wood",
+      "mapColor": "TERRACOTTA_RED",
+      "creativeTab": "westeros_wood_planks_tab",
+      "label": "Red Wood Door",
+      "options": {
+        "allowUnsupported": true
+      },
+      "textures": [
+        "wood/red/door_top",
+        "wood/red/door_bottom"
       ],
       "customItemTexture": true
     },
@@ -38942,6 +39758,21 @@
       },
       "textures": [
         "wood/oak/shutters"
+      ]
+    },
+    {
+      "blockName": "red_window_shutters",
+      "blockType": "halfdoor",
+      "strength": 2,
+      "soundGroup": "wood",
+      "mapColor": "TERRACOTTA_RED",
+      "creativeTab": "westeros_windows_glass_tab",
+      "label": "Red Wood Window Shutters",
+      "options": {
+        "allowUnsupported": true
+      },
+      "textures": [
+        "wood/red/shutters"
       ]
     },
     {
@@ -46242,6 +47073,26 @@
       ]
     },
     {
+      "blockName": "peach_basket_slab",
+      "blockType": "slab",
+      "strength": 2,
+      "soundGroup": "cloth",
+      "mapColor": "BROWN",
+      "harvestLevel": [
+        {
+          "tool": "shovel",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_food_blocks_tab",
+      "label": "Peach Basket Slab",
+      "textures": [
+        "wood/oak/all_lines",
+        "crate_block/basket_peach",
+        "crate_block/basket_side_slab"
+      ]
+    },
+    {
       "blockName": "apricot_basket_slab",
       "blockType": "slab",
       "strength": 2,
@@ -46934,6 +47785,20 @@
       ]
     },
     {
+      "blockName": "peach_basket",
+      "blockType": "solid",
+      "strength": 2,
+      "soundGroup": "cloth",
+      "mapColor": "BROWN",
+      "creativeTab": "westeros_food_blocks_tab",
+      "label": "Peach Basket",
+      "textures": [
+        "wood/oak/all_lines",
+        "crate_block/basket_peach",
+        "crate_block/basket_side"
+      ]
+    },
+    {
       "blockName": "apple_crate",
       "blockType": "solid",
       "strength": 2,
@@ -46960,6 +47825,38 @@
           "textures": [
             "crate_block/side_bot3",
             "crate_block/crate_top_apples",
+            "crate_block/side_bot3"
+          ]
+        }
+      ]
+    },
+    {
+      "blockName": "peach_crate",
+      "blockType": "solid",
+      "strength": 2,
+      "soundGroup": "wood",
+      "mapColor": "TERRACOTTA_BROWN",
+      "creativeTab": "westeros_food_blocks_tab",
+      "label": "Peach Crate",
+      "randomTextures": [
+        {
+          "textures": [
+            "crate_block/side_bot1",
+            "crate_block/crate_top_peach",
+            "crate_block/side_bot1"
+          ]
+        },
+        {
+          "textures": [
+            "crate_block/side_bot2",
+            "crate_block/crate_top_peach",
+            "crate_block/side_bot2"
+          ]
+        },
+        {
+          "textures": [
+            "crate_block/side_bot3",
+            "crate_block/crate_top_peach",
             "crate_block/side_bot3"
           ]
         }
@@ -48246,6 +49143,38 @@
           "textures": [
             "crate_block/side_bot3",
             "crate_block/crate_top_iron",
+            "crate_block/side_bot3"
+          ]
+        }
+      ]
+    },
+    {
+      "blockName": "gold_crate",
+      "blockType": "solid",
+      "strength": 2,
+      "soundGroup": "wood",
+      "mapColor": "GOLD",
+      "creativeTab": "westeros_decor_tab",
+      "label": "Gold Crate",
+      "randomTextures": [
+        {
+          "textures": [
+            "crate_block/side_bot1",
+            "crate_block/crate_top_gold",
+            "crate_block/side_bot1"
+          ]
+        },
+        {
+          "textures": [
+            "crate_block/side_bot2",
+            "crate_block/crate_top_gold",
+            "crate_block/side_bot2"
+          ]
+        },
+        {
+          "textures": [
+            "crate_block/side_bot3",
+            "crate_block/crate_top_gold",
             "crate_block/side_bot3"
           ]
         }
@@ -61595,6 +62524,82 @@
       "luminance": 0
     },
     {
+      "blockName": "ask_first_utility_block",
+      "blockType": "solid",
+      "strength": 5,
+      "soundGroup": "metal",
+      "mapColor": "TERRACOTTA_YELLOW",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_utility_tab",
+      "label": "'Ask First' Utility Block",
+      "textures": [
+        "utility_block/ask_first"
+      ],
+      "luminance": 0
+    },
+    {
+      "blockName": "closed_utility_block",
+      "blockType": "solid",
+      "strength": 5,
+      "soundGroup": "metal",
+      "mapColor": "TERRACOTTA_RED",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_utility_tab",
+      "label": "'Closed' Utility Block",
+      "textures": [
+        "utility_block/closed"
+      ],
+      "luminance": 0
+    },
+    {
+      "blockName": "open_utility_block",
+      "blockType": "solid",
+      "strength": 5,
+      "soundGroup": "metal",
+      "mapColor": "TERRACOTTA_LIME",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_utility_tab",
+      "label": "'Open' Utility Block",
+      "textures": [
+        "utility_block/open"
+      ],
+      "luminance": 0
+    },
+    {
+      "blockName": "test_on_plot_utility_block",
+      "blockType": "solid",
+      "strength": 5,
+      "soundGroup": "metal",
+      "mapColor": "TERRACOTTA_LIGHT_BLUE",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_utility_tab",
+      "label": "'Test on Plot' Utility Block",
+      "textures": [
+        "utility_block/test_on_plot"
+      ],
+      "luminance": 0
+    },
+    {
       "blockName": "yellow_stained_clay",
       "blockType": "solid",
       "strength": 5,
@@ -69865,6 +70870,33 @@
       "baseLabel": "Gold Brick",
       "textures": {
         "all": "metal/gold_brick/all"
+      }
+    },
+    {
+      "baseBlockName": "silver_tin_brick",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 5,
+      "soundGroup": "metal",
+      "mapColor": "IRON_GRAY",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_metal_tab",
+      "baseLabel": "Silver Tin Brick",
+      "textures": {
+        "all": "metal/silver_tin_brick/all"
       }
     },
     {

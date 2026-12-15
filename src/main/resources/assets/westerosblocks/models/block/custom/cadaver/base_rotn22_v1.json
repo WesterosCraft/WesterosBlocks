@@ -1,0 +1,91 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made by Thamus_Knoward with Blockbench, a free, modern block model editor by JannisX11",
+	"textures": {
+		"0": "westerosblocks:block/citadel/cadaver",
+		"particle": "westerosblocks:block/citadel/cadaver"
+	},
+	"elements": [
+		{
+			"name": "Head",
+			"from": [0, 0, 4],
+			"to": [8, 8, 12],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [15, 2, 8]},
+			"faces": {
+				"north": {"uv": [4, 2, 6, 4], "rotation": 90, "texture": "#0"},
+				"east": {"uv": [2, 4, 4, 6], "texture": "#0"},
+				"south": {"uv": [0, 2, 1.875, 4], "rotation": 270, "texture": "#0"},
+				"west": {"uv": [2, 0, 4, 2], "texture": "#0"},
+				"up": {"uv": [2, 2, 4, 4], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [2, 4, 4, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Torso",
+			"from": [8, 0, 0],
+			"to": [20, 4, 16],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [15, 2, 8]},
+			"faces": {
+				"north": {"uv": [5, 6, 6, 9], "rotation": 90, "texture": "#0"},
+				"east": {"uv": [1, 13, 5, 14], "texture": "#0"},
+				"south": {"uv": [0, 6, 1, 9], "rotation": 270, "texture": "#0"},
+				"west": {"uv": [1, 5, 5, 6], "texture": "#0"},
+				"up": {"uv": [1, 6, 5, 9], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [1, 6, 5, 9], "rotation": 270, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Leg",
+			"from": [20, 0, 4],
+			"to": [32, 4, 12],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [15, 2, 8]},
+			"faces": {
+				"north": {"uv": [4, 10, 5, 13], "rotation": 90, "texture": "#0"},
+				"east": {"uv": [2, 13, 4, 14], "texture": "#0"},
+				"south": {"uv": [1, 10, 2, 13], "rotation": 270, "texture": "#0"},
+				"west": {"uv": [0, 0, 4, 8], "rotation": 270, "texture": "#0"},
+				"up": {"uv": [2, 9, 4, 13], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [2, 9, 4, 13], "rotation": 270, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Blanket",
+			"from": [18, 0.01, 0],
+			"to": [32, 0.01, 4],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [15, 2, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 0], "texture": "#0"},
+				"east": {"uv": [0, 0, 12, 0], "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 0], "texture": "#0"},
+				"west": {"uv": [0, 0, 12, 0], "texture": "#0"},
+				"up": {"uv": [5, 9.125, 6, 13.125], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [5, 13.125, 6, 9.125], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Blanket",
+			"from": [18, 0.01, 12],
+			"to": [32, 0.01, 16],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [15, 2, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 0], "texture": "#0"},
+				"east": {"uv": [0, 0, 12, 0], "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 0], "texture": "#0"},
+				"west": {"uv": [0, 0, 12, 0], "texture": "#0"},
+				"up": {"uv": [0, 9, 1, 13], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 13, 1, 9], "rotation": 90, "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "Cadaver",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2]
+		},
+		3,
+		4
+	]
+}
