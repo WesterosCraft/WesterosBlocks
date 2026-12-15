@@ -25,7 +25,7 @@ Credit artists in `CONTRIBUTORS.md` when their work goes in.
 | 4 | Peach basket and peach crate | New | `peaches.zip` | received | |
 | 5 | Powdered snow | Unclear | `powder_snow.zip` | received | New block, or a retexture of vanilla powder snow? |
 | 6 | Silver tin bricks and gold crate | New | `metal variants.zip` | received | Artist says block definitions are not included. `silver_tin_crate` and `iron_crate` already exist. |
-| 7 | Bookshelf Library | Fix | `bookshelf_library.zip` | done, unreleased | Committed on `fabric-1.21.1`. The new tiles for side1 and side2 are identical, so two of the three random looks now share a middle tile. Ask the artist if that was meant. |
+| 7 | Bookshelf Library | Fix | `bookshelf_library.zip` | question | Committed on `fabric-1.21.1` for side1 only. The zip had the same tile for side1 and side2, which Jacob says was not intended, so side2 keeps its old tile. Ask P00lsClosed for the right side2 tile. |
 | 8 | Reinforced oak fence, vine fences and grapevine fences: 9 PNGs replacing outdated plank textures | Fix | `Fence Fixes.zip` | done, unreleased | Committed on `fabric-1.21.1`. All 9 textures replaced. |
 
 ## Tobi (last messages posted 2026-12-11)
@@ -39,7 +39,7 @@ because Tobi's messages follow directly; confirm before crediting.
 | 10 | Fallen leaves: oak, weirwood, birch and jungle, each normal, dense, dead and autumn | New | `fallen_leaves_.zip` | received | `fallen_leaves` and `fallen_weirwood_leaves` already exist and must keep their names and states. |
 | 11 | Firewood edge blocks: horizontal "top" and vertical "side" | New | `firewood_edges.zip` | received | |
 | 12 | Missing Westerlands banners | New | `westerlands_banners.zip` | done | Already in 2.7.6: all 27 banners match the files in the mod byte for byte. Nothing to add. |
-| 13 | Banners with errors from the last update | Fix | `banner_fixes.zip` | question | 15 of 16 banners committed on `fabric-1.21.1`. The 16th, `baseborn`, matches `frey_bastard_banner`, which was removed on 2026-11-18. Ask Jacob whether to bring it back, and under which name. |
+| 13 | Banners with errors from the last update | Fix | `banner_fixes.zip` | done, unreleased | 15 banners committed on `fabric-1.21.1`. The 16th, `baseborn` (the Frey bastard banner), stays removed: Jacob decided on 2026-12-14. |
 | 14 | Cadaver being prepared, laying down (Citadel). Hanging and decomposed versions may follow. | New | `cadavar.zip` | received | |
 | 15 | Big pot (rotatable) and/or a decorative small pot with 4 block states | New | `Long_Vase_deco.zip` | received | The message lists two pots and two zips (15 and 16) without saying which is which. `long_vase` and `small_ceramic_jar` already exist. |
 | 16 | The other pot from row 15 | New | `Round.Vase.zip` | received | See row 15. |
