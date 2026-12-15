@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Updated Blocks
+
+- Reinforced oak fence, and the oak, birch, jungle and spruce fences with vines and with grapes, use the current plank textures again (P00lsClosed).
+- `bookshelf_library`: fixed two of its connected textures (P00lsClosed).
+- Fixed the textures of 15 house banners: Brune of Brownhollow, Cassel, Caswell, Gaunt, Grell, Grimm of Greyshield, Haigh, Hoare (old), Merryweather, Oakheart, Pommingham, Risley, Staunton, Whitehill and Yronwood (Tobi).
+
 ## December 2026 (2.7.7+mc1.21.1)
 
 ### Other

@@ -44,3 +44,10 @@ Special thanks to Doku, Misa, Hickerydickery, WantedRobot, SMP, WhitefireNeo, Mo
 * Recreps4444, SeanFletcher,DWSkanska, TheBaconizer - Oak Sapling, Assorted Flowers
 * Max - Diamond Block
 * DWSkanska - Carrot, Skull, Language Buttons
+
+# WesterosCraft community
+
+Texture work sent in by WesterosCraft players:
+
+* P00lsClosed - Fence texture fixes, Library Bookshelf fix
+* Tobi - House banner fixes
