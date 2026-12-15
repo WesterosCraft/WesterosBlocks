@@ -66,3 +66,14 @@ Checked 2026-12-14 by comparing every file under `assets/westerosblocks/` in the
 | `organ_jar.zip` | Models of `glass_flagon`, `citadel_glass_candle_black/green`, `baelors_sphere_crone_yellow`, `baelors_sphere_father_green` |
 | `wall_skull&pelts_v2 (1).zip` | `skull`, `helmet`, `purple_cabbage` and `ghostskin` models |
 | `watlle_fence_update.zip` | `red_mushroom_1` to `_6` models, and the `wattle_fence_dark` and `wattle_fence_light` textures |
+
+## Names that don't match
+
+Checked 2026-12-14: every texture a zip's models name must exist in the zip or the mod. P00lsClosed's zips don't overwrite anything, but these names are off and must be fixed when the blocks are added:
+
+- `metal variants.zip`: textures sit in `textures/crate_block/` and `textures/metal/`, but the models look in `block/crate_block/` and `block/metal/`. `silver_tin_brick_slab/top_v1.json` misspells the texture as `siver_tin_brick`.
+- `peaches.zip`: textures sit in `textures/crate_block/`, but the models look in `block/crate_block/`.
+- `tham maester tools.zip`: the texture folder is `maester tools` (with a space), but the models use `block/maester_tools/`. The models sit loose in `models/block/` instead of a `maester_tools/` folder.
+- `red wood door.zip`: a model uses `block/wood/birch/red_top`, which doesn't exist; probably meant `wood/red/...`.
+- `powder_snow.zip` replaces the vanilla powder snow (`assets/minecraft`). The mod has no powder snow files yet, so nothing is overwritten.
+- These zips also include block states and simple models that the mod generates from `WesterosBlocks.json`. Add definitions instead, and keep only the hand-made models.
