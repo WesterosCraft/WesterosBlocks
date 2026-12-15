@@ -23,7 +23,7 @@ Credit artists in `CONTRIBUTORS.md` when their work goes in.
 | 2 | Maester tools | New | `tham maester tools.zip` | done, unreleased | |
 | 3 | Red wood door and red wood shutter | New | `red wood door.zip` | done, unreleased | |
 | 4 | Peach basket and peach crate | New | `peaches.zip` | done, unreleased | |
-| 5 | Powdered snow | Unclear | `powder_snow.zip` | done, unreleased | Jacob said yes on 2026-12-15. Replaces the look of vanilla powder snow: texture, block model and bucket icon in `assets/minecraft`. |
+| 5 | Powdered snow | Unclear | `powder_snow.zip` | done, unreleased | Jacob said yes on 2026-12-15. Replaces the vanilla powder snow texture and bucket icon in `assets/minecraft`. The zip's see-through model (inside faces showing) was left out: Jacob didn't want it (2026-12-15). |
 | 6 | Silver tin bricks and gold crate | New | `metal variants.zip` | done, unreleased | Artist says block definitions are not included. `silver_tin_crate` and `iron_crate` already exist. |
 | 7 | Bookshelf Library | Fix | `bookshelf_library.zip` | question | Committed on `fabric-1.21.1` for side1 only. The zip had the same tile for side1 and side2, which Jacob says was not intended, so side2 keeps its old tile. Ask P00lsClosed for the right side2 tile. |
 | 8 | Reinforced oak fence, vine fences and grapevine fences: 9 PNGs replacing outdated plank textures | Fix | `Fence Fixes.zip` | done, unreleased | Committed on `fabric-1.21.1`. All 9 textures replaced. |
