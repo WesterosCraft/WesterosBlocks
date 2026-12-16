@@ -45,6 +45,13 @@ Read these before changing behaviour:
 
 ## Hard rule: existing worlds must load unchanged
 
+Preserving the existing map comes first (Jacob's standing rule). Check every
+change and every addition, including new blocks, textures, models, CTM,
+Polytone files and tags, for anything that could change existing blocks'
+blockstates or properties, change how blocks already placed on production
+look, or break them. If there is any such risk, tell Jacob what it is and
+wait for his okay before making the change.
+
 The server has large builds made of these blocks. **Never change the registry
 name, block state properties (names, values, defaults) or blockstates of an
 existing block without a migration or compatibility path.** A change that
