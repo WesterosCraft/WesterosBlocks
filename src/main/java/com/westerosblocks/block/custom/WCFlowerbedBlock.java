@@ -3,9 +3,8 @@ package com.westerosblocks.block.custom;
 import com.mojang.serialization.MapCodec;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.*;
+import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.IntProperty;
@@ -14,14 +13,15 @@ import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
 
-public class WCFlowerbedBlock extends PlantBlock implements Fertilizable, WCBlockDef {
+/**
+ * Pink-petals-style block: one to four clusters per block, turned by FACING.
+ * Tuned for a creative build server: no collision, no bone meal, and it can sit on any
+ * block with a solid top centre (stone, planks, paths), not only dirt.
+ */
+public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
     protected BlockDefinition def;
     public static final MapCodec<WCFlowerbedBlock> CODEC = createCodec(WCFlowerbedBlock::new);
     public static final int MIN_FLOWERS = 1;
@@ -29,30 +29,8 @@ public class WCFlowerbedBlock extends PlantBlock implements Fertilizable, WCBloc
     public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public static final IntProperty FLOWER_AMOUNT = Properties.FLOWER_AMOUNT;
 
-    // Precomputed shapes: [facingHorizontalIndex][flowerAmount - 1]
-    private static final VoxelShape[][] SHAPES = makeAllShapes();
-
-    private static VoxelShape[][] makeAllShapes() {
-        VoxelShape[] quarterShapes = new VoxelShape[]{
-                Block.createCuboidShape(8.0, 0.0, 8.0, 16.0, 3.0, 16.0),  // SE
-                Block.createCuboidShape(8.0, 0.0, 0.0, 16.0, 3.0, 8.0),   // NE
-                Block.createCuboidShape(0.0, 0.0, 0.0, 8.0, 3.0, 8.0),    // NW
-                Block.createCuboidShape(0.0, 0.0, 8.0, 8.0, 3.0, 16.0)    // SW
-        };
-
-        VoxelShape[][] shapes = new VoxelShape[4][4];
-        for (Direction facing : Direction.Type.HORIZONTAL) {
-            for (int amount = 1; amount <= 4; amount++) {
-                VoxelShape combinedShape = VoxelShapes.empty();
-                for (int i = 0; i < amount; i++) {
-                    int shapeIndex = Math.floorMod(i - facing.getHorizontal(), 4);
-                    combinedShape = VoxelShapes.union(combinedShape, quarterShapes[shapeIndex]);
-                }
-                shapes[facing.getHorizontal()][amount - 1] = combinedShape.asCuboid();
-            }
-        }
-        return shapes;
-    }
+    // Same outline as vanilla pink petals: one easy-to-click 3 px slab for every amount.
+    private static final VoxelShape SHAPE = Block.createCuboidShape(0.0, 0.0, 0.0, 16.0, 3.0, 16.0);
 
     public MapCodec<WCFlowerbedBlock> getCodec() {
         return CODEC;
@@ -65,7 +43,8 @@ public class WCFlowerbedBlock extends PlantBlock implements Fertilizable, WCBloc
             AbstractBlock.Settings settings = definition != null
                     ? definition.makeSettings()
                     : AbstractBlock.Settings.create();
-            return new WCFlowerbedBlock(settings, definition);
+            // Like vanilla pink petals: walk through it, pistons break it.
+            return new WCFlowerbedBlock(settings.noCollision().pistonBehavior(PistonBehavior.DESTROY), definition);
         }
     }
 
@@ -98,7 +77,7 @@ public class WCFlowerbedBlock extends PlantBlock implements Fertilizable, WCBloc
     }
 
     public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return SHAPES[state.get(FACING).getHorizontal()][state.get(FLOWER_AMOUNT) - 1];
+        return SHAPE;
     }
 
     public BlockState getPlacementState(ItemPlacementContext ctx) {
@@ -110,28 +89,13 @@ public class WCFlowerbedBlock extends PlantBlock implements Fertilizable, WCBloc
     }
 
     @Override
+    protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+        return floor.isSideSolid(world, pos, Direction.UP, SideShapeType.CENTER) || super.canPlantOnTop(floor, world, pos);
+    }
+
+    @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(FACING, FLOWER_AMOUNT);
-    }
-
-    @Override
-    public boolean isFertilizable(WorldView world, BlockPos pos, BlockState state) {
-        return true;
-    }
-
-    @Override
-    public boolean canGrow(World world, Random random, BlockPos pos, BlockState state) {
-        return true;
-    }
-
-    @Override
-    public void grow(ServerWorld world, Random random, BlockPos pos, BlockState state) {
-        int currentAmount = state.get(FLOWER_AMOUNT);
-        if (currentAmount < MAX_FLOWERS) {
-            world.setBlockState(pos, state.with(FLOWER_AMOUNT, currentAmount + 1), Block.NOTIFY_LISTENERS);
-        } else {
-            dropStack(world, pos, new ItemStack(this));
-        }
     }
 
     public BlockDefinition getDefinition() {

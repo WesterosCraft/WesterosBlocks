@@ -229,6 +229,11 @@ public class ModModels {
     public static final Model FLOWERBED_2 = vanillaBlock("flowerbed_2", TextureKey.FLOWERBED, TextureKey.STEM, TextureKey.PARTICLE);
     public static final Model FLOWERBED_3 = vanillaBlock("flowerbed_3", TextureKey.FLOWERBED, TextureKey.STEM, TextureKey.PARTICLE);
     public static final Model FLOWERBED_4 = vanillaBlock("flowerbed_4", TextureKey.FLOWERBED, TextureKey.STEM, TextureKey.PARTICLE);
+    // Flat flowerbed models: one flat plane per quarter, no stems (used when the stem texture is "transparent")
+    public static final Model FLAT_FLOWERBED_1 = block("untinted/flat_flowerbed_1", TextureKey.FLOWERBED, TextureKey.PARTICLE);
+    public static final Model FLAT_FLOWERBED_2 = block("untinted/flat_flowerbed_2", TextureKey.FLOWERBED, TextureKey.PARTICLE);
+    public static final Model FLAT_FLOWERBED_3 = block("untinted/flat_flowerbed_3", TextureKey.FLOWERBED, TextureKey.PARTICLE);
+    public static final Model FLAT_FLOWERBED_4 = block("untinted/flat_flowerbed_4", TextureKey.FLOWERBED, TextureKey.PARTICLE);
 
     // Bunting models
     public static final Model BUNTING_WALL = block("buntings/bunting_wall", ModTextureKey.ZERO, TextureKey.PARTICLE);

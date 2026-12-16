@@ -67,16 +67,24 @@ public class FlowerbedBlockExporter extends BaseBlockExporter {
         String actualStemTexture = stemTexture.isEmpty() ? getBlockName(block) + "_stem" : stemTexture;
         String actualFlowerTexture = flowerTexture.isEmpty() ? getBlockName(block) : flowerTexture;
 
+        // A "transparent" stem means the block has no stems (e.g. fallen leaves): use flat models
+        // with one plane per quarter, so no invisible stem quads are built and drawn.
+        boolean flat = "transparent".equals(actualStemTexture);
         TextureMap textureMap = new TextureMap()
-                .put(stemTextureKey, createBlockIdentifier(actualStemTexture))
                 .put(TextureKey.FLOWERBED, createBlockIdentifier(actualFlowerTexture))
-                .put(TextureKey.PARTICLE, createBlockIdentifier(actualStemTexture));
+                .put(TextureKey.PARTICLE, createBlockIdentifier(flat ? actualFlowerTexture : actualStemTexture));
+        if (!flat) {
+            textureMap.put(stemTextureKey, createBlockIdentifier(actualStemTexture));
+        }
+        Model[] models = flat
+                ? new Model[]{ModModels.FLAT_FLOWERBED_1, ModModels.FLAT_FLOWERBED_2, ModModels.FLAT_FLOWERBED_3, ModModels.FLAT_FLOWERBED_4}
+                : new Model[]{ModModels.FLOWERBED_1, ModModels.FLOWERBED_2, ModModels.FLOWERBED_3, ModModels.FLOWERBED_4};
 
         // Create models for different flower amounts (1-4)
-        Identifier model1 = ModModels.FLOWERBED_1.upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_1"), textureMap, generator.modelCollector);
-        Identifier model2 = ModModels.FLOWERBED_2.upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_2"), textureMap, generator.modelCollector);
-        Identifier model3 = ModModels.FLOWERBED_3.upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_3"), textureMap, generator.modelCollector);
-        Identifier model4 = ModModels.FLOWERBED_4.upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_4"), textureMap, generator.modelCollector);
+        Identifier model1 = models[0].upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_1"), textureMap, generator.modelCollector);
+        Identifier model2 = models[1].upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_2"), textureMap, generator.modelCollector);
+        Identifier model3 = models[2].upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_3"), textureMap, generator.modelCollector);
+        Identifier model4 = models[3].upload(createBlockIdentifier(getBlockName(block) + "/" + getBlockName(block) + "_4"), textureMap, generator.modelCollector);
 
         // Create blockstate with multipart for FACING and FLOWER_AMOUNT properties (like vanilla pink_petals)
         generator.blockStateCollector.accept(MultipartBlockStateSupplier.create(block)
