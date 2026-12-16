@@ -4,6 +4,8 @@ import com.westerosblocks.block.BlockTypes;
 import com.westerosblocks.block.BlockType;
 import com.westerosblocks.block.blockentity.ModBlockEntities;
 import com.westerosblocks.block.blockentity.client.WCBigDoorBlockEntityRenderer;
+import com.westerosblocks.block.blockentity.client.WCItemFrameBlockEntityRenderer;
+import com.westerosblocks.block.blockentity.custom.WCItemFrameBlockEntity;
 import com.westerosblocks.block.blockentity.custom.WCBigDoorBlockEntity;
 import com.westerosblocks.client.ParticleEmitterHighlighter;
 import com.westerosblocks.data.BlockDefinition;
@@ -48,11 +50,26 @@ public class WesterosBlocksClient implements ClientModInitializer {
         }
 
         registerBigDoorRenderers();
+        registerItemFrameRenderers();
     }
 
     private static void registerShieldRenderer(ModShieldItem shield) {
         AzItemRendererRegistry.register(shield,
                 () -> new ModShieldRenderer(shield.getGeoPath(), shield.getTexPath()));
+    }
+
+    @SuppressWarnings("unchecked")
+    private void registerItemFrameRenderers() {
+        BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
+        if (!registry.isInitialized()) {
+            return;
+        }
+        for (BlockDefinition definition : registry.getByType(BlockTypes.ITEM_FRAME.id())) {
+            BlockEntityType<?> type = ModBlockEntities.getBlockEntityType(definition.getBlockName());
+            if (type != null) {
+                BlockEntityRendererFactories.register((BlockEntityType<WCItemFrameBlockEntity>) type, WCItemFrameBlockEntityRenderer::new);
+            }
+        }
     }
 
     @SuppressWarnings("unchecked")

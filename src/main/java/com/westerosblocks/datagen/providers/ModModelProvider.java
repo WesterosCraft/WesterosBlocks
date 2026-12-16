@@ -75,6 +75,7 @@ public class ModModelProvider extends FabricModelProvider {
         Map.entry(BlockTypes.CUBOID_NSEWUD, CuboidNSEWUDBlockExporter::registerCustomCuboidNSEWUDBlock),
         Map.entry(BlockTypes.CUBOID_16WAY, Cuboid16WayBlockExporter::registerCustomCuboid16WayBlock),
         Map.entry(BlockTypes.CUBOID_8WAY, Cuboid8WayBlockExporter::registerCustomCuboid8WayBlock),
+        Map.entry(BlockTypes.ITEM_FRAME, ItemFrameBlockExporter::registerCustomItemFrameBlock),
         Map.entry(BlockTypes.STAIR, StairBlockExporter::registerCustomStairBlock),
         Map.entry(BlockTypes.LAYER, LayerBlockExporter::registerCustomLayerBlock),
         Map.entry(BlockTypes.PARTICLE, ParticleEmitterExporter::registerCustomParticleEmitterBlock),

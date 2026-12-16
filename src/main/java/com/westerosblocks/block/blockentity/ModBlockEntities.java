@@ -5,6 +5,7 @@ import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.block.ModBlocks;
 import com.westerosblocks.block.blockentity.custom.WCBigDoorBlockEntity;
 import com.westerosblocks.block.blockentity.custom.WCFurnaceBlockEntity;
+import com.westerosblocks.block.blockentity.custom.WCItemFrameBlockEntity;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 import net.minecraft.block.Block;
@@ -63,6 +64,19 @@ public class ModBlockEntities {
         }
     }
 
+    private static void registerItemFrameBlockEntities() {
+        for (BlockDefinition definition : BlockDefinitionRegistry.getInstance().getByType(BlockTypes.ITEM_FRAME.id())) {
+            Block block = ModBlocks.getAutoRegisteredBlock(definition.getBlockName());
+            if (block != null) {
+                customEntitiesByName.put(definition.getBlockName(), register(definition.getBlockName(),
+                        BlockEntityType.Builder.create(
+                                (pos, state) -> new WCItemFrameBlockEntity(pos, state, definition.getBlockName()),
+                                block
+                        ).build(null)));
+            }
+        }
+    }
+
     public static BlockEntityType<?> getBlockEntityType(String name) {
         return customEntitiesByName.get(name);
     }
@@ -77,5 +91,8 @@ public class ModBlockEntities {
         // registered the blocks these entities attach to) rather than via a static initializer.
         registerFurnaceBlockEntities();
         registerBigDoorBlockEntities();
+        if (BlockDefinitionRegistry.getInstance().isInitialized()) {
+            registerItemFrameBlockEntities();
+        }
     }
 }

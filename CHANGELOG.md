@@ -4,6 +4,8 @@
 
 ### New Blocks
 
+- Invisible Item Frame (`invisible_item_frame`, new `item-frame` block type): a block that shows one item on a wall, floor or ceiling with no frame. Use with an item to put it in, use again to turn it, sneak-use with an empty hand to take it out. It is a block, not an entity, so it copies with WorldEdit and schematics.
+
 From P00lsClosed:
 
 - Utility blocks: `ask_first_utility_block`, `closed_utility_block`, `open_utility_block`, `test_on_plot_utility_block`

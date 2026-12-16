@@ -62600,6 +62600,18 @@
       "luminance": 0
     },
     {
+      "blockName": "invisible_item_frame",
+      "blockType": "item-frame",
+      "strength": 0,
+      "soundGroup": "wood",
+      "creativeTab": "westeros_utility_tab",
+      "label": "Invisible Item Frame",
+      "textures": [
+        "transparent"
+      ],
+      "nonOpaque": true
+    },
+    {
       "blockName": "yellow_stained_clay",
       "blockType": "solid",
       "strength": 5,
