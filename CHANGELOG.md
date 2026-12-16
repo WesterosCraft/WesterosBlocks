@@ -4,7 +4,7 @@
 
 ### New Blocks
 
-- Invisible Item Frame (`invisible_item_frame`, new `item-frame` block type): a block that shows one item on a wall, floor or ceiling with no frame. Use with an item to put it in, use again to turn it, sneak-use with an empty hand to take it out. It is a block, not an entity, so it copies with WorldEdit and schematics.
+- Invisible Item Frame (`invisible_item_frame`, new `item-frame` block type): a block that shows one item on a wall, floor or ceiling with no frame. Creative players use it with an item to put it in, use again to turn it, and sneak-use with an empty hand to take it out; other players can't change it. It is a block, not an entity, so it copies with WorldEdit and schematics.
 
 From P00lsClosed:
 

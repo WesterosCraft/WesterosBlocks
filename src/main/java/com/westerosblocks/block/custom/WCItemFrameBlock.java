@@ -30,8 +30,9 @@ import java.util.Map;
  * An item frame as a block, with no frame drawn: only the item shows. Unlike the vanilla
  * item frame it is not an entity, so it copies with WorldEdit and schematics like any block.
  *
- * <p>Use with an item to put it in, use again to turn it in 45 degree steps, sneak-use with
- * an empty hand to take it out. Placed on any face; it needs no supporting block.
+ * <p>Creative only: use with an item to put it in, use again to turn it in 45 degree steps,
+ * sneak-use with an empty hand to take it out. Players not in creative can't change it.
+ * Placed on any face; it needs no supporting block.
  */
 public class WCItemFrameBlock extends Block implements WCBlockDef, BlockEntityProvider {
     public static final MapCodec<WCItemFrameBlock> CODEC = createCodec(s -> new WCItemFrameBlock(s, null));
@@ -110,6 +111,9 @@ public class WCItemFrameBlock extends Block implements WCBlockDef, BlockEntityPr
     @Override
     protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
                                              PlayerEntity player, Hand hand, BlockHitResult hit) {
+        if (!player.getAbilities().creativeMode) {
+            return ItemActionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
         if (!(world.getBlockEntity(pos) instanceof WCItemFrameBlockEntity frame) || !frame.getItem().isEmpty()) {
             return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -118,7 +122,6 @@ public class WCItemFrameBlock extends Block implements WCBlockDef, BlockEntityPr
         }
         if (!world.isClient()) {
             frame.setItem(stack.copyWithCount(1));
-            stack.decrementUnlessCreative(1, player);
             world.playSound(null, pos, SoundEvents.ENTITY_ITEM_FRAME_ADD_ITEM, SoundCategory.BLOCKS, 1.0F, 1.0F);
         }
         return ItemActionResult.success(world.isClient());
@@ -126,16 +129,15 @@ public class WCItemFrameBlock extends Block implements WCBlockDef, BlockEntityPr
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        if (!player.getAbilities().creativeMode) {
+            return ActionResult.PASS;
+        }
         if (!(world.getBlockEntity(pos) instanceof WCItemFrameBlockEntity frame) || frame.getItem().isEmpty()) {
             return ActionResult.PASS;
         }
         if (!world.isClient()) {
             if (player.isSneaking()) {
-                ItemStack item = frame.getItem();
                 frame.setItem(ItemStack.EMPTY);
-                if (!player.getAbilities().creativeMode) {
-                    player.getInventory().offerOrDrop(item);
-                }
                 world.playSound(null, pos, SoundEvents.ENTITY_ITEM_FRAME_REMOVE_ITEM, SoundCategory.BLOCKS, 1.0F, 1.0F);
             } else {
                 frame.setRotation(frame.getRotation() + 1);
