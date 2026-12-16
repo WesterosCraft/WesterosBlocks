@@ -90,6 +90,7 @@ public final class BlockTypes {
     public static final BlockType CUBOID_NE = register(BlockType.builder("cuboid-ne", new WCCuboidNEBlock.Factory()));
     public static final BlockType CUBOID_NSEWUD = register(BlockType.builder("cuboid-nsewud", new WCCuboidNSEWUDBlock.Factory()));
     public static final BlockType CUBOID_16WAY = register(BlockType.builder("cuboid-16way", new WCCuboid16WayBlock.Factory()));
+    public static final BlockType CUBOID_8WAY = register(BlockType.builder("cuboid-8way", new WCCuboid8WayBlock.Factory()));
     public static final BlockType LAYER = register(BlockType.builder("layer", new WCLayerBlock.Factory()));
     public static final BlockType BEACON = register(BlockType.builder("beacon", new WCBeaconBlock.Factory()));
     public static final BlockType SAND = register(BlockType.builder("sand", new WCSandBlock.Factory())

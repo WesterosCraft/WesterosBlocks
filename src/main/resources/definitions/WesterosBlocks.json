@@ -31586,7 +31586,7 @@
     },
     {
       "blockName": "bear_pelt",
-      "blockType": "cuboid-nsew",
+      "blockType": "cuboid-8way",
       "strength": 2,
       "soundGroup": "wool",
       "harvestLevel": [
@@ -31611,7 +31611,7 @@
     },
     {
       "blockName": "lion_pelt",
-      "blockType": "cuboid-nsew",
+      "blockType": "cuboid-8way",
       "strength": 2,
       "soundGroup": "wool",
       "harvestLevel": [
@@ -31636,7 +31636,7 @@
     },
     {
       "blockName": "night_cat_pelt",
-      "blockType": "cuboid-nsew",
+      "blockType": "cuboid-8way",
       "strength": 2,
       "soundGroup": "wool",
       "harvestLevel": [
