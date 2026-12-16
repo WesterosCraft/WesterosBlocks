@@ -4,7 +4,7 @@ Textures, models and fixes that community artists have sent in on Discord, and
 where each one stands. One row per zip. When Jacob passes on more Discord
 messages, add rows here.
 
-Zips go in `C:\Users\Jacob\Modding\texture-submissions\`, next to this repo and
+Zips go in `C:\Users\Jacob\Modding\_work\assets\texture-submissions\`, next to this repo and
 not inside it. Keep the file names as they are on Discord.
 
 **Status values:** `waiting for zip`, `received` (zip is in the folder, not checked yet), `ready` (zip checked, nothing missing),
