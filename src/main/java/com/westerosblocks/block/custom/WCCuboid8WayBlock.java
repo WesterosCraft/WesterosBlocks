@@ -10,7 +10,9 @@ import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
-import net.minecraft.state.property.IntProperty;
+import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
@@ -25,8 +27,24 @@ import net.minecraft.world.World;
  * the blockstate turns them by whole quarter turns.
  */
 public class WCCuboid8WayBlock extends WCCuboidBlock {
-    /** Eight 45 degree steps; 0 is the unrotated model, like rotation 0 of cuboid-16way. */
-    public static final IntProperty ROTATION = IntProperty.of("rotation", 0, 7);
+    /*
+     * Eight 45 degree steps stored as a horizontal FACING plus a DIAGONAL flag (45 degrees past it),
+     * not as an 8-value "rotation": WorldEdit/FAWE read any "rotation" property as 16 steps and
+     * turn an 8-value one wrongly, but they turn "facing" correctly and keep "diagonal".
+     * Step k = facing Direction.fromHorizontal(k / 2) (south, west, north, east) plus diagonal k % 2.
+     * Step 0 (south, not diagonal) is the unrotated model, like rotation 0 of cuboid-16way.
+     */
+    public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
+    public static final BooleanProperty DIAGONAL = BooleanProperty.of("diagonal");
+
+    public static int step(BlockState state) {
+        return state.get(FACING).getHorizontal() * 2 + (state.get(DIAGONAL) ? 1 : 0);
+    }
+
+    public static BlockState withStep(BlockState state, int step) {
+        step &= 7;
+        return state.with(FACING, Direction.fromHorizontal(step / 2)).with(DIAGONAL, (step & 1) == 1);
+    }
 
     public static class Factory extends BlockFactory {
         @Override
@@ -46,7 +64,8 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
 
         // Set default state with rotation 0
         BlockState defbs = this.getDefaultState()
-            .with(ROTATION, 0)
+            .with(FACING, Direction.SOUTH)
+            .with(DIAGONAL, false)
             .with(WATERLOGGED, false);
 
         if (STATE != null) {
@@ -58,7 +77,7 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         super.appendProperties(builder);
-        builder.add(ROTATION);
+        builder.add(FACING, DIAGONAL);
     }
 
     /**
@@ -68,7 +87,7 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
     @Override
     protected Direction shapeFacing(BlockState state) {
         Direction facing = Direction.EAST;
-        for (int i = 0; i < state.get(ROTATION) / 2; i++) {
+        for (int i = 0; i < step(state) / 2; i++) {
             facing = facing.rotateYClockwise();
         }
         return facing;
@@ -79,8 +98,7 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
         FluidState fluidState = ctx.getWorld().getFluidState(ctx.getBlockPos());
         int rotation = MathHelper.floor((double)(ctx.getPlayerYaw() * 8.0F / 360.0F) + 0.5D) & 7;
 
-        BlockState state = this.getDefaultState()
-            .with(ROTATION, rotation)
+        BlockState state = withStep(this.getDefaultState(), rotation)
             .with(WATERLOGGED, fluidState.getFluid() == Fluids.WATER);
 
         if (STATE != null) {
@@ -100,17 +118,20 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
         if (toggled != ActionResult.PASS) {
             return toggled;
         }
-        return CreativeToggle.cycle(state, world, pos, player, ROTATION);
+        if (!CreativeToggle.canToggle(player)) {
+            return ActionResult.PASS;
+        }
+        return CreativeToggle.apply(withStep(state, step(state) + 1), world, pos, player);
     }
 
     @Override
     public BlockState rotate(BlockState state, BlockRotation rotation) {
-        return state.with(ROTATION, rotation.rotate(state.get(ROTATION), 8));
+        return withStep(state, rotation.rotate(step(state), 8));
     }
 
     @Override
     public BlockState mirror(BlockState state, BlockMirror mirror) {
-        return state.with(ROTATION, mirror.mirror(state.get(ROTATION), 8));
+        return withStep(state, mirror.mirror(step(state), 8));
     }
 
     @Override
