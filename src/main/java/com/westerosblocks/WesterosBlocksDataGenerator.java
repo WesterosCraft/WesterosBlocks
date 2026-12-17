@@ -5,6 +5,7 @@ import com.westerosblocks.datagen.providers.ModModelProvider;
 import com.westerosblocks.datagen.providers.ModBlockTagProvider;
 import com.westerosblocks.datagen.providers.ModDynmapProvider;
 import com.westerosblocks.datagen.providers.ModItemTagProvider;
+import com.westerosblocks.datagen.providers.ModKnownBlocksProvider;
 import com.westerosblocks.datagen.providers.ModPolytoneProvider;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -20,5 +21,6 @@ public class WesterosBlocksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModItemTagProvider::new);
 		pack.addProvider(ModPolytoneProvider::new);
 		pack.addProvider(ModDynmapProvider::new);
+		pack.addProvider(ModKnownBlocksProvider::new);
 	}
 }

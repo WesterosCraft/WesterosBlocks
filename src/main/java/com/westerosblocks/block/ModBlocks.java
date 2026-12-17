@@ -19,9 +19,15 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class ModBlocks {
     private static final Map<String, Block> AUTO_REGISTERED_BLOCKS = new HashMap<>();
+    /** Ids registered only in a dev environment (test-tab blocks, their companions and items). */
+    private static final Set<String> DEV_ONLY_IDS = new TreeSet<>();
+    /** True while a test-tab definition is being registered, so its companions count as dev-only too. */
+    private static boolean registeringDevOnly = false;
 
     private static void registerBlocksFromDefinitions() {
         BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
@@ -54,6 +60,7 @@ public class ModBlocks {
                 continue;
             }
 
+            registeringDevOnly = WesterosCreativeModeTabs.isTestBlock(definition);
             try {
                 Block block = type.create(definition);
                 if (block == null) {
@@ -71,6 +78,8 @@ public class ModBlocks {
                 WesterosBlocks.LOGGER.error("Failed to register block '{}'", definition.getBlockName(), e);
                 errors.add("Block '" + definition.getBlockName() + "' (" + definition.getBlockType()
                         + ") failed to register: " + e);
+            } finally {
+                registeringDevOnly = false;
             }
         }
 
@@ -154,7 +163,13 @@ public class ModBlocks {
         registerAutoBlocksToCreativeTabs();
     }
 
+    /** True for ids that exist only in a dev environment; production never registers them. */
+    public static boolean isDevOnly(String name) {
+        return DEV_ONLY_IDS.contains(name);
+    }
+
     public static Block registerBlock(String name, Block block) {
+        if (registeringDevOnly) DEV_ONLY_IDS.add(name);
         registerBlockItem(name, block);
         return Registry.register(Registries.BLOCK, Identifier.of(WesterosBlocks.MOD_ID, name), block);
     }
@@ -170,6 +185,7 @@ public class ModBlocks {
      * Also adds the block to AUTO_REGISTERED_BLOCKS for tracking.
      */
     public static Block registerBlockWithoutItem(String name, Block block) {
+        if (registeringDevOnly) DEV_ONLY_IDS.add(name);
         Block registered = Registry.register(Registries.BLOCK, Identifier.of(WesterosBlocks.MOD_ID, name), block);
         AUTO_REGISTERED_BLOCKS.put(name, registered);
         return registered;

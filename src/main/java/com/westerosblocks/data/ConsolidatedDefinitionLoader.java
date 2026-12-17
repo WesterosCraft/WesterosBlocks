@@ -67,7 +67,6 @@ public class ConsolidatedDefinitionLoader {
     }
 
     private final String definitionsFilePath;
-    private final List<String> duplicateNames = new ArrayList<>();
     private final List<String> errors = new ArrayList<>();
     private ConsolidatedDefinitions parsed;
 
@@ -82,11 +81,6 @@ public class ConsolidatedDefinitionLoader {
      */
     public List<String> getErrors() {
         return errors;
-    }
-
-    /** Block names that were seen in more than one individual definition (collapsed in the map). */
-    public List<String> getDuplicateNames() {
-        return duplicateNames;
     }
 
     /**
@@ -247,7 +241,6 @@ public class ConsolidatedDefinitionLoader {
 
         if (definitions.containsKey(definition.getBlockName())) {
             error("Duplicate blockName '" + definition.getBlockName() + "' (blocks[" + index + "])");
-            duplicateNames.add(definition.getBlockName());
         }
 
         definitions.put(definition.getBlockName(), definition);

@@ -77,15 +77,24 @@ run the debug-world-index diff against the last released version:
 (bash: `check-westerosblocks.sh`). Exit code 2 means MAP RISK: bring every MAP RISK
 and warning in its report to Jacob. See that folder's `AGENTS.md`.
 
-`data/BlockCompatibilityValidator.java` enforces part of this at startup: every
-block name and `stateID` in `src/main/resources/definitions/known_blocks.json`
-must still exist, or the game refuses to start. The baseline was generated from
-the 2.7.7 release (`b8a50373`). It checks only names and `stateID`s, not other
-properties or defaults, so still diff the state dump for Java changes. Never
-edit or regenerate the baseline to make a failing check pass; a failure means
-an existing block changed, which needs Jacob's okay and a migration. See
-`data/KnownBlocksExporter.java` for how a baseline is produced (when a new
-release becomes the baseline).
+`data/BlockCompatibilityValidator.java` enforces this at startup against
+`src/main/resources/definitions/known_blocks.json`, the baseline from the last
+release (now 2.7.7, `b8a50373`). It lists every block with all property values,
+its default state and whether it has an item, plus every item, block entity and
+entity id (`data/WorldIdManifest.java`). The game refuses to start if any of them
+is gone, a property or value is removed or renamed, a default changes, or an
+existing block gains a property. Never edit or regenerate the baseline to make
+a failing check pass; a failure means an existing block changed, which needs
+Jacob's okay and a migration.
+
+- A property added to an existing block on purpose (Jacob's okay) goes in
+  `definitions/known_blocks_changes.json` with the value placed blocks load as,
+  which must equal the new default. Clear the list when the baseline is refreshed.
+- `runDatagen` writes the same manifest to
+  `src/main/generated/reports/westerosblocks/known_blocks.json` (one line per
+  block, not in the jar). Its diff shows every state change in a PR.
+- **At each release**, after `runDatagen` on the release commit, run
+  `./gradlew updateKnownBlocks` and commit the refreshed baseline.
 
 ## Do not port
 

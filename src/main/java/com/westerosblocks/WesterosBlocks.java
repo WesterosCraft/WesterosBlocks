@@ -7,6 +7,7 @@ import com.westerosblocks.data.BlockCompatibilityValidator;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 import com.westerosblocks.data.BlockSetExporter;
 import com.westerosblocks.data.KnownBlocksExporter;
+import com.westerosblocks.data.WorldIdManifest;
 import com.westerosblocks.data.WorldPainterExporter;
 import com.westerosblocks.entity.ModEntities;
 import com.westerosblocks.item.ModItems;
@@ -36,6 +37,12 @@ public class WesterosBlocks implements ModInitializer {
         ModBlockEntities.registerModBlockEntities();
         ModEntities.registerModEntities();
 
+        // World-save compatibility guard: everything existing worlds rely on (block ids, every
+        // property value and default, items, block entities, entities) must match the committed
+        // baseline definitions/known_blocks.json. With exportKnownBlocks it only reports, so a new
+        // baseline can be written. See BlockCompatibilityValidator.
+        BlockCompatibilityValidator.validate(WorldIdManifest.capture(), CONFIG != null && CONFIG.exportKnownBlocks);
+
         if (CONFIG.dumpWorldPainterCSV) {
             LOGGER.info("WorldPainter CSV export enabled in config");
             WorldPainterExporter.exportToCSV();
@@ -57,14 +64,6 @@ public class WesterosBlocks implements ModInitializer {
             BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
             registry.initialize("definitions/WesterosBlocks.json");
             registry.printStatistics();
-
-            // World-save compatibility guard: fail fast if block names/states regress against the
-            // committed baseline (definitions/known_blocks.json). In export mode we only report
-            // problems so a fresh baseline can be regenerated. See BlockCompatibilityValidator.
-            boolean reportOnly = CONFIG != null && CONFIG.exportKnownBlocks;
-            BlockCompatibilityValidator.validate(
-                    registry.getAllDefinitions(), registry.getDuplicateBlockNames(), reportOnly);
-
         } catch (Exception e) {
             LOGGER.error("Failed to initialize block definitions", e);
             throw new RuntimeException("WesterosBlocks cannot start without block definitions", e);

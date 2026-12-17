@@ -1,28 +1,22 @@
 package com.westerosblocks.data;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.westerosblocks.WesterosBlocks;
 import net.fabricmc.loader.api.FabricLoader;
 
-import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
- * Writes the current block names and their state ids to {@code known_blocks.json} in the
- * config directory. That file is the baseline consumed by {@link BlockCompatibilityValidator}'s
- * world-save subsume check.
+ * Writes {@link WorldIdManifest#capture()} to {@code known_blocks.json} in the config directory
+ * when the config flag {@code exportKnownBlocks} is on.
  *
- * <p>Workflow: set {@code exportKnownBlocks: true} in the config, launch the game (or run
- * datagen) once, then copy the emitted {@code known_blocks.json} into
- * {@code src/main/resources/definitions/} and commit it. Do this only when you intentionally
- * add, remove, or rename blocks and want to re-establish the "last known good" baseline &mdash;
- * the equivalent of updating the 1.18.2 source's {@code oldWesterosBlocks.json}.
+ * <p>The same manifest is written on every {@code runDatagen} to
+ * {@code src/main/generated/reports/westerosblocks/known_blocks.json}; at a release,
+ * {@code ./gradlew updateKnownBlocks} copies it to the committed baseline
+ * {@code src/main/resources/definitions/known_blocks.json}. This config export is for
+ * checking a jar outside the dev tree.
  */
 public final class KnownBlocksExporter {
 
@@ -30,28 +24,15 @@ public final class KnownBlocksExporter {
 
     private KnownBlocksExporter() {}
 
-    private static final class KnownBlocksFile {
-        // TreeMap keeps the output stable and diff-friendly across runs.
-        final Map<String, List<String>> blocks = new TreeMap<>();
-    }
-
     public static void export() {
-        File outputFile = new File(FabricLoader.getInstance().getConfigDir().toFile(), FILENAME);
-        WesterosBlocks.LOGGER.info("Exporting known-blocks baseline to: {}", outputFile.getAbsolutePath());
-
-        KnownBlocksFile out = new KnownBlocksFile();
-        for (BlockDefinition def : BlockDefinitionRegistry.getInstance().getAllDefinitions()) {
-            if (def == null || def.getBlockName() == null) {
-                continue;
-            }
-            out.blocks.put(def.getBlockName(), new ArrayList<>(BlockCompatibilityValidator.stateIdsOf(def)));
-        }
-
-        try (FileWriter writer = new FileWriter(outputFile)) {
-            Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-            gson.toJson(out, writer);
-            WesterosBlocks.LOGGER.info("Exported {} known blocks to {} - copy into src/main/resources/definitions/ to "
-                + "arm the world-compatibility guard.", out.blocks.size(), FILENAME);
+        Path outputFile = FabricLoader.getInstance().getConfigDir().resolve(FILENAME);
+        WesterosBlocks.LOGGER.info("Exporting known-blocks manifest to: {}", outputFile.toAbsolutePath());
+        try {
+            WorldIdManifest manifest = WorldIdManifest.capture();
+            Files.writeString(outputFile, manifest.toText(), StandardCharsets.UTF_8);
+            WesterosBlocks.LOGGER.info("Exported {} blocks, {} items, {} block entities, {} entities to {}",
+                manifest.blocks.size(), manifest.items.size(), manifest.blockEntities.size(),
+                manifest.entities.size(), FILENAME);
         } catch (IOException e) {
             WesterosBlocks.LOGGER.error("Failed to export " + FILENAME, e);
         }

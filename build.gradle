@@ -57,9 +57,21 @@ dependencies {
 processResources {
     inputs.property "version", project.version
 
+    // Datagen reports (the known-blocks manifest) are reviewed in git, not shipped
+    exclude "reports/**"
+
     filesMatching("fabric.mod.json") {
         expand "version": inputs.properties.version
     }
+}
+
+// At a release: make the released build's manifest the startup baseline.
+// Run after runDatagen on the release commit, then commit the copied file.
+tasks.register("updateKnownBlocks", Copy) {
+    group = "westerosblocks"
+    description = "Copies the datagen known-blocks manifest to definitions/known_blocks.json (the startup baseline)"
+    from("src/main/generated/reports/westerosblocks") { include "known_blocks.json" }
+    into "src/main/resources/definitions"
 }
 
 tasks.withType(JavaCompile).configureEach {
