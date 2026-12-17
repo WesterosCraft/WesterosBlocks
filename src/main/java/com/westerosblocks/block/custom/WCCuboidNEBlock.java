@@ -95,8 +95,8 @@ public class WCCuboidNEBlock extends WCCuboidBlock {
 
     @Override
     public BlockState rotate(BlockState state, BlockRotation rotation) {
+        // Only a quarter turn swaps the axis; a half turn keeps it.
         switch (rotation) {
-            case CLOCKWISE_180:
             case COUNTERCLOCKWISE_90:
             case CLOCKWISE_90:
                 return state.get(FACING) == Direction.EAST

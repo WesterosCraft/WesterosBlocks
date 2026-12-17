@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.westerosblocks.data.BlockDefinition;
+import net.minecraft.util.BlockMirror;
+import net.minecraft.util.BlockRotation;
 
 public class WCChairBlock extends Block implements WCBlockDef {
     protected BlockDefinition def;
@@ -110,5 +112,15 @@ public class WCChairBlock extends Block implements WCBlockDef {
 
     public BlockDefinition getDefinition() {
         return def;
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, BlockRotation rotation) {
+        return state.with(ROTATION, rotation.rotate(state.get(ROTATION), 8));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, BlockMirror mirror) {
+        return state.with(ROTATION, mirror.mirror(state.get(ROTATION), 8));
     }
 }

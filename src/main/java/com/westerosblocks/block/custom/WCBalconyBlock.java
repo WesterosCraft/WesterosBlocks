@@ -27,6 +27,8 @@ import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
+import net.minecraft.util.BlockMirror;
+import net.minecraft.util.BlockRotation;
 
 public class WCBalconyBlock extends Block implements Waterloggable, WCBlockDef {
     protected BlockDefinition def;
@@ -278,5 +280,23 @@ public class WCBalconyBlock extends Block implements Waterloggable, WCBlockDef {
             }
         }
         return false;
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, BlockRotation rotation) {
+        BlockState rotated = state;
+        for (Direction dir : Direction.Type.HORIZONTAL) {
+            rotated = rotated.with(getPropertyForDirection(rotation.rotate(dir)), state.get(getPropertyForDirection(dir)));
+        }
+        return rotated;
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, BlockMirror mirror) {
+        BlockState mirrored = state;
+        for (Direction dir : Direction.Type.HORIZONTAL) {
+            mirrored = mirrored.with(getPropertyForDirection(mirror.apply(dir)), state.get(getPropertyForDirection(dir)));
+        }
+        return mirrored;
     }
 }

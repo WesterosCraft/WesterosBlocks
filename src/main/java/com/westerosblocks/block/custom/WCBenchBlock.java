@@ -30,6 +30,8 @@ import net.minecraft.world.WorldAccess;
 
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.BlockMirror;
+import net.minecraft.util.BlockRotation;
 
 public class WCBenchBlock extends Block implements WCBlockDef {
     protected BlockDefinition def;
@@ -244,5 +246,27 @@ public class WCBenchBlock extends Block implements WCBlockDef {
 
     public BlockDefinition getDefinition() {
         return def;
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, BlockRotation rotation) {
+        return state.with(FACING, rotation.rotate(state.get(FACING)));
+    }
+
+    /**
+     * A mirror swaps the left and right ends of a row. OFFSET runs along the facing axis, so it
+     * stays as it is.
+     */
+    @Override
+    public BlockState mirror(BlockState state, BlockMirror mirror) {
+        if (mirror == BlockMirror.NONE) {
+            return state;
+        }
+        ConnectionType connection = switch (state.get(CONNECTION)) {
+            case LEFT -> ConnectionType.RIGHT;
+            case RIGHT -> ConnectionType.LEFT;
+            default -> state.get(CONNECTION);
+        };
+        return state.with(FACING, mirror.apply(state.get(FACING))).with(CONNECTION, connection);
     }
 }

@@ -189,7 +189,16 @@ public class WCTableBlock extends Block implements WCBlockDef {
 
     @Override
     public BlockState mirror(BlockState state, BlockMirror mirror) {
-        return state.rotate(mirror.getRotation(state.get(FACING)));
+        if (mirror == BlockMirror.NONE) {
+            return state;
+        }
+        // A mirror swaps the left and right ends of a row.
+        ConnectionType connection = switch (state.get(CONNECTION)) {
+            case LEFT -> ConnectionType.RIGHT;
+            case RIGHT -> ConnectionType.LEFT;
+            default -> state.get(CONNECTION);
+        };
+        return state.with(FACING, mirror.apply(state.get(FACING))).with(CONNECTION, connection);
     }
 
     @Override

@@ -32,6 +32,10 @@ From Tobi (working names, may change before release):
 - `bookshelf_library`: fixed one of its connected textures (P00lsClosed).
 - Fixed the textures of 15 house banners: Brune of Brownhollow, Cassel, Caswell, Gaunt, Grell, Grimm of Greyshield, Haigh, Hoare (old), Merryweather, Oakheart, Pommingham, Risley, Staunton, Whitehill and Yronwood (Tobi).
 
+### Fixes
+
+- Rotating or mirroring a build (Axiom, structure blocks, `/place template`) now turns banners and the other two-high `cuboid-nsew-stack` blocks, stairs, benches, chairs, balconies and arrow slits with it. Mirroring now also works for `cuboid-nsewud` blocks, keeps bench and table rows joined and turns corner stairs the right way. Half turns no longer swap `cuboid-ne` blocks, and mirroring north to south no longer points `cuboid-16way` blocks the wrong way. Placed blocks and their block states are unchanged.
+
 ## December 2026 (2.7.7+mc1.21.1)
 
 ### Other

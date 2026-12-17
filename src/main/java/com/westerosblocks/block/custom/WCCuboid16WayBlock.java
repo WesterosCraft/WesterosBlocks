@@ -117,15 +117,9 @@ public class WCCuboid16WayBlock extends WCCuboidBlock {
 
     @Override
     public BlockState mirror(BlockState state, BlockMirror mirror) {
-        int rotation = state.get(ROTATION);
-
-        int mirroredRotation = switch (mirror) {
-            case FRONT_BACK -> (16 - rotation) & 15;
-            case LEFT_RIGHT -> (32 - rotation) & 15;
-            default -> rotation;
-        };
-
-        return state.with(ROTATION, mirroredRotation);
+        // Rotation 0 faces north (towards a player looking south, who places it), like a
+        // standing sign, so vanilla's sign mirror applies: front_back 16 - r, left_right 8 - r.
+        return state.with(ROTATION, mirror.mirror(state.get(ROTATION), 16));
     }
 
     @Override

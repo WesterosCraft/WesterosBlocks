@@ -31,6 +31,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 
 import java.util.stream.IntStream;
+import net.minecraft.util.BlockMirror;
+import net.minecraft.util.BlockRotation;
 
 public class WCStairBlock extends Block implements Waterloggable, WCBlockDef {
     protected BlockDefinition def;
@@ -251,5 +253,29 @@ public class WCStairBlock extends Block implements Waterloggable, WCBlockDef {
 
     public BlockDefinition getDefinition() {
         return def;
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, BlockRotation rotation) {
+        return state.with(FACING, rotation.rotate(state.get(FACING)));
+    }
+
+    /**
+     * A mirror flips the facing across the mirror plane and always turns a left corner into a
+     * right one (and back), because reflection swaps handedness.
+     */
+    @Override
+    public BlockState mirror(BlockState state, BlockMirror mirror) {
+        if (mirror == BlockMirror.NONE) {
+            return state;
+        }
+        StairShape shape = switch (state.get(SHAPE)) {
+            case INNER_LEFT -> StairShape.INNER_RIGHT;
+            case INNER_RIGHT -> StairShape.INNER_LEFT;
+            case OUTER_LEFT -> StairShape.OUTER_RIGHT;
+            case OUTER_RIGHT -> StairShape.OUTER_LEFT;
+            default -> state.get(SHAPE);
+        };
+        return state.with(FACING, mirror.apply(state.get(FACING))).with(SHAPE, shape);
     }
 }
