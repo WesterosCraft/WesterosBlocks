@@ -101,7 +101,7 @@ public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
         BlockState state = this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
         if (LAYERS != null) {
             // Leaves lie on top of snow and soft layers rather than sinking into them.
-            state = state.with(LAYERS, LayerSupport.layersFromBelow(ctx.getWorld(), ctx.getBlockPos(), false));
+            state = state.with(LAYERS, LayerSupport.layersFromBelow(ctx.getWorld(), ctx.getBlockPos(), 0));
         }
         return state;
     }

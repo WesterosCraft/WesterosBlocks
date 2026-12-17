@@ -49,17 +49,17 @@ public final class LayerSupport {
 
     /**
      * The {@code layers} value for a block placed at {@code pos}: the height of a layer block
-     * below, 4 on a bottom slab, else 8. With {@code sinkIntoSoft}, it sinks two layers into snow
-     * and soft layer blocks, like layer-sensitive plants.
+     * below, 4 on a bottom slab, else 8. On snow and soft layer blocks it sinks {@code sinkIntoSoft}
+     * layers into them (layer-sensitive plants sink 2), but never below 1.
      */
-    public static int layersFromBelow(BlockView world, BlockPos pos, boolean sinkIntoSoft) {
+    public static int layersFromBelow(BlockView world, BlockPos pos, int sinkIntoSoft) {
         BlockState below = world.getBlockState(pos.down());
         int layers = 8;
         if (below.contains(Properties.LAYERS)) {
             layers = below.get(Properties.LAYERS);
             Block blk = below.getBlock();
-            if (sinkIntoSoft && (blk instanceof SnowBlock || (blk instanceof WCLayerBlock layer && layer.softLayer))) {
-                layers = layers > 2 ? layers - 2 : 1;
+            if (sinkIntoSoft > 0 && (blk instanceof SnowBlock || (blk instanceof WCLayerBlock layer && layer.softLayer))) {
+                layers -= sinkIntoSoft;
             }
         } else if (below.getBlock() instanceof SlabBlock && below.get(Properties.SLAB_TYPE) == SlabType.BOTTOM) {
             layers = 4;

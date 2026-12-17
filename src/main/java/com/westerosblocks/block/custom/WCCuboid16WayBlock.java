@@ -93,6 +93,12 @@ public class WCCuboid16WayBlock extends WCCuboidBlock {
         return withLayersFromBelow(state, ctx);
     }
 
+    /** Cabbages and other 16-way cuboids are low and round: sinking two layers buries too much. */
+    @Override
+    protected int snowSinkLayers() {
+        return 1;
+    }
+
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
         if (!this.toggleOnUse) {

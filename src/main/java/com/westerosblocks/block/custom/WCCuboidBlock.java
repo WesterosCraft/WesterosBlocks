@@ -94,13 +94,18 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
 
     /**
      * Sets {@code layers} from the block below (see {@link LayerSupport#layersFromBelow}). Like
-     * layer-sensitive plants, cuboids sink two layers into snow and soft layers.
+     * layer-sensitive plants, cuboids sink {@link #snowSinkLayers} layers into snow and soft layers.
      */
     protected BlockState withLayersFromBelow(BlockState state, ItemPlacementContext ctx) {
         if (LAYERS == null) {
             return state;
         }
-        return state.with(LAYERS, LayerSupport.layersFromBelow(ctx.getWorld(), ctx.getBlockPos(), true));
+        return state.with(LAYERS, LayerSupport.layersFromBelow(ctx.getWorld(), ctx.getBlockPos(), snowSinkLayers()));
+    }
+
+    /** How many layers a layer-sensitive cuboid sinks into snow and soft layers: 2, like plants. */
+    protected int snowSinkLayers() {
+        return 2;
     }
 
     @Override
