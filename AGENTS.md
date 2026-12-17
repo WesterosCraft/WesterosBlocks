@@ -71,6 +71,12 @@ Adding new blocks is fine. If a change could touch existing state lists, prove i
 does not: dump every registered block's state list before and after and diff
 them. Say in the PR how you checked.
 
+The Debug World Index tool does that dump and diff. Before releasing WesterosBlocks,
+run the debug-world-index diff against the last released version:
+`Modding/_work/tools/debug-world-index/scripts/check-westerosblocks.ps1 -Jar <built jar>`
+(bash: `check-westerosblocks.sh`). Exit code 2 means MAP RISK: bring every MAP RISK
+and warning in its report to Jacob. See that folder's `AGENTS.md`.
+
 `data/BlockCompatibilityValidator.java` enforces part of this at startup: every
 block name and `stateID` in `src/main/resources/definitions/known_blocks.json`
 must still exist, or the game refuses to start. The baseline was generated from
