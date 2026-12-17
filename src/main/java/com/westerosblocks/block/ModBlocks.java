@@ -24,73 +24,62 @@ public class ModBlocks {
     private static final Map<String, Block> AUTO_REGISTERED_BLOCKS = new HashMap<>();
 
     private static void registerBlocksFromDefinitions() {
-        try {
-            BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
+        BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
 
-            if (!registry.isInitialized()) {
-                WesterosBlocks.LOGGER.warn("BlockDefinitionRegistry not initialized - skipping automatic registration");
-                return;
+        if (!registry.isInitialized()) {
+            throw new IllegalStateException("BlockDefinitionRegistry is not initialized - cannot register blocks");
+        }
+
+        WesterosBlocks.LOGGER.info("Starting automatic block registration from JSON definitions...");
+        int registeredCount = 0;
+        int skippedTestCount = 0;
+        // Every block that cannot be built is collected and reported together after the loop;
+        // registration never drops a block silently (a missing block turns placed blocks into air).
+        List<String> errors = new ArrayList<>();
+
+        boolean isDevelopment = FabricLoader.getInstance().isDevelopmentEnvironment();
+
+        for (BlockDefinition definition : registry.getAllDefinitions()) {
+            // Skip test blocks in production (blocks in westeros_test_tab)
+            if (!isDevelopment && WesterosCreativeModeTabs.isTestBlock(definition)) {
+                skippedTestCount++;
+                WesterosBlocks.LOGGER.debug("Skipped test block (production): {}", definition.getBlockName());
+                continue;
             }
 
-            WesterosBlocks.LOGGER.info("Starting automatic block registration from JSON definitions...");
-            int registeredCount = 0;
-            int skippedCount = 0;
+            BlockType type = BlockTypes.of(definition);
+            if (type == null) {
+                errors.add("Block '" + definition.getBlockName() + "' has unknown blockType '"
+                        + definition.getBlockType() + "'");
+                continue;
+            }
 
-            boolean isDevelopment = FabricLoader.getInstance().isDevelopmentEnvironment();
-
-            for (BlockDefinition definition : registry.getAllDefinitions()) {
-                try {
-                    // Skip test blocks in production (blocks in westeros_test_tab)
-                    if (!isDevelopment && WesterosCreativeModeTabs.isTestBlock(definition)) {
-                        skippedCount++;
-                        WesterosBlocks.LOGGER.debug("Skipped test block (production): {}", definition.getBlockName());
-                        continue;
-                    }
-
-                    Block block = createBlockFromDefinition(definition);
-                    if (block != null) {
-                        Block registeredBlock = registerBlock(definition.getBlockName(), block);
-                        AUTO_REGISTERED_BLOCKS.put(definition.getBlockName(), registeredBlock);
-                        registeredCount++;
-
-                        WesterosBlocks.LOGGER.debug("Auto-registered block: {} ({})",
-                                definition.getBlockName(), definition.getBlockType());
-                    } else {
-                        skippedCount++;
-                        WesterosBlocks.LOGGER.warn("Skipped unsupported block type '{}' for block '{}'",
-                                definition.getBlockType(), definition.getBlockName());
-                    }
-                } catch (Exception e) {
-                    skippedCount++;
-                    WesterosBlocks.LOGGER.error("Failed to register block '{}': {}",
-                            definition.getBlockName(), e.getMessage());
+            try {
+                Block block = type.create(definition);
+                if (block == null) {
+                    errors.add("Block '" + definition.getBlockName() + "' (" + definition.getBlockType()
+                            + "): factory returned no block");
+                    continue;
                 }
+                Block registeredBlock = registerBlock(definition.getBlockName(), block);
+                AUTO_REGISTERED_BLOCKS.put(definition.getBlockName(), registeredBlock);
+                registeredCount++;
+
+                WesterosBlocks.LOGGER.debug("Auto-registered block: {} ({})",
+                        definition.getBlockName(), definition.getBlockType());
+            } catch (Exception e) {
+                WesterosBlocks.LOGGER.error("Failed to register block '{}'", definition.getBlockName(), e);
+                errors.add("Block '" + definition.getBlockName() + "' (" + definition.getBlockType()
+                        + ") failed to register: " + e);
             }
-
-            WesterosBlocks.LOGGER.info("Automatic block registration complete: {} registered, {} skipped",
-                    registeredCount, skippedCount);
-
-        } catch (Exception e) {
-            WesterosBlocks.LOGGER.error("Error during automatic block registration", e);
         }
-    }
 
-    /**
-     * Creates a Block instance from a BlockDefinition using its {@link BlockType}.
-     */
-    private static Block createBlockFromDefinition(BlockDefinition definition) {
-        BlockType type = BlockTypes.of(definition);
-        if (type == null) {
-            WesterosBlocks.LOGGER.warn("No block type '{}' for block '{}'",
-                    definition.getBlockType(), definition.getBlockName());
-            return null;
+        if (!errors.isEmpty()) {
+            throw BlockDefinitionRegistry.definitionErrors("WesterosBlocks could not register every block", errors);
         }
-        try {
-            return type.create(definition);
-        } catch (Exception e) {
-            WesterosBlocks.LOGGER.error("Error creating block from definition: {}", definition.getBlockName(), e);
-            return null;
-        }
+
+        WesterosBlocks.LOGGER.info("Automatic block registration complete: {} registered, {} test blocks skipped",
+                registeredCount, skippedTestCount);
     }
 
     public static Block getAutoRegisteredBlock(String blockName) {

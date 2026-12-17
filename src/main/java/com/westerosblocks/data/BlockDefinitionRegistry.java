@@ -43,6 +43,10 @@ public class BlockDefinitionRegistry {
                 + "' - see errors above for the cause (missing file, JSON syntax error, or missing section)");
         }
 
+        // Every definition error is collected here and reported together at the end, so one
+        // broken entry fails startup instead of silently dropping blocks from existing worlds.
+        List<String> errors = new ArrayList<>();
+
         // Load individual block definitions
         Map<String, BlockDefinition> loadedDefinitions = loader.getBlockDefinitions();
 
@@ -62,11 +66,19 @@ public class BlockDefinitionRegistry {
             int expandedCount = 0;
 
             for (BlockSetDefinition blockSet : loadedBlockSets.values()) {
+                if (blockSet.hasVariants()) {
+                    for (String variant : blockSet.getVariants()) {
+                        if (!BlockSetExpander.SUPPORTED_VARIANTS.contains(variant)) {
+                            errors.add("Block set '" + blockSet.getBaseBlockName() + "' lists unsupported variant '"
+                                + variant + "'");
+                        }
+                    }
+                }
                 List<BlockDefinition> expandedDefinitions = BlockSetExpander.expand(blockSet);
                 for (BlockDefinition def : expandedDefinitions) {
                     if (definitions.containsKey(def.getBlockName())) {
-                        WesterosBlocks.LOGGER.warn("Block set '{}' generated duplicate block name '{}' - skipping",
-                            blockSet.getBaseBlockName(), def.getBlockName());
+                        errors.add("Block set '" + blockSet.getBaseBlockName() + "' generates block name '"
+                            + def.getBlockName() + "', which is already defined");
                     } else {
                         definitions.put(def.getBlockName(), def);
                         expandedCount++;
@@ -78,6 +90,12 @@ public class BlockDefinitionRegistry {
             loader.validateBlockSets(loadedBlockSets);
         } else {
             WesterosBlocks.LOGGER.warn("No block set definitions were loaded!");
+        }
+
+        // Loader errors first (they come from earlier in the file), then block set errors.
+        errors.addAll(0, loader.getErrors());
+        if (!errors.isEmpty()) {
+            throw definitionErrors("Invalid block definitions in '" + definitionsFilePath + "'", errors);
         }
 
         // Group all definitions by type
@@ -97,6 +115,19 @@ public class BlockDefinitionRegistry {
         initialized = true;
         WesterosBlocks.LOGGER.info("BlockDefinitionRegistry initialized with {} total definitions.",
             definitions.size());
+    }
+
+    /**
+     * Builds the single exception thrown when definitions or registration have errors: it
+     * lists every problem, so one startup shows all of them rather than only the first.
+     */
+    public static IllegalStateException definitionErrors(String headline, List<String> errors) {
+        StringBuilder message = new StringBuilder(headline).append(" (").append(errors.size())
+            .append(errors.size() == 1 ? " error):" : " errors):");
+        for (String error : errors) {
+            message.append("\n  - ").append(error);
+        }
+        return new IllegalStateException(message.toString());
     }
 
     public boolean isInitialized() {

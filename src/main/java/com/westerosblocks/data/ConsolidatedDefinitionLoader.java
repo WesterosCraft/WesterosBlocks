@@ -67,10 +67,20 @@ public class ConsolidatedDefinitionLoader {
 
     private final String definitionsFilePath;
     private final List<String> duplicateNames = new ArrayList<>();
+    private final List<String> errors = new ArrayList<>();
     private ConsolidatedDefinitions parsed;
 
     public ConsolidatedDefinitionLoader(String definitionsFilePath) {
         this.definitionsFilePath = definitionsFilePath;
+    }
+
+    /**
+     * Problems found while reading definitions (unparsable entries, missing names or types,
+     * unknown types, duplicates). The registry fails startup if any are present, so a broken
+     * definition can never be dropped silently.
+     */
+    public List<String> getErrors() {
+        return errors;
     }
 
     /** Block names that were seen in more than one individual definition (collapsed in the map). */
@@ -144,8 +154,8 @@ public class ConsolidatedDefinitionLoader {
             return definitions;
         }
 
-        for (BlockDefinition definition : parsed.blocks) {
-            addDefinition(definition, definitions);
+        for (int i = 0; i < parsed.blocks.size(); i++) {
+            addDefinition(i, parsed.blocks.get(i), definitions);
         }
 
         WesterosBlocks.LOGGER.info("Successfully loaded {} block definitions", definitions.size());
@@ -164,20 +174,21 @@ public class ConsolidatedDefinitionLoader {
             return definitions;
         }
 
-        for (BlockSetDefinition definition : parsed.blockSets) {
+        for (int i = 0; i < parsed.blockSets.size(); i++) {
+            BlockSetDefinition definition = parsed.blockSets.get(i);
             if (definition == null) {
-                WesterosBlocks.LOGGER.warn("Failed to parse block set definition in: {}", definitionsFilePath);
+                error("blockSets[" + i + "] could not be parsed (null entry)");
                 continue;
             }
 
             if (definition.getBaseBlockName() == null || definition.getBaseBlockName().isEmpty()) {
-                WesterosBlocks.LOGGER.warn("Block set definition missing baseBlockName in: {}", definitionsFilePath);
+                error("blockSets[" + i + "] has no baseBlockName");
                 continue;
             }
 
             if (definitions.containsKey(definition.getBaseBlockName())) {
-                WesterosBlocks.LOGGER.warn("Duplicate block set definition found for '{}'",
-                    definition.getBaseBlockName());
+                error("Duplicate block set '" + definition.getBaseBlockName() + "' (blockSets[" + i + "])");
+                continue;
             }
 
             definitions.put(definition.getBaseBlockName(), definition);
@@ -193,29 +204,32 @@ public class ConsolidatedDefinitionLoader {
     /**
      * Validates and adds a block definition to the definitions map.
      *
+     * Every problem is recorded in {@link #getErrors()}; the registry then fails startup.
+     *
+     * @param index The definition's position in the "blocks" array (for error messages)
      * @param definition The block definition to add
      * @param definitions The map to add the definition to
      * @return true if the definition was successfully added, false if validation failed
      */
-    private boolean addDefinition(BlockDefinition definition, Map<String, BlockDefinition> definitions) {
+    private boolean addDefinition(int index, BlockDefinition definition, Map<String, BlockDefinition> definitions) {
         if (definition == null) {
-            WesterosBlocks.LOGGER.warn("Failed to parse block definition in: {}", definitionsFilePath);
+            error("blocks[" + index + "] could not be parsed (null entry)");
             return false;
         }
 
         if (definition.getBlockName() == null || definition.getBlockName().isEmpty()) {
-            WesterosBlocks.LOGGER.warn("Block definition missing blockName in: {}", definitionsFilePath);
+            error("blocks[" + index + "] has no blockName (blockType '" + definition.getBlockType() + "')");
             return false;
         }
 
         if (definition.getBlockType() == null || definition.getBlockType().isEmpty()) {
-            WesterosBlocks.LOGGER.warn("Block definition missing blockType in: {}", definitionsFilePath);
+            error("Block '" + definition.getBlockName() + "' (blocks[" + index + "]) has no blockType");
             return false;
         }
 
         if (BlockTypes.of(definition) == null) {
-            WesterosBlocks.LOGGER.error("Block definition '{}' has unknown blockType '{}' in: {}",
-                definition.getBlockName(), definition.getBlockType(), definitionsFilePath);
+            error("Block '" + definition.getBlockName() + "' (blocks[" + index + "]) has unknown blockType '"
+                + definition.getBlockType() + "'");
             return false;
         }
 
@@ -226,12 +240,12 @@ public class ConsolidatedDefinitionLoader {
         } catch (Exception e) {
             WesterosBlocks.LOGGER.error("Failed to initialize block definition '{}'",
                 definition.getBlockName(), e);
+            error("Block '" + definition.getBlockName() + "' (blocks[" + index + "]) failed to initialize: " + e);
             return false;
         }
 
         if (definitions.containsKey(definition.getBlockName())) {
-            WesterosBlocks.LOGGER.warn("Duplicate block definition found for '{}'",
-                definition.getBlockName());
+            error("Duplicate blockName '" + definition.getBlockName() + "' (blocks[" + index + "])");
             duplicateNames.add(definition.getBlockName());
         }
 
@@ -240,6 +254,11 @@ public class ConsolidatedDefinitionLoader {
             definition.getBlockName(), definition.getBlockType());
 
         return true;
+    }
+
+    private void error(String message) {
+        WesterosBlocks.LOGGER.error("Definition error in {}: {}", definitionsFilePath, message);
+        errors.add(message);
     }
 
     public Map<String, List<BlockDefinition>> groupByType(Map<String, BlockDefinition> definitions) {
