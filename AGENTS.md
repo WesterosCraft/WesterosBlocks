@@ -71,10 +71,15 @@ Adding new blocks is fine. If a change could touch existing state lists, prove i
 does not: dump every registered block's state list before and after and diff
 them. Say in the PR how you checked.
 
-`data/BlockCompatibilityValidator.java` is meant to enforce this at startup, but
-its baseline `src/main/resources/definitions/known_blocks.json` has not been
-committed yet, so the subsume check is currently skipped. Do not rely on it.
-See `data/KnownBlocksExporter.java` for how a baseline is produced.
+`data/BlockCompatibilityValidator.java` enforces part of this at startup: every
+block name and `stateID` in `src/main/resources/definitions/known_blocks.json`
+must still exist, or the game refuses to start. The baseline was generated from
+the 2.7.7 release (`b8a50373`). It checks only names and `stateID`s, not other
+properties or defaults, so still diff the state dump for Java changes. Never
+edit or regenerate the baseline to make a failing check pass; a failure means
+an existing block changed, which needs Jacob's okay and a migration. See
+`data/KnownBlocksExporter.java` for how a baseline is produced (when a new
+release becomes the baseline).
 
 ## Do not port
 
