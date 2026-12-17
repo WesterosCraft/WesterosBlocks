@@ -111,14 +111,18 @@ public class WesterosCreativeModeTabs {
     /**
      * Add a block to a specific creative tab
      */
+    /** True if the tab is registered in this environment (the test tab exists only in dev). */
+    public static boolean hasTab(String tabId) {
+        return TAB_BLOCKS.containsKey(tabId);
+    }
+
     public static void addToTab(String tabId, Block block) {
         List<Block> blocks = TAB_BLOCKS.get(tabId);
-        if (blocks != null) {
-            blocks.add(block);
-        } else {
-            WesterosBlocks.LOGGER.warn("Attempted to add block {} to unknown tab: {}", 
-                Registries.BLOCK.getId(block), tabId);
+        if (blocks == null) {
+            throw new IllegalStateException("Block " + Registries.BLOCK.getId(block) + " added to unknown creative tab '"
+                + tabId + "'");
         }
+        blocks.add(block);
     }
 
     /**

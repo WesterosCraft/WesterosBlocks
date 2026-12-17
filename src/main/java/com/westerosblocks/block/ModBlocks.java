@@ -91,51 +91,57 @@ public class ModBlocks {
     }
 
     private static void registerAutoBlocksToCreativeTabs() {
-        try {
-            BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
+        // No catch here: a failure must stop startup rather than leave blocks out of their tabs.
+        BlockDefinitionRegistry registry = BlockDefinitionRegistry.getInstance();
 
-            if (!registry.isInitialized()) {
-                WesterosBlocks.LOGGER.warn("BlockDefinitionRegistry not initialized - skipping creative tab registration");
-                return;
-            }
-
-            // Group blocks by creative tab. LinkedHashMap preserves JSON declaration
-            // order so each tab lists blocks in the order their definitions were loaded
-            // (file-walk order, then JSON array order within each file) rather than
-            // alphabetically by label.
-            Map<String, List<Block>> blocksByTab = new LinkedHashMap<>();
-
-            for (BlockDefinition definition : registry.getAllDefinitions()) {
-                String creativeTab = definition.getCreativeTab();
-                String blockName = definition.getBlockName();
-
-                Block block = AUTO_REGISTERED_BLOCKS.get(blockName);
-
-                if (block != null && creativeTab != null && !creativeTab.isEmpty()) {
-                    blocksByTab.computeIfAbsent(creativeTab, k -> new ArrayList<>())
-                               .add(block);
-                }
-            }
-
-            int totalRegistered = 0;
-            for (Map.Entry<String, List<Block>> entry : blocksByTab.entrySet()) {
-                String tabName = entry.getKey();
-                List<Block> blocks = entry.getValue();
-
-                if (!blocks.isEmpty()) {
-                    WesterosCreativeModeTabs.addToTab(tabName, blocks.toArray(new Block[0]));
-
-                    totalRegistered += blocks.size();
-                    WesterosBlocks.LOGGER.info("Added {} blocks to creative tab '{}'", blocks.size(), tabName);
-                }
-            }
-
-            WesterosBlocks.LOGGER.info("Successfully registered {} auto-blocks to {} creative tabs",
-                    totalRegistered, blocksByTab.size());
-
-        } catch (Exception e) {
-            WesterosBlocks.LOGGER.error("Error registering auto-blocks to creative tabs", e);
+        if (!registry.isInitialized()) {
+            throw new IllegalStateException("BlockDefinitionRegistry is not initialized - cannot fill creative tabs");
         }
+
+        // Group blocks by creative tab. LinkedHashMap preserves JSON declaration
+        // order so each tab lists blocks in the order their definitions were loaded
+        // (file-walk order, then JSON array order within each file) rather than
+        // alphabetically by label.
+        Map<String, List<Block>> blocksByTab = new LinkedHashMap<>();
+        List<String> errors = new ArrayList<>();
+
+        for (BlockDefinition definition : registry.getAllDefinitions()) {
+            String creativeTab = definition.getCreativeTab();
+            String blockName = definition.getBlockName();
+
+            Block block = AUTO_REGISTERED_BLOCKS.get(blockName);
+            if (block == null) {
+                continue; // test block skipped in production
+            }
+            if (creativeTab == null || creativeTab.isEmpty()) {
+                errors.add("Block '" + blockName + "' has no creativeTab");
+            } else if (!WesterosCreativeModeTabs.hasTab(creativeTab)) {
+                errors.add("Block '" + blockName + "' names unknown creativeTab '" + creativeTab + "'");
+            } else {
+                blocksByTab.computeIfAbsent(creativeTab, k -> new ArrayList<>())
+                           .add(block);
+            }
+        }
+
+        if (!errors.isEmpty()) {
+            throw BlockDefinitionRegistry.definitionErrors("WesterosBlocks could not fill its creative tabs", errors);
+        }
+
+        int totalRegistered = 0;
+        for (Map.Entry<String, List<Block>> entry : blocksByTab.entrySet()) {
+            String tabName = entry.getKey();
+            List<Block> blocks = entry.getValue();
+
+            if (!blocks.isEmpty()) {
+                WesterosCreativeModeTabs.addToTab(tabName, blocks.toArray(new Block[0]));
+
+                totalRegistered += blocks.size();
+                WesterosBlocks.LOGGER.info("Added {} blocks to creative tab '{}'", blocks.size(), tabName);
+            }
+        }
+
+        WesterosBlocks.LOGGER.info("Successfully registered {} auto-blocks to {} creative tabs",
+                totalRegistered, blocksByTab.size());
     }
 
     public static void registerModBlocks() {

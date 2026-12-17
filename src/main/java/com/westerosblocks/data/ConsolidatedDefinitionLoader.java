@@ -4,6 +4,7 @@ import com.westerosblocks.block.BlockTypes;
 import com.westerosblocks.block.BlockType;
 import com.google.gson.*;
 import com.westerosblocks.WesterosBlocks;
+import com.westerosblocks.WesterosCreativeModeTabs;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 
@@ -324,14 +325,14 @@ public class ConsolidatedDefinitionLoader {
                 }
 
                 if (!hasTextures) {
-                    WesterosBlocks.LOGGER.warn("Block '{}' has no textures defined", definition.getBlockName());
+                    error("Block '" + definition.getBlockName() + "' has no textures defined");
                     warningCount++;
                     isValid = false;
                 }
             }
 
             if (definition.getLabel() == null || definition.getLabel().isEmpty()) {
-                WesterosBlocks.LOGGER.warn("Block '{}' has no label defined", definition.getBlockName());
+                error("Block '" + definition.getBlockName() + "' has no label defined");
                 warningCount++;
                 isValid = false;
             }
@@ -358,14 +359,19 @@ public class ConsolidatedDefinitionLoader {
 
             // Check if textures are defined
             if (!definition.hasTextures()) {
-                WesterosBlocks.LOGGER.warn("Block set '{}' has no textures defined", definition.getBaseBlockName());
+                error("Block set '" + definition.getBaseBlockName() + "' has no textures defined");
                 warningCount++;
                 isValid = false;
             }
 
             // Check if base label is defined
             if (definition.getBaseLabel() == null || definition.getBaseLabel().isEmpty()) {
-                WesterosBlocks.LOGGER.warn("Block set '{}' has no baseLabel defined", definition.getBaseBlockName());
+                // Test-tab sets never reach production, so a missing label there is only a warning
+                if (WesterosCreativeModeTabs.TEST_TAB_NAME.equals(definition.getCreativeTab())) {
+                    WesterosBlocks.LOGGER.warn("Test block set '{}' has no baseLabel defined", definition.getBaseBlockName());
+                } else {
+                    error("Block set '" + definition.getBaseBlockName() + "' has no baseLabel defined");
+                }
                 warningCount++;
                 isValid = false;
             }
