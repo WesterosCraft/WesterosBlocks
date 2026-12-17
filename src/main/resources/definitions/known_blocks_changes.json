@@ -1,0 +1,16 @@
+{
+  "_comment": "Properties added to existing blocks with Jacob's okay. Placed blocks have no value for a new property and load with its default, which must equal existingBlocksLoadAs. Clear this list when known_blocks.json is refreshed at a release.",
+  "addedProperties": [
+    {"block": "bushy_grass_birch", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "bushy_grass_jungle", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "bushy_grass_oak", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "bushy_grass_palm", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "bushy_grass_snowy_spruce", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "bushy_grass_spruce", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "cabbage", "property": "layers", "existingBlocksLoadAs": "8", "reason": "2e942d57a: cabbages sit on layer blocks; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "hemp_dense", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "hemp_short", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "hemp_tall", "property": "layers", "existingBlocksLoadAs": "8", "reason": "00e959871: layer support for hemp and bushy grass; layers=8 means no offset, so placed blocks look unchanged"},
+    {"block": "purple_cabbage", "property": "layers", "existingBlocksLoadAs": "8", "reason": "2e942d57a: cabbages sit on layer blocks; layers=8 means no offset, so placed blocks look unchanged"}
+  ]
+}
