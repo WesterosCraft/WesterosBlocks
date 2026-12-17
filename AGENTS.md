@@ -159,9 +159,13 @@ loads in `runClient` and servers need it too. Version: `azurelib_version` in
 - Gradle must reach `maven.fabricmc.net` (Loom, Yarn, Fabric API). Sandboxes
   that block that host cannot build at all; say so instead of guessing whether
   code compiles.
-- `src/main/generated/` is gitignored and `build` does not depend on
-  `runDatagen`. Run `runDatagen` first after changing definitions or exporters,
-  or the client and jar will use stale or missing assets.
+- `src/main/generated/` (datagen output, about 30,600 files) is committed;
+  only its `.cache/` is ignored. `build` does not depend on `runDatagen`.
+  After changing definitions or exporters, run `runDatagen` and commit its
+  output in the same commit, or the client and jar use stale assets. A second
+  `runDatagen` must leave git clean.
+- Review the `blockstates/` diff in every PR: a changed or removed variant key
+  in an existing block's file is a change to that block (see the hard rule).
 - There are no unit tests (`src/test` does not exist) and **no CI, by choice**.
   Do not add a CI workflow. Verify with `runDatagen` and `build`, and with
   `runClient` for visual or behavioral changes.

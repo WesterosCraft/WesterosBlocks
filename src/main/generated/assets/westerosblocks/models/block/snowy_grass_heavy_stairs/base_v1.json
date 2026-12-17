@@ -1,0 +1,12 @@
+{
+  "parent": "westerosblocks:block/tinted/stairs_overlay",
+  "textures": {
+    "bottom": "westerosblocks:block/snowy_grass/all1",
+    "bottom_ov": "westerosblocks:block/snowy_grass_heavy/snow1",
+    "particle": "westerosblocks:block/snowy_grass/all1",
+    "side": "westerosblocks:block/snowy_grass/all1",
+    "side_ov": "westerosblocks:block/snowy_grass_heavy/snow1",
+    "top": "westerosblocks:block/snowy_grass/all1",
+    "top_ov": "westerosblocks:block/snowy_grass_heavy/snow1"
+  }
+}

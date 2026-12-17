@@ -46,4 +46,4 @@ replay_*.log
 # Claude Code: keep local settings out, but share the vendored skills
 .claude/*
 !.claude/skills/
-src/main/generated/
+src/main/generated/.cache/

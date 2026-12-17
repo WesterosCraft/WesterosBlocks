@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "westerosblocks:block/invisible_item_frame/invisible_item_frame"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "westerosblocks:block/untinted/stairs",
+  "textures": {
+    "bottom": "westerosblocks:block/metal/silver_tin_brick/all",
+    "particle": "westerosblocks:block/metal/silver_tin_brick/all",
+    "side": "westerosblocks:block/metal/silver_tin_brick/all",
+    "top": "westerosblocks:block/metal/silver_tin_brick/all"
+  }
+}

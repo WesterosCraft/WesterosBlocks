@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "face=floor,facing=east,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_v1",
+      "y": 90
+    },
+    "face=floor,facing=east,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_rotated_v1",
+      "y": 90
+    },
+    "face=floor,facing=north,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_v1"
+    },
+    "face=floor,facing=north,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_rotated_v1"
+    },
+    "face=floor,facing=south,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_v1",
+      "y": 180
+    },
+    "face=floor,facing=south,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_rotated_v1",
+      "y": 180
+    },
+    "face=floor,facing=west,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_v1",
+      "y": 270
+    },
+    "face=floor,facing=west,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/floor_rotated_v1",
+      "y": 270
+    },
+    "face=wall,facing=east,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_v1",
+      "y": 90
+    },
+    "face=wall,facing=east,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_rotated_v1",
+      "y": 90
+    },
+    "face=wall,facing=north,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_v1"
+    },
+    "face=wall,facing=north,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_rotated_v1"
+    },
+    "face=wall,facing=south,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_v1",
+      "y": 180
+    },
+    "face=wall,facing=south,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_rotated_v1",
+      "y": 180
+    },
+    "face=wall,facing=west,rotated=false": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_v1",
+      "y": 270
+    },
+    "face=wall,facing=west,rotated=true": {
+      "model": "westerosblocks:block/custom/jungle_ladder/wall_rotated_v1",
+      "y": 270
+    }
+  }
+}

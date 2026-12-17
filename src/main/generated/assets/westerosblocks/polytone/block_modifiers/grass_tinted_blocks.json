@@ -1,0 +1,25 @@
+{
+  "colormap": "westerosblocks:grass",
+  "targets": [
+    "westerosblocks:classic_grass_block",
+    "westerosblocks:grass",
+    "westerosblocks:grass_slab",
+    "westerosblocks:grass_stairs",
+    "westerosblocks:grassy_snow",
+    "westerosblocks:jungle_tall_fern",
+    "westerosblocks:jungle_tall_grass",
+    "westerosblocks:potted_grass",
+    "westerosblocks:savanna_tall_grass",
+    "westerosblocks:snowy_grass_heavy",
+    "westerosblocks:snowy_grass_heavy_slab",
+    "westerosblocks:snowy_grass_heavy_stairs",
+    "westerosblocks:snowy_grass_light",
+    "westerosblocks:snowy_grass_light_slab",
+    "westerosblocks:snowy_grass_light_stairs",
+    "westerosblocks:snowy_grass_medium",
+    "westerosblocks:snowy_grass_medium_slab",
+    "westerosblocks:snowy_grass_medium_stairs",
+    "westerosblocks:thick_grass",
+    "westerosblocks:thick_grass_block"
+  ]
+}

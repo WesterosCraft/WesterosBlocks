@@ -1,0 +1,12 @@
+{
+  "parent": "westerosblocks:block/untinted/cube_log_horizontal",
+  "textures": {
+    "down": "westerosblocks:block/bark/weirwood/mossy/bottom",
+    "east": "westerosblocks:block/bark/weirwood/mossy/side",
+    "north": "westerosblocks:block/bark/weirwood/mossy/side",
+    "particle": "westerosblocks:block/bark/weirwood/mossy/side",
+    "south": "westerosblocks:block/bark/weirwood/mossy/side",
+    "up": "westerosblocks:block/bark/weirwood/mossy/top",
+    "west": "westerosblocks:block/bark/weirwood/mossy/side"
+  }
+}

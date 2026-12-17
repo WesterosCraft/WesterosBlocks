@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/untinted/cross_layer2",
+  "textures": {
+    "cross": "westerosblocks:block/red_fern/side2",
+    "particle": "westerosblocks:block/red_fern/side2"
+  }
+}

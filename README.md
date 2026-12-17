@@ -24,6 +24,8 @@ Minecraft 1.21.1, Fabric, Java 21. Mod id `westerosblocks`. Install on both clie
 ./gradlew runClient    # dev client
 ```
 
+The datagen output in `src/main/generated/` is committed. Whenever you change the definitions or an exporter, rerun `runDatagen` and commit what it changes, so blockstate changes show up in the diff for review.
+
 ## License
 
 - **Code:** [Apache License 2.0](LICENSE). Copyright WesterosCraft and the WesterosBlocks contributors.

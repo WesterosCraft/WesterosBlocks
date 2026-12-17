@@ -1,0 +1,9 @@
+{
+  "parent": "westerosblocks:block/untinted/inner_stairs",
+  "textures": {
+    "bottom": "westerosblocks:block/roofing/beavertail/oak_light_top",
+    "particle": "westerosblocks:block/roofing/beavertail/oak_light",
+    "side": "westerosblocks:block/roofing/beavertail/oak_light",
+    "top": "westerosblocks:block/roofing/beavertail/oak_light_top"
+  }
+}

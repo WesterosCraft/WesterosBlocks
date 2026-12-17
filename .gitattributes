@@ -7,3 +7,6 @@
 # These are Windows script files and should use crlf
 *.bat           text eol=crlf
 
+
+# Datagen output is committed exactly as runDatagen writes it (LF)
+/src/main/generated/**/*.json  text eol=lf

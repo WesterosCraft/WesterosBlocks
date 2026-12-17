@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "westerosblocks:block/test_on_plot_utility_block/base_v1"
+    }
+  }
+}

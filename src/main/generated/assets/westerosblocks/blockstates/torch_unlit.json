@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "westerosblocks:block/custom/torch_unlit/base"
+    }
+  }
+}

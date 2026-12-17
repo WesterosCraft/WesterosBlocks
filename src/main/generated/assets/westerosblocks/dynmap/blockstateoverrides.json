@@ -1,0 +1,1367 @@
+{
+  "overrides": {},
+  "tinting": {
+    "minecraft": {
+      "birch_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "clay": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/clay"
+          ]
+        }
+      ],
+      "cobblestone": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cracked_stone_bricks": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "furnace": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/furnace"
+          ]
+        }
+      ],
+      "gold_ore": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone"
+          ]
+        }
+      ],
+      "iron_ore": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone"
+          ]
+        }
+      ],
+      "jungle_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "lever": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_stone_bricks": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "oak_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "sand": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/sand"
+          ]
+        }
+      ],
+      "spruce_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/pine"
+          ]
+        }
+      ],
+      "stone": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone"
+          ]
+        }
+      ],
+      "stone_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_bricks": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_button": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone"
+          ]
+        }
+      ],
+      "stone_pressure_plate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone"
+          ]
+        }
+      ],
+      "stone_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "sugar_cane": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/reed"
+          ]
+        }
+      ],
+      "terracotta": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "vine": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_vine"
+          ]
+        }
+      ]
+    },
+    "westerosblocks": {
+      "always_active_stone_furnace": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/furnace"
+          ]
+        }
+      ],
+      "apple_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "apricot_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "birch_hedge": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "blackberry_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "blueberry_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "bushy_grass_birch": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "bushy_grass_jungle": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "bushy_grass_oak": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "bushy_grass_palm": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_palm"
+          ]
+        }
+      ],
+      "bushy_grass_spruce": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/pine"
+          ]
+        }
+      ],
+      "cattails": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/reed"
+          ]
+        }
+      ],
+      "cherry_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "chili_pepper_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "cobblestone": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "cobblestone_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "dappled_moss": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/moss_dappled"
+          ]
+        }
+      ],
+      "dark_cobblestone": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "dark_cobblestone_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "dark_cobblestone_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "dark_cobblestone_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "dark_cobblestone_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "dark_cobblestone_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "dark_cobblestone_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "dead_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dead_bush"
+          ]
+        }
+      ],
+      "desert_sand": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/sand"
+          ]
+        }
+      ],
+      "desert_sand_layer": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/sand"
+          ]
+        }
+      ],
+      "faint_light_grey_brick": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_arrow_slit": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_arrow_slit_ornate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_arrow_slit_window": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "faint_light_grey_brick_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/faint_light_grey_stone"
+          ]
+        }
+      ],
+      "grey_keystone": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "hop_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "icy_northern_cobble": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "icy_northern_cobble_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "icy_northern_cobble_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "icy_northern_cobble_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "icy_northern_cobble_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "icy_northern_cobble_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "icy_northern_cobble_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "jungle_hedge": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "juniper_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/pine"
+          ]
+        }
+      ],
+      "lemon_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "light_grey_brick": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_arrow_slit": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_arrow_slit_ornate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_arrow_slit_window": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "light_grey_brick_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "lime_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "mossy_cobblestone": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_cobblestone_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/cobblestone"
+          ]
+        }
+      ],
+      "mossy_small_stone_brick": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "mossy_small_stone_brick_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "mossy_small_stone_brick_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "mossy_small_stone_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "mossy_small_stone_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "mossy_small_stone_brick_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "mossy_small_stone_brick_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_arrow_slit": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_arrow_slit_ornate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_arrow_slit_window": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "mossy_stone_brick_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "northern_cobble": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "northern_cobble_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "northern_cobble_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "northern_cobble_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "northern_cobble_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "northern_cobble_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "northern_cobble_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/dark_cobble"
+          ]
+        }
+      ],
+      "oak_hedge": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "olive_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "orange_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "palm_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_palm"
+          ]
+        }
+      ],
+      "peach_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "pebbles_dry_eastern_islands": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "pebbles_dry_eastern_islands_layer": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "pebbles_wet_eastern_islands": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "pebbles_wet_eastern_islands_layer": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "pink_rose_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "plum_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "pomegranate_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/birch"
+          ]
+        }
+      ],
+      "potted_cattails": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/reed"
+          ]
+        }
+      ],
+      "purple_grape_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "raspberry_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "red_rose_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "river_cobble": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "river_cobble_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "river_cobble_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "river_cobble_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "river_cobble_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "river_cobble_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "river_cobble_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/light_grey_stone"
+          ]
+        }
+      ],
+      "sand_skeleton": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/sand"
+          ]
+        }
+      ],
+      "sand_stones": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/sand"
+          ]
+        }
+      ],
+      "sand_stones_layer": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/sand"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_arrow_slit": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_arrow_slit_ornate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_arrow_slit_window": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_smooth_stone_brick_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_smooth_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_arrow_slit": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_arrow_slit_ornate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_arrow_slit_window": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "small_stone_brick_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/small_stone_brick"
+          ]
+        }
+      ],
+      "spruce_hedge": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/pine"
+          ]
+        }
+      ],
+      "stone_brick": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_arrow_slit": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_arrow_slit_ornate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_arrow_slit_window": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_brick_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/stone_brick"
+          ]
+        }
+      ],
+      "stone_furnace": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/furnace"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands_fence": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands_fence_gate": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands_hopper": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands_slab": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands_stairs": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands_tip": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "terrainset_eastern_islands_wall": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/eastern_island"
+          ]
+        }
+      ],
+      "vines": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_vine"
+          ]
+        }
+      ],
+      "white_grape_fruit_leaves": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_jungle"
+          ]
+        }
+      ],
+      "white_rose_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ],
+      "yellow_rose_bush": [
+        {
+          "colormap": [
+            "westerosblocks:colormap/foliage_oak"
+          ]
+        }
+      ]
+    }
+  }
+}

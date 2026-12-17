@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "westerosblocks:block/sausages_leg_of_ham/base_v1"
+      },
+      {
+        "model": "westerosblocks:block/sausages_leg_of_ham/base_v2"
+      },
+      {
+        "model": "westerosblocks:block/sausages_leg_of_ham/base_v3"
+      },
+      {
+        "model": "westerosblocks:block/sausages_leg_of_ham/base_v4"
+      }
+    ]
+  }
+}

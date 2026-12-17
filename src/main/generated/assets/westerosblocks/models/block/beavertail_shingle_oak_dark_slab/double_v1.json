@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "westerosblocks:block/roofing/beavertail/oak_dark",
+    "east": "westerosblocks:block/roofing/beavertail/oak_dark",
+    "north": "westerosblocks:block/roofing/beavertail/oak_dark",
+    "particle": "westerosblocks:block/roofing/beavertail/oak_dark",
+    "south": "westerosblocks:block/roofing/beavertail/oak_dark",
+    "up": "westerosblocks:block/roofing/beavertail/oak_dark",
+    "west": "westerosblocks:block/roofing/beavertail/oak_dark"
+  }
+}

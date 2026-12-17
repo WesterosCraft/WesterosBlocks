@@ -1,0 +1,12 @@
+{
+  "parent": "westerosblocks:block/untinted/slab",
+  "textures": {
+    "down": "westerosblocks:block/roofing/beavertail/oak",
+    "east": "westerosblocks:block/roofing/beavertail/oak",
+    "north": "westerosblocks:block/roofing/beavertail/oak",
+    "particle": "westerosblocks:block/roofing/beavertail/oak",
+    "south": "westerosblocks:block/roofing/beavertail/oak",
+    "up": "westerosblocks:block/roofing/beavertail/oak",
+    "west": "westerosblocks:block/roofing/beavertail/oak"
+  }
+}
