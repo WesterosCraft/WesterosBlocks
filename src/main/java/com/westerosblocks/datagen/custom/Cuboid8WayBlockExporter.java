@@ -6,7 +6,6 @@ import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
 import com.westerosblocks.block.custom.WCCuboid8WayBlock;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Direction;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -112,19 +111,20 @@ public class Cuboid8WayBlockExporter extends CuboidBlockExporter {
         registerParentedItemModel(generator, block, rotationModelSets.get("").get(0).model());
     }
 
-    // Single-state: FACING + DIAGONAL (step k = facing k/2, diagonal k%2)
+    // Single-state: ROTATION 0-15. Step k = rotation / 2 (odd rotations show the even step below).
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
                                           Map<String, List<TextureSetVariants.Choice>> rotationModelSets) {
-        BlockStateVariantMap.DoubleProperty<Direction, Boolean> variantMap =
-            BlockStateVariantMap.create(WCCuboid8WayBlock.FACING, WCCuboid8WayBlock.DIAGONAL);
+        BlockStateVariantMap.SingleProperty<Integer> variantMap =
+            BlockStateVariantMap.create(WCCuboid8WayBlock.ROTATION);
 
-        for (int rotation = 0; rotation < 8; rotation++) {
-            int modelIndex = rotation % 2;
+        for (int rotation = 0; rotation < 16; rotation++) {
+            int step = rotation / 2;
+            int modelIndex = step % 2;
             List<TextureSetVariants.Choice> modelSets = rotationModelSets.get(MODEL_SUFFIXES[modelIndex]);
-            int yRotation = 90 * (rotation / 2);
+            int yRotation = 90 * (step / 2);
 
             List<BlockStateVariant> variants = buildRotationVariants(modelSets, yRotation);
-            variantMap.register(Direction.fromHorizontal(rotation / 2), rotation % 2 == 1, variants);
+            variantMap.register(rotation, variants);
         }
 
         generator.blockStateCollector.accept(
@@ -132,26 +132,27 @@ public class Cuboid8WayBlockExporter extends CuboidBlockExporter {
         );
     }
 
-    // Multi-state: FACING + DIAGONAL + STATE
+    // Multi-state: ROTATION + STATE
     private static void generateBlockStateWithStates(BlockStateModelGenerator generator, Block block,
                                                      Map<String, Map<String, List<TextureSetVariants.Choice>>> stateRotationModelSets,
                                                      ModProperties.StateProperty stateProperty) {
-        BlockStateVariantMap.TripleProperty<Direction, Boolean, String> variantMap =
-            BlockStateVariantMap.create(WCCuboid8WayBlock.FACING, WCCuboid8WayBlock.DIAGONAL, stateProperty);
+        BlockStateVariantMap.DoubleProperty<Integer, String> variantMap =
+            BlockStateVariantMap.create(WCCuboid8WayBlock.ROTATION, stateProperty);
 
         for (Map.Entry<String, Map<String, List<TextureSetVariants.Choice>>> stateEntry : stateRotationModelSets.entrySet()) {
             String stateId = stateEntry.getKey();
             Map<String, List<TextureSetVariants.Choice>> rotationModelSets = stateEntry.getValue();
 
-            for (int rotation = 0; rotation < 8; rotation++) {
-                int modelIndex = rotation % 2;
+            for (int rotation = 0; rotation < 16; rotation++) {
+                int step = rotation / 2;
+                int modelIndex = step % 2;
                 List<TextureSetVariants.Choice> modelSets = rotationModelSets.get(MODEL_SUFFIXES[modelIndex]);
-                int yRotation = 90 * (rotation / 2);
+                int yRotation = 90 * (step / 2);
 
                 if (modelSets == null || modelSets.isEmpty()) continue;
 
                 List<BlockStateVariant> variants = buildRotationVariants(modelSets, yRotation);
-                variantMap.register(Direction.fromHorizontal(rotation / 2), rotation % 2 == 1, stateId, variants);
+                variantMap.register(rotation, stateId, variants);
             }
         }
 

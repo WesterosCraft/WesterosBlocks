@@ -35,6 +35,7 @@ From Tobi (working names, may change before release):
 ### Fixes
 
 - Rotating or mirroring a build (Axiom, structure blocks, `/place template`) now turns banners and the other two-high `cuboid-nsew-stack` blocks, stairs, benches, chairs, balconies and arrow slits with it. Mirroring now also works for `cuboid-nsewud` blocks, keeps bench and table rows joined and turns corner stairs the right way. Half turns no longer swap `cuboid-ne` blocks, and mirroring north to south no longer points `cuboid-16way` blocks the wrong way. Placed blocks and their block states are unchanged.
+- Pelts (`cuboid-8way`) now store their angle as vanilla's 16-step `rotation` (they still place in 45 degree steps), so FAWE and WorldEdit turn and flip them correctly too. They were new in this release, so no placed pelts need converting.
 
 ## December 2026 (2.7.7+mc1.21.1)
 

@@ -10,8 +10,7 @@ import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.BlockMirror;
@@ -28,22 +27,21 @@ import net.minecraft.world.World;
  */
 public class WCCuboid8WayBlock extends WCCuboidBlock {
     /*
-     * Eight 45 degree steps stored as a horizontal FACING plus a DIAGONAL flag (45 degrees past it),
-     * not as an 8-value "rotation": WorldEdit/FAWE read any "rotation" property as 16 steps and
-     * turn an 8-value one wrongly, but they turn "facing" correctly and keep "diagonal".
-     * Step k = facing Direction.fromHorizontal(k / 2) (south, west, north, east) plus diagonal k % 2.
-     * Step 0 (south, not diagonal) is the unrotated model, like rotation 0 of cuboid-16way.
+     * Stored as vanilla's 16-step ROTATION (the property signs, banners and cuboid-16way use), so
+     * vanilla, WorldEdit and FAWE all turn and flip it the same way. Placement and use only pick
+     * the 8 even values (45 degree steps). Rotation 0 is the unrotated model, like cuboid-16way.
+     * Odd values (22.5 degrees: only from a debug stick, /setblock or an odd-angle FAWE turn) show
+     * the even step below them.
      */
-    public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
-    public static final BooleanProperty DIAGONAL = BooleanProperty.of("diagonal");
+    public static final IntProperty ROTATION = Properties.ROTATION;
 
+    /** The 45 degree step (0-7) a state shows. */
     public static int step(BlockState state) {
-        return state.get(FACING).getHorizontal() * 2 + (state.get(DIAGONAL) ? 1 : 0);
+        return state.get(ROTATION) / 2;
     }
 
     public static BlockState withStep(BlockState state, int step) {
-        step &= 7;
-        return state.with(FACING, Direction.fromHorizontal(step / 2)).with(DIAGONAL, (step & 1) == 1);
+        return state.with(ROTATION, (step & 7) * 2);
     }
 
     public static class Factory extends BlockFactory {
@@ -64,8 +62,7 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
 
         // Set default state with rotation 0
         BlockState defbs = this.getDefaultState()
-            .with(FACING, Direction.SOUTH)
-            .with(DIAGONAL, false)
+            .with(ROTATION, 0)
             .with(WATERLOGGED, false);
 
         if (STATE != null) {
@@ -77,12 +74,12 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         super.appendProperties(builder);
-        builder.add(FACING, DIAGONAL);
+        builder.add(ROTATION);
     }
 
     /**
-     * Shapes only follow whole quarter turns: rotations 0-1 use the east shape, 2-3 south,
-     * 4-5 west and 6-7 north. The 45 degree steps between are model-only.
+     * Shapes only follow whole quarter turns: rotations 0-3 use the east shape, 4-7 south,
+     * 8-11 west and 12-15 north. The steps between are model-only.
      */
     @Override
     protected Direction shapeFacing(BlockState state) {
@@ -126,12 +123,12 @@ public class WCCuboid8WayBlock extends WCCuboidBlock {
 
     @Override
     public BlockState rotate(BlockState state, BlockRotation rotation) {
-        return withStep(state, rotation.rotate(step(state), 8));
+        return state.with(ROTATION, rotation.rotate(state.get(ROTATION), 16));
     }
 
     @Override
     public BlockState mirror(BlockState state, BlockMirror mirror) {
-        return withStep(state, mirror.mirror(step(state), 8));
+        return state.with(ROTATION, mirror.mirror(state.get(ROTATION), 16));
     }
 
     @Override
