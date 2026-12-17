@@ -9,6 +9,8 @@ import net.minecraft.util.Identifier;
 import com.westerosblocks.datagen.ModTextureMap;
 import com.westerosblocks.block.custom.WCSolidBlock;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +34,7 @@ public class SolidBlockExporter extends BaseBlockExporter {
         generateBlockState(generator, block, states, hasSymmetrical, hasRotateRandom);
 
         boolean isTinted = definition.isTinted() || definition.hasColorMult();
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             String fname = getStateIdOrBase(state.getStateID());
             boolean isOverlay = state.hasOverlayTextures();
 
@@ -64,7 +66,7 @@ public class SolidBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
-            List<BlockDefinition.StateVariant> states, boolean hasSymmetrical, boolean hasRotateRandom) {
+            List<StateVariant> states, boolean hasSymmetrical, boolean hasRotateRandom) {
 
         ModProperties.StateProperty stateProperty = getStateProperty(block);
         boolean hasMultipleStates = stateProperty != null && states.size() > 1;
@@ -72,21 +74,21 @@ public class SolidBlockExporter extends BaseBlockExporter {
 
         if (hasSymmetrical && hasMultipleStates) {
             var map = BlockStateVariantMap.create(WCSolidBlock.SYMMETRICAL, stateProperty);
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 map.register(true, state.getStateID(), TextureSetVariants.variants(solidChoices(block, state, true), TextureSetVariants.Transform.NONE, rotationCount));
                 map.register(false, state.getStateID(), TextureSetVariants.variants(solidChoices(block, state, false), TextureSetVariants.Transform.NONE, rotationCount));
             }
             generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(map));
         } else if (hasMultipleStates) {
             var map = BlockStateVariantMap.create(stateProperty);
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 map.register(state.getStateID(), TextureSetVariants.variants(solidChoices(block, state, null), TextureSetVariants.Transform.NONE, rotationCount));
             }
             generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(map));
         } else if (hasSymmetrical) {
             List<TextureSetVariants.Choice> sym = new ArrayList<>();
             List<TextureSetVariants.Choice> asym = new ArrayList<>();
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 sym.addAll(solidChoices(block, state, true));
                 asym.addAll(solidChoices(block, state, false));
             }
@@ -96,7 +98,7 @@ public class SolidBlockExporter extends BaseBlockExporter {
             generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(map));
         } else {
             List<TextureSetVariants.Choice> choices = new ArrayList<>();
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 choices.addAll(solidChoices(block, state, null));
             }
             List<BlockStateVariant> variants = TextureSetVariants.variants(choices, TextureSetVariants.Transform.NONE, rotationCount);
@@ -106,7 +108,7 @@ public class SolidBlockExporter extends BaseBlockExporter {
     }
 
     /** The model choices for one state. {@code symmetrical} is null for non-symmetrical blocks. */
-    private static List<TextureSetVariants.Choice> solidChoices(Block block, BlockDefinition.StateVariant state,
+    private static List<TextureSetVariants.Choice> solidChoices(Block block, StateVariant state,
             Boolean symmetrical) {
         String fname = getStateIdOrBase(state.getStateID());
         return TextureSetVariants.choices(state, (setIdx, set) -> {
@@ -119,9 +121,9 @@ public class SolidBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateSolidModel(BlockStateModelGenerator generator, Block block, String modelName,
-            BlockDefinition.StateVariant state, int setIdx, boolean isTinted, boolean isOverlay, boolean isSymmetrical) {
+            StateVariant state, int setIdx, boolean isTinted, boolean isOverlay, boolean isSymmetrical) {
 
-        BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+        RandomTextureVariant set = state.getRandomTextureSet(setIdx);
         if (set == null) return;
         Identifier modelId = createNestedModelId(block, modelName);
 
@@ -135,14 +137,14 @@ public class SolidBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateCubeAllModel(BlockStateModelGenerator generator, Identifier modelId,
-            BlockDefinition.RandomTextureVariant set) {
+            RandomTextureVariant set) {
         TextureMap textureMap = new TextureMap()
             .put(TextureKey.ALL, createBlockIdentifier(set.getTextureByIndex(0)));
         Models.CUBE_ALL.upload(modelId, textureMap, generator.modelCollector);
     }
 
     private static void generateCubeModel(BlockStateModelGenerator generator, Identifier modelId,
-            BlockDefinition.RandomTextureVariant set, boolean isTinted, boolean isSymmetrical) {
+            RandomTextureVariant set, boolean isTinted, boolean isSymmetrical) {
 
         String down = set.getTextureByIndex(0);
         String up = set.getTextureByIndex(1);
@@ -162,7 +164,7 @@ public class SolidBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateOverlayModel(BlockStateModelGenerator generator, Identifier modelId,
-            BlockDefinition.RandomTextureVariant set, List<String> overlayTextures, boolean isTinted, boolean isSymmetrical) {
+            RandomTextureVariant set, List<String> overlayTextures, boolean isTinted, boolean isSymmetrical) {
 
         String down = set.getTextureByIndex(0);
         String up = set.getTextureByIndex(1);

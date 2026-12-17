@@ -2,6 +2,7 @@ package com.westerosblocks.block.custom;
 
 import com.westerosblocks.block.shape.Box;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.CuboidElement;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -11,7 +12,7 @@ import java.util.Arrays;
 
 public class WCBeaconBlock extends WCCuboidBlock {
 
-    private static final BlockDefinition.CuboidElement[] BEACON_CUBOIDS = {
+    private static final CuboidElement[] BEACON_CUBOIDS = {
         // Outer frame edges (6 textures: glass)
         createCuboid(0f, 0f, 0f, 0f, 1f, 1f, new int[] { 0, 1, 2, 3, 4, 5 }),      // West edge
         createCuboid(0f, 0f, 0f, 1f, 0f, 1f, new int[] { 0, 1, 2, 3, 4, 5 }),      // Bottom edge
@@ -59,11 +60,11 @@ public class WCBeaconBlock extends WCCuboidBlock {
     /**
      * Helper to create a CuboidElement with the given parameters.
      */
-    private static BlockDefinition.CuboidElement createCuboid(
+    private static CuboidElement createCuboid(
             double xMin, double yMin, double zMin,
             double xMax, double yMax, double zMax,
             int[] sideTextures) {
-        return new BlockDefinition.CuboidElement() {
+        return new CuboidElement() {
             @Override
             public double getXMin() { return xMin; }
             @Override

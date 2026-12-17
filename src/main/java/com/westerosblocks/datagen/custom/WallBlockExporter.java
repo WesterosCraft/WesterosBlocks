@@ -1,6 +1,9 @@
 package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
+import com.westerosblocks.data.TextureVariantSet;
 import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.enums.WallShape;
@@ -134,14 +137,14 @@ public class WallBlockExporter extends BaseBlockExporter {
      */
     private static WallModelSet uploadWallModels(BlockStateModelGenerator generator, Block block,
             boolean tinted, boolean overlay, boolean isShort, boolean isHedge, String modelPrefix,
-            List<BlockDefinition.RandomTextureVariant> randomSets, List<String> overlayTextures) {
+            List<RandomTextureVariant> randomSets, List<String> overlayTextures) {
         List<Identifier> postModelIds = new ArrayList<>();
         List<Identifier> sideModelIds = new ArrayList<>();
         List<Identifier> tallModelIds = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
         for (int i = 0; i < randomSets.size(); i++) {
-            BlockDefinition.RandomTextureVariant set = randomSets.get(i);
+            RandomTextureVariant set = randomSets.get(i);
             String[] textures = new String[set.getTextureCount()];
             for (int t = 0; t < set.getTextureCount(); t++) {
                 textures[t] = set.getTextureByIndex(t);
@@ -193,13 +196,13 @@ public class WallBlockExporter extends BaseBlockExporter {
             Map<String, WallModelSet> stateModels = new LinkedHashMap<>();
             String firstSideTexture = null;
 
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 String stateId = getStateIdOrBase(state.getStateID());
                 boolean stateOverlay = state.hasOverlayTextures();
                 String modelPrefix = stateId + "/";
 
                 // After doInit(), randomTextures is always populated
-                List<BlockDefinition.RandomTextureVariant> randomSets = new ArrayList<>();
+                List<RandomTextureVariant> randomSets = new ArrayList<>();
                 for (int i = 0; i < state.getRandomTextureSetCount(); i++) {
                     randomSets.add(state.getRandomTextureSet(i));
                 }
@@ -212,7 +215,7 @@ public class WallBlockExporter extends BaseBlockExporter {
 
                 // Capture first state's side texture for item model
                 if (firstSideTexture == null) {
-                    BlockDefinition.RandomTextureVariant firstSet = randomSets.get(0);
+                    RandomTextureVariant firstSet = randomSets.get(0);
                     String[] textures = new String[firstSet.getTextureCount()];
                     for (int t = 0; t < firstSet.getTextureCount(); t++) {
                         textures[t] = firstSet.getTextureByIndex(t);
@@ -277,14 +280,14 @@ public class WallBlockExporter extends BaseBlockExporter {
 
     private static void registerWallBlockWithRandomTextures(BlockStateModelGenerator generator, Block block, boolean tinted,
                                                            boolean overlay, boolean isShort, boolean isHedge,
-                                                           List<BlockDefinition.TextureVariantSet> textureSets) {
+                                                           List<TextureVariantSet> textureSets) {
         List<Identifier> postModelIds = new ArrayList<>();
         List<Identifier> sideModelIds = new ArrayList<>();
         List<Identifier> tallModelIds = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
         for (int i = 0; i < textureSets.size(); i++) {
-            BlockDefinition.TextureVariantSet set = textureSets.get(i);
+            TextureVariantSet set = textureSets.get(i);
             String[] expandedTextures = fillTextureArray(set.getTexturesAsArray(), 3);
             String[] expandedOverlays = overlay && set.hasOverlay() ? fillTextureArray(set.getOverlayTexturesAsArray(), 3) : null;
 
@@ -306,7 +309,7 @@ public class WallBlockExporter extends BaseBlockExporter {
         MultipartBlockStateSupplier blockstate = createWallVariants(block, postModelIds, sideModelIds, tallModelIds, weights);
         generator.blockStateCollector.accept(blockstate);
 
-        BlockDefinition.TextureVariantSet firstSet = textureSets.get(0);
+        TextureVariantSet firstSet = textureSets.get(0);
         String[] expandedTextures = fillTextureArray(firstSet.getTexturesAsArray(), 3);
         String[] expandedOverlays = overlay && firstSet.hasOverlay() ? fillTextureArray(firstSet.getOverlayTexturesAsArray(), 3) : null;
 

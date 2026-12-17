@@ -10,6 +10,8 @@ import java.util.*;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.datagen.ModModels;
 
 /**
@@ -208,7 +210,7 @@ public class RailBlockExporter extends BaseBlockExporter {
         }
 
         // For now, use the first state (multi-state rail blocks can be handled later if needed)
-        BlockDefinition.StateVariant state = states.get(0);
+        StateVariant state = states.get(0);
 
         // Check if we have texture sets to work with
         int textureSetCount = state.getRandomTextureSetCount();
@@ -221,7 +223,7 @@ public class RailBlockExporter extends BaseBlockExporter {
 
         if (textureSetCount == 1) {
             // Single texture set
-            BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(0);
+            RandomTextureVariant set = state.getRandomTextureSet(0);
             if (set == null || set.getTextureCount() == 0) {
                 registerRailBlock(generator, block, "missing");
                 return;
@@ -243,7 +245,7 @@ public class RailBlockExporter extends BaseBlockExporter {
             String[][] textureArrays = new String[textureSetCount][];
 
             for (int setIdx = 0; setIdx < textureSetCount; setIdx++) {
-                BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+                RandomTextureVariant set = state.getRandomTextureSet(setIdx);
                 if (set != null && set.getTextureCount() > 0) {
                     String[] textures = new String[Math.min(set.getTextureCount(), 2)];
                     textures[0] = set.getTextureByIndex(0);

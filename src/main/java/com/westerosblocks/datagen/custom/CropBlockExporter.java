@@ -3,6 +3,8 @@ package com.westerosblocks.datagen.custom;
 import com.westerosblocks.datagen.ModTextureKey;
 import com.westerosblocks.datagen.ModTextureMap;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
@@ -26,7 +28,7 @@ public class CropBlockExporter extends BaseBlockExporter {
 
         generateBlockState(generator, block, definition, states, layerSensitive, rotateRandom);
 
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             if (state.isCustomModel()) continue;
 
             String stateID = state.getStateID();
@@ -42,14 +44,14 @@ public class CropBlockExporter extends BaseBlockExporter {
             }
         }
 
-        BlockDefinition.StateVariant firstState = states.get(0);
+        StateVariant firstState = states.get(0);
         String firstName = getStateIdOrBase(firstState.getStateID());
         Identifier itemModelId = createGeneratedModelId(block, getModelName(firstName, 0));
         registerParentedItemModel(generator, block, itemModelId);
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
-                                          BlockDefinition definition, List<BlockDefinition.StateVariant> states,
+                                          BlockDefinition definition, List<StateVariant> states,
                                           boolean layerSensitive, boolean rotateRandom) {
         int rotationCount = rotateRandom ? 4 : 1;
         ModProperties.StateProperty stateProperty = getStateProperty(block);
@@ -71,7 +73,7 @@ public class CropBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateLayerStateBlockState(BlockStateModelGenerator generator, Block block,
-                                                     List<BlockDefinition.StateVariant> states,
+                                                     List<StateVariant> states,
                                                      ModProperties.StateProperty stateProperty,
                                                      int rotationCount) {
         BlockStateVariantMap.DoubleProperty<Integer, String> variantMap =
@@ -81,7 +83,7 @@ public class CropBlockExporter extends BaseBlockExporter {
         int[] layerOrder = {8, 1, 2, 3, 4, 5, 6, 7};
 
         for (int layer : layerOrder) {
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 String stateID = state.getStateID();
                 if (stateID == null) continue;
 
@@ -98,7 +100,7 @@ public class CropBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateLayerBlockState(BlockStateModelGenerator generator, Block block,
-                                               List<BlockDefinition.StateVariant> states,
+                                               List<StateVariant> states,
                                                int rotationCount) {
         BlockStateVariantMap.SingleProperty<Integer> variantMap =
             BlockStateVariantMap.create(Properties.LAYERS);
@@ -107,7 +109,7 @@ public class CropBlockExporter extends BaseBlockExporter {
 
         for (int layer : layerOrder) {
             List<TextureSetVariants.Choice> choices = new ArrayList<>();
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 choices.addAll(cropChoices(block, state, layer));
             }
             List<BlockStateVariant> variants = TextureSetVariants.variants(choices, TextureSetVariants.Transform.NONE, rotationCount);
@@ -122,13 +124,13 @@ public class CropBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateStateBlockState(BlockStateModelGenerator generator, Block block,
-                                               List<BlockDefinition.StateVariant> states,
+                                               List<StateVariant> states,
                                                ModProperties.StateProperty stateProperty,
                                                int rotationCount) {
         BlockStateVariantMap.SingleProperty<String> variantMap =
             BlockStateVariantMap.create(stateProperty);
 
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             String stateID = state.getStateID();
             if (stateID == null) continue;
 
@@ -144,10 +146,10 @@ public class CropBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateSimpleBlockState(BlockStateModelGenerator generator, Block block,
-                                                List<BlockDefinition.StateVariant> states,
+                                                List<StateVariant> states,
                                                 int rotationCount) {
         List<TextureSetVariants.Choice> choices = new ArrayList<>();
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             choices.addAll(cropChoices(block, state, 8));
         }
         List<BlockStateVariant> variants = TextureSetVariants.variants(choices, TextureSetVariants.Transform.NONE, rotationCount);
@@ -159,7 +161,7 @@ public class CropBlockExporter extends BaseBlockExporter {
         }
     }
 
-    private static List<TextureSetVariants.Choice> cropChoices(Block block, BlockDefinition.StateVariant state, int layer) {
+    private static List<TextureSetVariants.Choice> cropChoices(Block block, StateVariant state, int layer) {
         String baseName = getStateIdOrBase(state.getStateID());
         String layerSuffix = layer != 8 ? "_layer" + layer : "";
         String modelName = baseName + layerSuffix;
@@ -173,9 +175,9 @@ public class CropBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateCropModel(BlockStateModelGenerator generator, Block block, String modelName,
-                                         BlockDefinition.StateVariant state, int setIdx, boolean tinted,
+                                         StateVariant state, int setIdx, boolean tinted,
                                          int layer, boolean layerSensitive) {
-        BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+        RandomTextureVariant set = state.getRandomTextureSet(setIdx);
         if (set == null || set.getTextureCount() == 0) return;
 
         String fullModelName = getModelName(modelName, setIdx);

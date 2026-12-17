@@ -1,6 +1,8 @@
 package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.datagen.ModModels;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
@@ -20,7 +22,7 @@ public class CrossBlockExporter extends BaseBlockExporter {
         boolean isLayerSensitive = definition.isLayerSensitive();
         int rotationCount = definition.hasRotateRandom() ? 4 : 1;
 
-        List<BlockDefinition.StateVariant> states = definition.getStates();
+        List<StateVariant> states = definition.getStates();
         if (states == null || states.isEmpty()) {
             return;
         }
@@ -38,7 +40,7 @@ public class CrossBlockExporter extends BaseBlockExporter {
             Models.GENERATED.upload(ModelIds.getItemModelId(block.asItem()), itemTextures, generator.modelCollector);
         } else {
             // All states are custom models - use first custom model as item parent
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 if (state.isCustomModel()) {
                     String stateID = getStateIdOrBase(state.getStateID());
                     Identifier customModelId = createCustomModelId(block, getModelName(stateID, 0));
@@ -50,7 +52,7 @@ public class CrossBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
-                                          List<BlockDefinition.StateVariant> states,
+                                          List<StateVariant> states,
                                           boolean isLayerSensitive, int rotationCount) {
         boolean useStateMap = states.size() > 1
             && states.stream().allMatch(s -> s.getStateID() != null)
@@ -60,7 +62,7 @@ public class CrossBlockExporter extends BaseBlockExporter {
             BlockStateVariantMap.SingleProperty<String> stateMap =
                 BlockStateVariantMap.create(getStateProperty(block));
 
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 String stateID = getStateIdOrBase(state.getStateID());
                 List<BlockStateVariant> variants = TextureSetVariants.variants(
                     stateChoices(block, state, stateID), TextureSetVariants.Transform.NONE, rotationCount);
@@ -80,7 +82,7 @@ public class CrossBlockExporter extends BaseBlockExporter {
 
             for (int layerIdx = 0; layerIdx < layerConds.length; layerIdx++) {
                 List<TextureSetVariants.Choice> choices = new ArrayList<>();
-                for (BlockDefinition.StateVariant state : states) {
+                for (StateVariant state : states) {
                     String id = getStateIdOrBase(state.getStateID());
                     if (layerIdx > 0) id = id + "_layer" + layerIdx;
                     choices.addAll(stateChoices(block, state, id));
@@ -95,7 +97,7 @@ public class CrossBlockExporter extends BaseBlockExporter {
         }
 
         List<TextureSetVariants.Choice> choices = new ArrayList<>();
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             choices.addAll(stateChoices(block, state, getStateIdOrBase(state.getStateID())));
         }
         List<BlockStateVariant> variants =
@@ -109,13 +111,13 @@ public class CrossBlockExporter extends BaseBlockExporter {
      * Matches old doModelExports pattern
      */
     private static String generateModels(BlockStateModelGenerator generator, Block block,
-                                        List<BlockDefinition.StateVariant> states,
+                                        List<StateVariant> states,
                                         boolean isLayerSensitive, boolean isTinted) {
         int[] layerConds = isLayerSensitive ? new int[] {8, 1, 2, 3, 4, 5, 6, 7} : new int[] {0};
         String firstTexture = null;
 
         for (int layerIdx = 0; layerIdx < layerConds.length; layerIdx++) {
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 if (state.isCustomModel()) continue;
 
                 String stateID = state.getStateID();
@@ -125,7 +127,7 @@ public class CrossBlockExporter extends BaseBlockExporter {
                 }
 
                 for (int setIdx = 0; setIdx < state.getRandomTextureSetCount(); setIdx++) {
-                    BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+                    RandomTextureVariant set = state.getRandomTextureSet(setIdx);
                     if (set == null) continue;
 
                     String texturePath = set.getTextureByIndex(0);

@@ -37,27 +37,27 @@ public class ConsolidatedDefinitionLoader {
      * - Simple string: "tooltip text" -> TooltipEntry{text: "tooltip text", format: "GRAY"}
      * - Object: {"text": "tooltip text", "format": "RED"} -> TooltipEntry{text: "tooltip text", format: "RED"}
      */
-    private static final JsonDeserializer<BlockDefinition.TooltipEntry> TOOLTIP_ENTRY_DESERIALIZER =
+    private static final JsonDeserializer<TooltipEntry> TOOLTIP_ENTRY_DESERIALIZER =
         (json, typeOfT, context) -> {
             if (json == null || json.isJsonNull()) {
                 return null;
             }
             if (json.isJsonPrimitive() && json.getAsJsonPrimitive().isString()) {
                 // Simple string format - convert to TooltipEntry with default format
-                return new BlockDefinition.TooltipEntry(json.getAsString(), "GRAY");
+                return new TooltipEntry(json.getAsString(), "GRAY");
             } else if (json.isJsonObject()) {
                 // Object format - deserialize manually
                 JsonObject obj = json.getAsJsonObject();
                 String text = obj.has("text") ? obj.get("text").getAsString() : "";
                 String format = obj.has("format") ? obj.get("format").getAsString() : "GRAY";
-                return new BlockDefinition.TooltipEntry(text, format);
+                return new TooltipEntry(text, format);
             }
             return null;
         };
 
     private static final Gson GSON = new GsonBuilder()
         .setPrettyPrinting()
-        .registerTypeAdapter(BlockDefinition.TooltipEntry.class, TOOLTIP_ENTRY_DESERIALIZER)
+        .registerTypeAdapter(TooltipEntry.class, TOOLTIP_ENTRY_DESERIALIZER)
         .create();
 
     /** Gson target for the sectioned file. */

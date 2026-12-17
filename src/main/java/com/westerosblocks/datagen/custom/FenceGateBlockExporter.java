@@ -1,6 +1,7 @@
 package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.TextureVariantSet;
 import net.minecraft.data.client.*;
 import net.minecraft.block.Block;
 import net.minecraft.state.property.Properties;
@@ -99,14 +100,14 @@ public class FenceGateBlockExporter extends BaseBlockExporter {
      * Registers a fence gate block with random texture variants.
      */
     public static void registerFenceGateBlockWithRandomTextures(BlockStateModelGenerator generator, Block block,
-                                                               boolean tinted, List<BlockDefinition.TextureVariantSet> textureSets) {
+                                                               boolean tinted, List<TextureVariantSet> textureSets) {
         List<TextureSetVariants.Choice> gates = new ArrayList<>();
         List<TextureSetVariants.Choice> gatesOpen = new ArrayList<>();
         List<TextureSetVariants.Choice> gatesWall = new ArrayList<>();
         List<TextureSetVariants.Choice> gatesWallOpen = new ArrayList<>();
 
         for (int i = 0; i < textureSets.size(); i++) {
-            BlockDefinition.TextureVariantSet set = textureSets.get(i);
+            TextureVariantSet set = textureSets.get(i);
             TextureMap textureMap = createFenceGateTextureMap(set.getTexturesAsArray()[0]);
             String suffix = "_v" + (i + 1);
 

@@ -73,7 +73,7 @@ public class BlockSetDefinition {
 
     /** Harvest level requirements */
     @SerializedName("harvestLevel")
-    private List<BlockDefinition.HarvestLevel> harvestLevel;
+    private List<HarvestLevel> harvestLevel;
 
     /** Creative tab */
     @SerializedName("creativeTab")
@@ -211,7 +211,7 @@ public class BlockSetDefinition {
     public String getSoundGroup() { return soundGroup; }
     public Float getResistance() { return resistance; }
     public Integer getLightOpacity() { return lightOpacity; }
-    public List<BlockDefinition.HarvestLevel> getHarvestLevel() { return harvestLevel; }
+    public List<HarvestLevel> getHarvestLevel() { return harvestLevel; }
     public String getCreativeTab() { return creativeTab; }
     public List<String> getCustomTags() { return customTags; }
 

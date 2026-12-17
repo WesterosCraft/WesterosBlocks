@@ -1,6 +1,8 @@
 package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureMap;
 import net.minecraft.block.Block;
@@ -21,7 +23,7 @@ public class LogBlockExporter extends BaseBlockExporter {
             throw new IllegalStateException("Log block definition states should never be null/empty for block: " + getBlockName(block));
         }
 
-        BlockDefinition.StateVariant state = states.get(0);
+        StateVariant state = states.get(0);
 
         // Generate models for all texture sets and axes
         for (int setIdx = 0; setIdx < state.getRandomTextureSetCount(); setIdx++) {
@@ -36,7 +38,7 @@ public class LogBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
-                                          BlockDefinition.StateVariant state) {
+                                          StateVariant state) {
         BlockStateVariantMap.SingleProperty<Direction.Axis> variantMap =
             BlockStateVariantMap.create(Properties.AXIS);
 
@@ -63,8 +65,8 @@ public class LogBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateLogModels(BlockStateModelGenerator generator, Block block,
-                                         BlockDefinition.StateVariant state, int setIdx, boolean tinted) {
-        BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+                                         StateVariant state, int setIdx, boolean tinted) {
+        RandomTextureVariant set = state.getRandomTextureSet(setIdx);
         if (set == null || set.getTextureCount() == 0) return;
 
         String down = set.getTextureByIndex(0);

@@ -10,6 +10,8 @@ import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.datagen.ModTextureKey;
 import com.westerosblocks.block.custom.WCCuboidNSEWStackBlock;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.BoundingBox;
+import com.westerosblocks.data.StackElement;
 
 import java.util.*;
 
@@ -30,8 +32,8 @@ public class CuboidNSEWStackBlockExporter extends CuboidBlockExporter {
         }
 
         // Get bottom and top stack elements
-        BlockDefinition.StackElement bottomElement = definition.getStack().get(0);
-        BlockDefinition.StackElement topElement = definition.getStack().get(1);
+        StackElement bottomElement = definition.getStack().get(0);
+        StackElement topElement = definition.getStack().get(1);
 
         // Generate models for bottom and top halves
         Identifier bottomModelId;
@@ -100,7 +102,7 @@ public class CuboidNSEWStackBlockExporter extends CuboidBlockExporter {
      * Creates a model for a stack element.
      */
     private static Identifier createStackElementModel(BlockStateModelGenerator generator, Block block,
-                                                      BlockDefinition definition, BlockDefinition.StackElement element,
+                                                      BlockDefinition definition, StackElement element,
                                                       String variant) {
         List<String> textures = element.getTextures();
 
@@ -117,7 +119,7 @@ public class CuboidNSEWStackBlockExporter extends CuboidBlockExporter {
      * Creates a cuboid model for a stack element using custom geometry.
      */
     private static Identifier createCuboidStackModel(BlockStateModelGenerator generator, Block block,
-                                                     BlockDefinition.StackElement element, List<String> textures, String variant) {
+                                                     StackElement element, List<String> textures, String variant) {
         Identifier modelId = createGeneratedModelId(block, variant);
 
         // Create custom model JSON with elements
@@ -187,8 +189,8 @@ public class CuboidNSEWStackBlockExporter extends CuboidBlockExporter {
     /**
      * Creates a JSON element for a stack element.
      */
-    private static JsonObject createStackElementJson(BlockDefinition.StackElement element, List<String> textures) {
-        BlockDefinition.BoundingBox bbox = element.getBoundingBox();
+    private static JsonObject createStackElementJson(StackElement element, List<String> textures) {
+        BoundingBox bbox = element.getBoundingBox();
         JsonObject elementJson = new JsonObject();
 
         // Add from/to coordinates (convert from 0-1 range to 0-16 pixel range)

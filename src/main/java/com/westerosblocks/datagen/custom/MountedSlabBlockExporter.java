@@ -4,6 +4,8 @@ import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureKey;
 import com.westerosblocks.datagen.ModTextureMap;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import net.minecraft.block.Block;
 import net.minecraft.block.enums.BlockHalf;
 import net.minecraft.data.client.*;
@@ -24,19 +26,19 @@ public class MountedSlabBlockExporter extends BaseBlockExporter {
         int variantCount = 1;
         List<Integer> weights = new ArrayList<>();
 
-        BlockDefinition.StateVariant state = null;
+        StateVariant state = null;
         if (definition.hasStates() && !definition.getStates().isEmpty()) {
             state = definition.getStates().get(0);
         }
 
         if (definition.hasRandomTextures()) {
             variantCount = definition.getRandomTextures().size();
-            for (BlockDefinition.RandomTextureVariant rtv : definition.getRandomTextures()) {
+            for (RandomTextureVariant rtv : definition.getRandomTextures()) {
                 weights.add(rtv.getWeight());
             }
         } else if (state != null && state.hasRandomTextures()) {
             variantCount = state.getRandomTextures().size();
-            for (BlockDefinition.RandomTextureVariant rtv : state.getRandomTextures()) {
+            for (RandomTextureVariant rtv : state.getRandomTextures()) {
                 weights.add(rtv.getWeight());
             }
         }
@@ -86,9 +88,9 @@ public class MountedSlabBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateMountedSlabModels(BlockStateModelGenerator generator, Block block,
-                                                   int setIdx, BlockDefinition.StateVariant state,
+                                                   int setIdx, StateVariant state,
                                                    BlockDefinition definition) {
-        BlockDefinition.RandomTextureVariant set = null;
+        RandomTextureVariant set = null;
         if (state != null && state.hasRandomTextures()) {
             set = state.getRandomTextureSet(setIdx);
         } else if (definition.hasRandomTextures()) {

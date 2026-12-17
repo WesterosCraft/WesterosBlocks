@@ -3,6 +3,8 @@ package com.westerosblocks.block.custom;
 import com.westerosblocks.block.shape.Box;
 import com.westerosblocks.block.shape.FacingShapes;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.BoundingBox;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.*;
 import net.minecraft.entity.player.PlayerEntity;
@@ -92,8 +94,8 @@ public class WCMountedMirrorBlock extends Block implements WCBlockDef {
             Map<String, FacingShapes> result = new LinkedHashMap<>();
 
             if (definition.getStateCount() > 1) {
-                for (BlockDefinition.StateVariant state : definition.getStates()) {
-                    BlockDefinition.BoundingBox bbox = state.getBoundingBox();
+                for (StateVariant state : definition.getStates()) {
+                    BoundingBox bbox = state.getBoundingBox();
                     if (bbox == null && definition.hasBoundingBox()) {
                         bbox = definition.getBoundingBox();
                     }
@@ -103,7 +105,7 @@ public class WCMountedMirrorBlock extends Block implements WCBlockDef {
             }
 
             // No (or single) state: a single shape set under DEFAULT_KEY.
-            BlockDefinition.BoundingBox bbox = null;
+            BoundingBox bbox = null;
             if (definition.hasStates() && !definition.getStates().isEmpty()
                     && definition.getStates().get(0).getBoundingBox() != null) {
                 bbox = definition.getStates().get(0).getBoundingBox();
@@ -118,7 +120,7 @@ public class WCMountedMirrorBlock extends Block implements WCBlockDef {
          * The bounding box is authored for the NORTH facing (the model at "y": 0); a block
          * with no box is a full cube.
          */
-        private static FacingShapes shapesFor(BlockDefinition.BoundingBox bbox) {
+        private static FacingShapes shapesFor(BoundingBox bbox) {
             return bbox != null
                     ? FacingShapes.of(Direction.NORTH, Box.of(bbox))
                     : FacingShapes.uniform(VoxelShapes.fullCube());

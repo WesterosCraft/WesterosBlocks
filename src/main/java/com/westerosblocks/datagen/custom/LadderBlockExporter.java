@@ -2,6 +2,7 @@ package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.TextureVariantSet;
 import net.minecraft.data.client.*;
 import net.minecraft.block.Block;
 import net.minecraft.state.property.Properties;
@@ -54,11 +55,11 @@ public class LadderBlockExporter extends BaseBlockExporter {
     }
 
     public static void registerLadderBlockWithRandomTextures(BlockStateModelGenerator generator, Block block,
-                                                             boolean tinted, List<BlockDefinition.TextureVariantSet> textureSets) {
+                                                             boolean tinted, List<TextureVariantSet> textureSets) {
         List<TextureSetVariants.Choice> models = new ArrayList<>();
 
         for (int i = 0; i < textureSets.size(); i++) {
-            BlockDefinition.TextureVariantSet set = textureSets.get(i);
+            TextureVariantSet set = textureSets.get(i);
             TextureMap textureMap = createLadderTextureMap(set.getFirstTexture());
             Identifier modelId = uploadModel(createLadderModel(tinted), block, "base_v" + (i + 1),
                                             textureMap, generator.modelCollector);

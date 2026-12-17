@@ -2,6 +2,7 @@ package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
@@ -39,7 +40,7 @@ public class MountedMirrorBlockExporter extends BaseBlockExporter {
                 BlockStateVariantMap.create(stateProp);
 
         Identifier firstModel = null;
-        for (BlockDefinition.StateVariant state : definition.getStates()) {
+        for (StateVariant state : definition.getStates()) {
             String id = state.getStateID();
             boolean isCustom = definition.hasCustomModel() || state.isCustomModel();
 
@@ -65,7 +66,7 @@ public class MountedMirrorBlockExporter extends BaseBlockExporter {
      * author left/right model files.
      */
     private static Identifier generateStateModel(BlockStateModelGenerator generator, Block block,
-                                                 String stateId, BlockDefinition.StateVariant state,
+                                                 String stateId, StateVariant state,
                                                  BlockDefinition definition) {
         String texture;
         if (state.getTextures() != null && !state.getTextures().isEmpty()) {

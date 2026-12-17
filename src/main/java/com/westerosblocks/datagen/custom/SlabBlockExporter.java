@@ -4,6 +4,8 @@ import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureKey;
 import com.westerosblocks.datagen.ModTextureMap;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.Block;
 import net.minecraft.block.enums.SlabType;
@@ -31,24 +33,24 @@ public class SlabBlockExporter extends BaseBlockExporter {
             generateBlockState(generator, block, states);
         }
 
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             if (definition.hasCustomModel() || state.isCustomModel()) continue;
             String fname = getStateIdOrBase(state.getStateID());
             state.forEachTextureSet((setIdx, set) ->
                 generateSlabModels(generator, block, fname, setIdx, state, definition));
         }
 
-        BlockDefinition.StateVariant firstState = states.get(0);
+        StateVariant firstState = states.get(0);
         String firstName = getStateIdOrBase(firstState.getStateID());
         Identifier itemModelId = createNestedModelId(block, getModelName(firstName, 0, "bottom"));
         registerParentedItemModel(generator, block, itemModelId);
     }
 
     /** The variants for one slab half ("bottom", "top" or "double") across {@code states}, one per texture set. */
-    private static List<BlockStateVariant> slabVariants(Block block, List<BlockDefinition.StateVariant> states,
+    private static List<BlockStateVariant> slabVariants(Block block, List<StateVariant> states,
                                                         String half) {
         List<TextureSetVariants.Choice> choices = new ArrayList<>();
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             String fname = getStateIdOrBase(state.getStateID());
             choices.addAll(TextureSetVariants.choices(state, (setIdx, set) ->
                 set == null ? null : createNestedModelId(block, getModelName(fname, setIdx, half))));
@@ -57,7 +59,7 @@ public class SlabBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
-                                          List<BlockDefinition.StateVariant> states) {
+                                          List<StateVariant> states) {
         BlockStateVariantMap.SingleProperty<SlabType> variantMap = BlockStateVariantMap.create(Properties.SLAB_TYPE)
             .register(SlabType.BOTTOM, slabVariants(block, states, "bottom"))
             .register(SlabType.TOP, slabVariants(block, states, "top"))
@@ -68,14 +70,14 @@ public class SlabBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateBlockStateWithStates(BlockStateModelGenerator generator, Block block,
-                                                     List<BlockDefinition.StateVariant> states,
+                                                     List<StateVariant> states,
                                                      ModProperties.StateProperty stateProperty) {
         BlockStateVariantMap.DoubleProperty<SlabType, String> variantMap =
             BlockStateVariantMap.create(Properties.SLAB_TYPE, stateProperty);
 
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             String stateId = state.getStateID();
-            List<BlockDefinition.StateVariant> only = List.of(state);
+            List<StateVariant> only = List.of(state);
             variantMap.register(SlabType.BOTTOM, stateId, slabVariants(block, only, "bottom"));
             variantMap.register(SlabType.TOP, stateId, slabVariants(block, only, "top"));
             variantMap.register(SlabType.DOUBLE, stateId, slabVariants(block, only, "double"));
@@ -86,9 +88,9 @@ public class SlabBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateSlabModels(BlockStateModelGenerator generator, Block block,
-                                          String fname, int setIdx, BlockDefinition.StateVariant state,
+                                          String fname, int setIdx, StateVariant state,
                                           BlockDefinition definition) {
-        BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+        RandomTextureVariant set = state.getRandomTextureSet(setIdx);
         if (set == null || set.getTextureCount() == 0) {
             generateSlabModelsWithTextures(generator, block, fname, setIdx,
                 new String[]{"missing"}, false, false, null);

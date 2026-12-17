@@ -4,6 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.westerosblocks.block.custom.WCLayerBlock;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
 import net.minecraft.state.property.Properties;
@@ -28,7 +30,7 @@ public class LayerBlockExporter extends BaseBlockExporter {
             throw new IllegalStateException("Block definition states should never be null/empty after doInit() for block: " + getBlockName(block));
         }
 
-        BlockDefinition.StateVariant state = states.getFirst();
+        StateVariant state = states.getFirst();
 
         generateBlockState(generator, block, definition, state, layerBlock);
 
@@ -48,7 +50,7 @@ public class LayerBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
-                                          BlockDefinition definition, BlockDefinition.StateVariant state,
+                                          BlockDefinition definition, StateVariant state,
                                           WCLayerBlock layerBlock) {
         boolean isCustomModel = definition.hasCustomModel();
 
@@ -79,9 +81,9 @@ public class LayerBlockExporter extends BaseBlockExporter {
 
     // Model generation stays as raw JSON due to custom element geometry
     private static void generateLayerModel(BlockStateModelGenerator generator, Block block,
-                                          BlockDefinition definition, BlockDefinition.StateVariant state,
+                                          BlockDefinition definition, StateVariant state,
                                           int layer, int setIdx, WCLayerBlock layerBlock) {
-        BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+        RandomTextureVariant set = state.getRandomTextureSet(setIdx);
         if (set == null || set.getTextureCount() == 0) {
             return;
         }

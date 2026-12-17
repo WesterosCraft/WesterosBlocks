@@ -4,6 +4,8 @@ import com.westerosblocks.datagen.ModTextureKey;
 import com.westerosblocks.datagen.ModTextureMap;
 import com.westerosblocks.block.custom.WCStairBlock;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.Block;
 import net.minecraft.block.enums.BlockHalf;
@@ -100,12 +102,12 @@ public class StairBlockExporter extends BaseBlockExporter {
         Map<String, List<StairModelSet>> stateModelMap = new LinkedHashMap<>();
         Identifier firstModel = null;
 
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             String stateId = getStateIdOrBase(state.getStateID());
             List<StairModelSet> modelSets = new ArrayList<>();
 
             for (int setIdx = 0; setIdx < state.getRandomTextureSetCount(); setIdx++) {
-                BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(setIdx);
+                RandomTextureVariant set = state.getRandomTextureSet(setIdx);
                 if (set == null || set.getTextureCount() == 0) continue;
 
                 String[] textures = new String[set.getTextureCount()];

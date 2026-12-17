@@ -3,6 +3,7 @@ package com.westerosblocks.block.custom;
 import com.westerosblocks.block.shape.Box;
 import com.westerosblocks.block.shape.FacingShapes;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.StackElement;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -60,7 +61,7 @@ public class WCCuboidNSEWStackBlock extends WCCuboidBlock implements WCBlockDef 
             .with(FACING, Direction.EAST));
     }
 
-    private static FacingShapes shapesFor(BlockDefinition.StackElement element) {
+    private static FacingShapes shapesFor(StackElement element) {
         if (element != null && element.hasBoundingBox()) {
             return FacingShapes.of(Direction.EAST, Box.of(element.getBoundingBox()));
         }

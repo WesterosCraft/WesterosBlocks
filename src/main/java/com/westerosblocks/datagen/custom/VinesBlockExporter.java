@@ -2,6 +2,8 @@ package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.block.custom.WCVinesBlock;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.TextureVariantSet;
 import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureKey;
 import net.minecraft.data.client.*;
@@ -82,13 +84,13 @@ public class VinesBlockExporter extends BaseBlockExporter {
     }
 
     public static void registerVinesBlockWithRandomTextures(BlockStateModelGenerator generator, Block block,
-                                                            boolean tinted, List<BlockDefinition.TextureVariantSet> textureSets) {
+                                                            boolean tinted, List<TextureVariantSet> textureSets) {
         List<Identifier> sideModelIds = new ArrayList<>();
         List<Identifier> topModelIds = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
         for (int i = 0; i < textureSets.size(); i++) {
-            BlockDefinition.TextureVariantSet set = textureSets.get(i);
+            TextureVariantSet set = textureSets.get(i);
             String[] textures = set.getTexturesAsArray();
             TextureMap sideTextureMap = createVinesTextureMap(textures[0]);
             TextureMap topTextureMap = createVinesTextureMap(textures.length > 1 ? textures[1] : textures[0]);
@@ -119,20 +121,20 @@ public class VinesBlockExporter extends BaseBlockExporter {
         boolean tinted = definition.isTinted() || definition.hasColorMult();
 
         if (definition.hasRandomTextures()) {
-            List<BlockDefinition.TextureVariantSet> textureSets = new ArrayList<>();
-            for (BlockDefinition.RandomTextureVariant randomTexture : definition.getRandomTextures()) {
+            List<TextureVariantSet> textureSets = new ArrayList<>();
+            for (RandomTextureVariant randomTexture : definition.getRandomTextures()) {
                 List<String> textures = randomTexture.getTextures();
                 int weight = randomTexture.getWeight();
 
                 if (textures != null && textures.size() >= 2) {
-                    textureSets.add(new BlockDefinition.TextureVariantSet(
+                    textureSets.add(new TextureVariantSet(
                             new String[]{textures.get(0), textures.get(1)}, weight, null));
                 } else if (textures != null && textures.size() == 1) {
                     String texture = textures.get(0);
-                    textureSets.add(new BlockDefinition.TextureVariantSet(
+                    textureSets.add(new TextureVariantSet(
                             new String[]{texture, texture}, weight, null));
                 } else {
-                    textureSets.add(new BlockDefinition.TextureVariantSet(
+                    textureSets.add(new TextureVariantSet(
                             new String[]{"missingno", "missingno"}, weight, null));
                 }
             }

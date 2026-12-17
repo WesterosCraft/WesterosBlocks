@@ -81,20 +81,20 @@ final class BlockSettingsFactory {
 
     /**
      * Overrides the settings luminance function with one that reads the per-state
-     * {@code luminance} field from {@link BlockDefinition.StateVariant}. See
+     * {@code luminance} field from {@link StateVariant}. See
      * {@link BlockDefinition#applyStateLuminance}.
      */
     static AbstractBlock.Settings applyStateLuminance(
             BlockDefinition def,
             AbstractBlock.Settings settings,
             ModProperties.StateProperty stateProperty) {
-        List<BlockDefinition.StateVariant> states = def.getStates();
+        List<StateVariant> states = def.getStates();
         if (!def.hasPerStateLuminance() || stateProperty == null || states == null) {
             return settings;
         }
         int fallback = def.getLuminance();
         Map<String, Integer> byState = new HashMap<>();
-        for (BlockDefinition.StateVariant sv : states) {
+        for (StateVariant sv : states) {
             int lum = sv.luminance != null ? sv.luminance : fallback;
             byState.put(sv.getStateID(), lum);
         }
@@ -110,12 +110,12 @@ final class BlockSettingsFactory {
     // Ports 1.18.2 makeCollisionBoxShape(): union of collisionBoxes (0..1 coords),
     // defaulting to a full cube when none are defined.
     static VoxelShape makeCollisionBoxShape(BlockDefinition def) {
-        List<BlockDefinition.BoundingBox> collisionBoxes = def.getCollisionBoxes();
+        List<BoundingBox> collisionBoxes = def.getCollisionBoxes();
         if (collisionBoxes == null || collisionBoxes.isEmpty()) {
             return VoxelShapes.fullCube();
         }
         VoxelShape s = VoxelShapes.empty();
-        for (BlockDefinition.BoundingBox b : collisionBoxes) {
+        for (BoundingBox b : collisionBoxes) {
             s = VoxelShapes.union(s, VoxelShapes.cuboid(b.xMin, b.yMin, b.zMin, b.xMax, b.yMax, b.zMax));
         }
         return s;

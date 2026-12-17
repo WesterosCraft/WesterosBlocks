@@ -3,6 +3,7 @@ package com.westerosblocks.block.custom;
 import com.westerosblocks.block.shape.Box;
 import com.westerosblocks.block.shape.FacingShapes;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.CuboidElement;
 import net.minecraft.block.*;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
@@ -58,7 +59,7 @@ public class WCMountedBlock extends Block implements WCBlockDef {
          * cuboids is checked in-game.
          */
         private static FacingShapes createShapes(BlockDefinition definition) {
-            List<BlockDefinition.CuboidElement> cuboids = definition.getCuboids();
+            List<CuboidElement> cuboids = definition.getCuboids();
             if (cuboids != null && !cuboids.isEmpty()) {
                 return FacingShapes.of(Direction.SOUTH, Box.of(cuboids));
             }

@@ -1,6 +1,7 @@
 package com.westerosblocks.block.shape;
 
-import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.BoundingBox;
+import com.westerosblocks.data.CuboidElement;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 
@@ -18,16 +19,16 @@ public record Box(double minX, double minY, double minZ, double maxX, double max
         return new Box(minX / 16, minY / 16, minZ / 16, maxX / 16, maxY / 16, maxZ / 16);
     }
 
-    public static Box of(BlockDefinition.BoundingBox box) {
+    public static Box of(BoundingBox box) {
         return new Box(box.getXMin(), box.getYMin(), box.getZMin(), box.getXMax(), box.getYMax(), box.getZMax());
     }
 
-    public static Box of(BlockDefinition.CuboidElement cuboid) {
+    public static Box of(CuboidElement cuboid) {
         return new Box(cuboid.getXMin(), cuboid.getYMin(), cuboid.getZMin(),
                 cuboid.getXMax(), cuboid.getYMax(), cuboid.getZMax());
     }
 
-    public static List<Box> of(List<? extends BlockDefinition.CuboidElement> cuboids) {
+    public static List<Box> of(List<? extends CuboidElement> cuboids) {
         return cuboids.stream().map(Box::of).toList();
     }
 

@@ -3,6 +3,7 @@ package com.westerosblocks.datagen.custom;
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.block.custom.WCCuboidNSEWUDBlock;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.CuboidElement;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
 import net.minecraft.util.Identifier;
@@ -59,12 +60,12 @@ public class CuboidNSEWUDBlockExporter extends CuboidBlockExporter {
      * but the blockstate uses NORTH-default rotations, so the model must face NORTH.
      */
     @Override
-    protected List<BlockDefinition.CuboidElement> getModelCuboids(BlockDefinition definition) {
-        List<BlockDefinition.CuboidElement> raw = definition.getCuboids();
+    protected List<CuboidElement> getModelCuboids(BlockDefinition definition) {
+        List<CuboidElement> raw = definition.getCuboids();
         if (raw == null || raw.isEmpty()) return raw;
-        List<BlockDefinition.CuboidElement> rotated = new ArrayList<>();
-        for (BlockDefinition.CuboidElement c : raw) {
-            rotated.add(c.rotateCuboid(BlockDefinition.CuboidElement.CuboidRotation.ROTY270));
+        List<CuboidElement> rotated = new ArrayList<>();
+        for (CuboidElement c : raw) {
+            rotated.add(c.rotateCuboid(CuboidElement.CuboidRotation.ROTY270));
         }
         return rotated;
     }

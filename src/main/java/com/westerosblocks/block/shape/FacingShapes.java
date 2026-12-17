@@ -1,6 +1,8 @@
 package com.westerosblocks.block.shape;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.CuboidElement;
+import com.westerosblocks.data.StateVariant;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
@@ -56,8 +58,8 @@ public final class FacingShapes {
      * which after loading already fall back to the block's cuboids and to either bounding box.
      * A state with no geometry at all is a full cube.
      */
-    public static FacingShapes forState(BlockDefinition.StateVariant state, Direction authored) {
-        List<? extends BlockDefinition.CuboidElement> cuboids = state.getCuboids();
+    public static FacingShapes forState(StateVariant state, Direction authored) {
+        List<? extends CuboidElement> cuboids = state.getCuboids();
         if (cuboids == null || cuboids.isEmpty()) {
             return uniform(VoxelShapes.fullCube());
         }

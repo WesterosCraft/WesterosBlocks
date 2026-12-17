@@ -4,6 +4,7 @@ import com.westerosblocks.block.custom.WCBalconyBlock;
 import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureMap;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.TextureVariantSet;
 import net.minecraft.data.client.*;
 import net.minecraft.block.Block;
 import net.minecraft.state.property.Properties;
@@ -83,13 +84,13 @@ public class BalconyBlockExporter extends BaseBlockExporter {
     }
 
     public static void registerBalconyBlockWithRandomTextures(BlockStateModelGenerator generator, Block block, boolean tinted,
-                                                              List<BlockDefinition.TextureVariantSet> textureSets) {
+                                                              List<TextureVariantSet> textureSets) {
         List<Identifier> sideModelIds = new ArrayList<>();
         List<Identifier> wallModelIds = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
         for (int i = 0; i < textureSets.size(); i++) {
-            BlockDefinition.TextureVariantSet set = textureSets.get(i);
+            TextureVariantSet set = textureSets.get(i);
             String[] expandedTextures = fillTextureArray(set.getTexturesAsArray(), 2);
             TextureMap textureMap = ModTextureMap.balconyTextures(expandedTextures[0], expandedTextures[1]);
 

@@ -6,6 +6,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.westerosblocks.WesterosCreativeModeTabs;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.TooltipEntry;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -73,7 +74,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
                         // Generate tooltip translations
                         if (definition.hasTooltips()) {
                                 int index = 0;
-                                for (BlockDefinition.TooltipEntry entry : definition.getTooltips()) {
+                                for (TooltipEntry entry : definition.getTooltips()) {
                                         String tooltipKey = "tooltip.westerosblocks." + definition.getBlockName() + "." + index;
                                         translationBuilder.add(tooltipKey, entry.getText());
                                         index++;

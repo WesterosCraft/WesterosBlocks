@@ -1,6 +1,7 @@
 package com.westerosblocks.item.custom;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.TooltipEntry;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
@@ -30,7 +31,7 @@ public class WCBlockItem extends BlockItem {
         BlockDefinition def = BlockDefinitionRegistry.getInstance().getDefinition(blockName);
         if (def != null && def.hasTooltips()) {
             int index = 0;
-            for (BlockDefinition.TooltipEntry entry : def.getTooltips()) {
+            for (TooltipEntry entry : def.getTooltips()) {
                 String key = "tooltip.westerosblocks." + blockName + "." + index;
                 Formatting format = Formatting.byName(entry.getFormat());
                 if (format == null) {

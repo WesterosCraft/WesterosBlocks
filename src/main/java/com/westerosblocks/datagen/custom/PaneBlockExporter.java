@@ -9,6 +9,8 @@ import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureKey;
 import com.westerosblocks.block.custom.WCPaneBlock;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -184,7 +186,7 @@ public class PaneBlockExporter extends BaseBlockExporter {
         }
 
         // Extract all random texture variants from the first state
-        BlockDefinition.StateVariant state = states.get(0);
+        StateVariant state = states.get(0);
         List<String[]> textureVariants = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
@@ -192,7 +194,7 @@ public class PaneBlockExporter extends BaseBlockExporter {
         if (textureSetCount > 0) {
             // Multiple texture variants (random textures)
             for (int i = 0; i < textureSetCount; i++) {
-                BlockDefinition.RandomTextureVariant set = state.getRandomTextureSet(i);
+                RandomTextureVariant set = state.getRandomTextureSet(i);
                 if (set != null && set.getTextureCount() > 0) {
                     // Pane blocks need side texture and cap texture
                     // texture[0] = side, texture[1] = cap (if present, otherwise use side for both)

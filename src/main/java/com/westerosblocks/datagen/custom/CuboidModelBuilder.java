@@ -4,6 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.BoundingBox;
+import com.westerosblocks.data.CuboidElement;
 import com.westerosblocks.datagen.ModTextureKey;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.BlockStateModelGenerator;
@@ -54,7 +56,7 @@ final class CuboidModelBuilder {
      */
     static Identifier createCuboidModel(BlockStateModelGenerator generator, Block block,
             BlockDefinition definition, List<String> textures, int stateIndex, String variant,
-            Float rotation, List<BlockDefinition.CuboidElement> cuboidOverride) {
+            Float rotation, List<CuboidElement> cuboidOverride) {
         TextureMap textureMap = customCuboidTextureMap(textures);
         Identifier modelId = BaseBlockExporter.createGeneratedModelId(block, variant);
 
@@ -129,7 +131,7 @@ final class CuboidModelBuilder {
     }
 
     private static Model buildModel(BlockDefinition definition, List<String> textures,
-                                    Float rotation, List<BlockDefinition.CuboidElement> cuboidOverride) {
+                                    Float rotation, List<CuboidElement> cuboidOverride) {
         int requiredTextures = Math.max(6, textures.size());
 
         List<TextureKey> textureKeys = new ArrayList<>();
@@ -145,11 +147,11 @@ final class CuboidModelBuilder {
                 json.addProperty("parent", "block/block");
 
                 JsonArray elements = new JsonArray();
-                List<BlockDefinition.CuboidElement> cuboids =
+                List<CuboidElement> cuboids =
                         cuboidOverride != null ? cuboidOverride : definition.getCuboids();
 
                 if (cuboids != null && !cuboids.isEmpty()) {
-                    for (BlockDefinition.CuboidElement cuboid : cuboids) {
+                    for (CuboidElement cuboid : cuboids) {
                         addCuboid(elements, cuboid, definition.isTinted(), rotation, json);
                     }
                 } else if (definition.hasBoundingBox()) {
@@ -165,7 +167,7 @@ final class CuboidModelBuilder {
         };
     }
 
-    private static void addCuboid(JsonArray elements, BlockDefinition.CuboidElement cuboid,
+    private static void addCuboid(JsonArray elements, CuboidElement cuboid,
                                   boolean isTinted, Float rotation, JsonObject modelJson) {
         if ("crossed".equals(cuboid.getShape())) {
             modelJson.addProperty("ambientocclusion", false);
@@ -198,7 +200,7 @@ final class CuboidModelBuilder {
         element.add("rotation", rotation);
     }
 
-    private static JsonObject createCrossedElement(BlockDefinition.CuboidElement cuboid,
+    private static JsonObject createCrossedElement(CuboidElement cuboid,
                                                     boolean firstDiagonal, boolean isTinted) {
         JsonObject element = new JsonObject();
 
@@ -253,7 +255,7 @@ final class CuboidModelBuilder {
         faces.add(direction, face);
     }
 
-    private static void addCuboidElement(JsonObject element, BlockDefinition.CuboidElement cuboid, boolean isTinted) {
+    private static void addCuboidElement(JsonObject element, CuboidElement cuboid, boolean isTinted) {
         JsonArray from = new JsonArray();
         from.add(getClamped(cuboid.getXMin()));
         from.add(getClamped(cuboid.getYMin()));
@@ -271,7 +273,7 @@ final class CuboidModelBuilder {
         element.add("faces", faces);
     }
 
-    private static void addBoundingBoxElement(JsonObject element, BlockDefinition.BoundingBox bbox, boolean isTinted) {
+    private static void addBoundingBoxElement(JsonObject element, BoundingBox bbox, boolean isTinted) {
         JsonArray from = new JsonArray();
         from.add(getClamped(bbox.getXMin()));
         from.add(getClamped(bbox.getYMin()));
@@ -289,7 +291,7 @@ final class CuboidModelBuilder {
         element.add("faces", faces);
     }
 
-    private static void addCuboidFaces(JsonObject faces, BlockDefinition.CuboidElement cuboid, boolean isTinted) {
+    private static void addCuboidFaces(JsonObject faces, CuboidElement cuboid, boolean isTinted) {
         int[] sidetxt = cuboid.getSideTextures() != null ? cuboid.getSideTextures() : STANDARD_TEXTURE_INDICES;
         boolean[] noTint = cuboid.getNoTint() != null ? cuboid.getNoTint() : NO_TINT_ALL;
         int[] siderot = cuboid.getSideRotations() != null ? cuboid.getSideRotations() : new int[]{0, 0, 0, 0, 0, 0};
@@ -302,7 +304,7 @@ final class CuboidModelBuilder {
         addFace(faces, "east",  5, cuboid, sidetxt, noTint, siderot, isTinted);
     }
 
-    private static void addBoundingBoxFaces(JsonObject faces, BlockDefinition.BoundingBox bbox, boolean isTinted) {
+    private static void addBoundingBoxFaces(JsonObject faces, BoundingBox bbox, boolean isTinted) {
         int[] sidetxt = STANDARD_TEXTURE_INDICES;
         boolean[] noTint = NO_TINT_ALL;
         int[] siderot = {0, 0, 0, 0, 0, 0};
@@ -316,7 +318,7 @@ final class CuboidModelBuilder {
     }
 
     private static void addFace(JsonObject faces, String face, int index,
-                                BlockDefinition.CuboidElement cuboid, int[] sidetxt,
+                                CuboidElement cuboid, int[] sidetxt,
                                 boolean[] noTint, int[] siderot, boolean isTinted) {
         JsonObject faceObj = new JsonObject();
 
@@ -336,7 +338,7 @@ final class CuboidModelBuilder {
     }
 
     private static void addBoundingBoxFace(JsonObject faces, String face, int index,
-                                           BlockDefinition.BoundingBox bbox, int[] sidetxt,
+                                           BoundingBox bbox, int[] sidetxt,
                                            boolean[] noTint, int[] siderot, boolean isTinted) {
         JsonObject faceObj = new JsonObject();
 
@@ -365,7 +367,7 @@ final class CuboidModelBuilder {
         uv.set(3, tmp2);
     }
 
-    private static void calculateUVs(String face, BlockDefinition.CuboidElement cuboid, JsonArray uv) {
+    private static void calculateUVs(String face, CuboidElement cuboid, JsonArray uv) {
         switch (face) {
             case "down" -> {
                 uv.add(getClamped(cuboid.getXMin()));
@@ -406,7 +408,7 @@ final class CuboidModelBuilder {
         }
     }
 
-    private static void calculateBoundingBoxUVs(String face, BlockDefinition.BoundingBox bbox, JsonArray uv) {
+    private static void calculateBoundingBoxUVs(String face, BoundingBox bbox, JsonArray uv) {
         switch (face) {
             case "down" -> {
                 uv.add(getClamped(bbox.getXMin()));
@@ -454,7 +456,7 @@ final class CuboidModelBuilder {
         return f;
     }
 
-    private static String getCullface(String face, BlockDefinition.CuboidElement cuboid) {
+    private static String getCullface(String face, CuboidElement cuboid) {
         return switch (face) {
             case "down"  -> cuboid.getYMin() <= 0 ? "down"  : null;
             case "up"    -> cuboid.getYMax() >= 1 ? "up"    : null;
@@ -466,7 +468,7 @@ final class CuboidModelBuilder {
         };
     }
 
-    private static String getBoundingBoxCullface(String face, BlockDefinition.BoundingBox bbox) {
+    private static String getBoundingBoxCullface(String face, BoundingBox bbox) {
         return switch (face) {
             case "down"  -> bbox.getYMin() <= 0 ? "down"  : null;
             case "up"    -> bbox.getYMax() >= 1 ? "up"    : null;

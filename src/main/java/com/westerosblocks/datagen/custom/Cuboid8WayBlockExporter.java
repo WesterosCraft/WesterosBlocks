@@ -1,6 +1,7 @@
 package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.StateVariant;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
@@ -36,7 +37,7 @@ public class Cuboid8WayBlockExporter extends CuboidBlockExporter {
         Map<String, Map<String, List<TextureSetVariants.Choice>>> stateRotationModelSets = new HashMap<>();
         Identifier firstModel = null;
 
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             String stateId = state.getStateID();
             if (stateId == null) stateId = "base";
 

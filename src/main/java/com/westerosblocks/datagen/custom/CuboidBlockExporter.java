@@ -6,13 +6,15 @@ import net.minecraft.block.Block;
 import net.minecraft.data.client.*;
 import net.minecraft.util.Identifier;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.CuboidElement;
+import com.westerosblocks.data.StateVariant;
 
 import java.util.*;
 
 public class CuboidBlockExporter extends BaseBlockExporter {
 
     public static void registerCustomCuboidBlock(BlockStateModelGenerator generator, Block block, BlockDefinition definition) {
-        List<BlockDefinition.StateVariant> states = definition.getStates();
+        List<StateVariant> states = definition.getStates();
         if (states == null || states.isEmpty()) {
             throw new IllegalStateException("Block definition states should never be null/empty after doInit() for block: " + getBlockName(block));
         }
@@ -34,14 +36,14 @@ public class CuboidBlockExporter extends BaseBlockExporter {
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,
-                                          List<BlockDefinition.StateVariant> states,
+                                          List<StateVariant> states,
                                           Map<String, List<TextureSetVariants.Choice>> stateModelMap,
                                           boolean hasMultipleStates, int rotationCount) {
         if (hasMultipleStates && hasStateProperty(block)) {
             BlockStateVariantMap.SingleProperty<String> stateMap =
                 BlockStateVariantMap.create(getStateProperty(block));
 
-            for (BlockDefinition.StateVariant state : states) {
+            for (StateVariant state : states) {
                 String stateId = getStateIdOrBase(state.getStateID());
                 List<TextureSetVariants.Choice> choices = stateModelMap.get(stateId);
                 if (choices == null || choices.isEmpty()) continue;
@@ -64,7 +66,7 @@ public class CuboidBlockExporter extends BaseBlockExporter {
      * to transform cuboids (e.g., rotate for NSEWUD blocks). Returns null to
      * use the default cuboids from the definition.
      */
-    protected List<BlockDefinition.CuboidElement> getModelCuboids(BlockDefinition definition) {
+    protected List<CuboidElement> getModelCuboids(BlockDefinition definition) {
         return null;
     }
 
@@ -76,12 +78,12 @@ public class CuboidBlockExporter extends BaseBlockExporter {
      * order (needed for deterministic item-model selection).
      */
     protected Map<String, List<TextureSetVariants.Choice>> generateModelsReturnMap(BlockStateModelGenerator generator, Block block, BlockDefinition definition) {
-        List<BlockDefinition.StateVariant> states = definition.getStates();
+        List<StateVariant> states = definition.getStates();
         boolean hasMultipleStates = definition.getStateCount() > 1;
 
         Map<String, List<TextureSetVariants.Choice>> stateModelMap = new LinkedHashMap<>();
 
-        for (BlockDefinition.StateVariant state : states) {
+        for (StateVariant state : states) {
             String stateId = getStateIdOrBase(state.getStateID());
             String modelNamePrefix = hasMultipleStates ? stateId : "base";
 
@@ -136,7 +138,7 @@ public class CuboidBlockExporter extends BaseBlockExporter {
      */
     @FunctionalInterface
     protected interface FacingRotationProvider {
-        FacingRotation[] getRotations(BlockDefinition.StateVariant state);
+        FacingRotation[] getRotations(StateVariant state);
     }
 
     /**
@@ -150,7 +152,7 @@ public class CuboidBlockExporter extends BaseBlockExporter {
     protected static BlockStateSupplier generateFacingBlockState(
             Block block,
             Map<String, List<TextureSetVariants.Choice>> stateModelMap,
-            List<BlockDefinition.StateVariant> states,
+            List<StateVariant> states,
             boolean hasMultipleStates,
             FacingRotationProvider rotationProvider) {
         return new BlockStateSupplier() {
@@ -164,7 +166,7 @@ public class CuboidBlockExporter extends BaseBlockExporter {
                 JsonObject json = new JsonObject();
                 JsonObject variants = new JsonObject();
 
-                for (BlockDefinition.StateVariant state : states) {
+                for (StateVariant state : states) {
                     String stateId = state.getStateID() != null ? state.getStateID() : "base";
                     List<TextureSetVariants.Choice> choices = stateModelMap.get(stateId);
                     if (choices == null || choices.isEmpty()) continue;

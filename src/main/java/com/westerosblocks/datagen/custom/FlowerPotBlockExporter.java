@@ -1,6 +1,7 @@
 package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.TextureVariantSet;
 import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureKey;
 import net.minecraft.data.client.*;
@@ -51,12 +52,12 @@ public class FlowerPotBlockExporter extends BaseBlockExporter {
     }
 
     public static void registerFlowerPotBlockWithRandomTextures(BlockStateModelGenerator generator, Block block,
-                                                               boolean tinted, boolean rotateRandom, List<BlockDefinition.TextureVariantSet> textureSets) {
+                                                               boolean tinted, boolean rotateRandom, List<TextureVariantSet> textureSets) {
         List<Identifier> modelIds = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
         for (int i = 0; i < textureSets.size(); i++) {
-            BlockDefinition.TextureVariantSet set = textureSets.get(i);
+            TextureVariantSet set = textureSets.get(i);
             String[] textures = set.getTexturesAsArray();
             boolean isEmpty = textures.length == 2;
             TextureMap textureMap = createFlowerPotTextureMap(textures, isEmpty);

@@ -180,12 +180,12 @@ public class BlockSetExpander {
         // 5c. Set-level random textures (applied to all variants), unless 5b already supplied them.
         if ((def.randomTextures == null || def.randomTextures.isEmpty())
                 && blockSet.getRandomTextures() != null && !blockSet.getRandomTextures().isEmpty()) {
-            List<BlockDefinition.RandomTextureVariant> rtList = new ArrayList<>();
+            List<RandomTextureVariant> rtList = new ArrayList<>();
             for (BlockSetDefinition.RandomTextureEntry entry : blockSet.getRandomTextures()) {
                 Map<String, String> processedMap = preprocessTextureMap(entry.getTextures());
                 List<String> variantTextures = getTexturesForVariant(processedMap, variant);
                 if (variantTextures != null && !variantTextures.isEmpty()) {
-                    BlockDefinition.RandomTextureVariant rtv = new BlockDefinition.RandomTextureVariant();
+                    RandomTextureVariant rtv = new RandomTextureVariant();
                     rtv.textures = variantTextures;
                     rtv.weight = entry.getWeight();
                     rtList.add(rtv);
@@ -196,11 +196,11 @@ public class BlockSetExpander {
 
         // 6. States
         if (blockSet.hasStates()) {
-            List<BlockDefinition.StateVariant> statesList = new ArrayList<>();
+            List<StateVariant> statesList = new ArrayList<>();
             for (BlockSetDefinition.StateRecord stateRec : blockSet.getStates()) {
                 if (isVariantExcluded(variant, stateRec.getExcludeVariants())) continue;
 
-                BlockDefinition.StateVariant sv = new BlockDefinition.StateVariant();
+                StateVariant sv = new StateVariant();
                 sv.stateID = stateRec.getStateID();
 
                 List<String> stateTextures = pickVariantTextures(
@@ -333,18 +333,18 @@ public class BlockSetExpander {
 
     /**
      * Converts per-variant {@code altRandomTextures} entries into
-     * {@link BlockDefinition.RandomTextureVariant}s. Entry textures are positional lists
+     * {@link RandomTextureVariant}s. Entry textures are positional lists
      * (same convention as {@code altTextures}) and are used directly. Returns {@code null}
      * if there are no usable entries.
      */
-    private static List<BlockDefinition.RandomTextureVariant> buildRandomTextureVariants(
+    private static List<RandomTextureVariant> buildRandomTextureVariants(
             List<BlockSetDefinition.AltRandomTextureEntry> entries) {
         if (entries == null || entries.isEmpty()) return null;
-        List<BlockDefinition.RandomTextureVariant> rtList = new ArrayList<>();
+        List<RandomTextureVariant> rtList = new ArrayList<>();
         for (BlockSetDefinition.AltRandomTextureEntry entry : entries) {
             List<String> entryTextures = entry.getTextures();
             if (entryTextures == null || entryTextures.isEmpty()) continue;
-            BlockDefinition.RandomTextureVariant rtv = new BlockDefinition.RandomTextureVariant();
+            RandomTextureVariant rtv = new RandomTextureVariant();
             rtv.textures = entryTextures;
             rtv.weight = entry.getWeight();
             rtList.add(rtv);
@@ -454,7 +454,7 @@ public class BlockSetExpander {
             case "hopper" -> addHopperGeometry(def);
             case "tip" -> addTipGeometry(def);
             case "carpet" -> addCarpetGeometry(def);
-            case "half_door" -> def.boundingBox = new BlockDefinition.BoundingBox(0, 0, 0, 0.1875, 1, 1);
+            case "half_door" -> def.boundingBox = new BoundingBox(0, 0, 0, 0.1875, 1, 1);
             case "hollow_hopper" -> addHollowHopperGeometry(def);
             case "directional" -> def.cuboids = List.of(cuboid(0, 0, 0, 1, 1, 1, null));
             case "path" -> addPathGeometry(def);
@@ -469,9 +469,9 @@ public class BlockSetExpander {
 
     private static final int[] SIDES_ALL = {0, 0, 0, 0, 0, 0};
 
-    private static BlockDefinition.CuboidElement cuboid(double x1, double y1, double z1,
+    private static CuboidElement cuboid(double x1, double y1, double z1,
                                                          double x2, double y2, double z2, int[] sides) {
-        BlockDefinition.CuboidElement c = new BlockDefinition.CuboidElement();
+        CuboidElement c = new CuboidElement();
         c.xMin = x1; c.yMin = y1; c.zMin = z1;
         c.xMax = x2; c.yMax = y2; c.zMax = z2;
         c.sideTextures = sides;

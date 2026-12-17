@@ -7,6 +7,9 @@ import net.minecraft.util.math.Direction;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
+import com.westerosblocks.data.TextureVariantSet;
 import com.westerosblocks.datagen.ModTextureMap;
 import com.westerosblocks.utils.ModProperties;
 
@@ -373,7 +376,7 @@ public abstract class BaseBlockExporter {
      * models, others at generated ones.
      */
     protected static List<TextureSetVariants.Choice> stateChoices(
-            Block block, BlockDefinition.StateVariant state, String idForModel) {
+            Block block, StateVariant state, String idForModel) {
         return TextureSetVariants.choices(state, (setIdx, set) -> state.isCustomModel()
                 ? createCustomModelId(block, getModelName(idForModel, setIdx))
                 : createNestedModelId(block, getModelName(idForModel, setIdx)));
@@ -407,11 +410,11 @@ public abstract class BaseBlockExporter {
      * @param definition The block definition with random textures
      * @return List of TextureVariantSets ready for use by registration methods
      */
-    protected static List<BlockDefinition.TextureVariantSet> extractTextureVariantSets(BlockDefinition definition) {
-        List<BlockDefinition.TextureVariantSet> sets = new ArrayList<>();
+    protected static List<TextureVariantSet> extractTextureVariantSets(BlockDefinition definition) {
+        List<TextureVariantSet> sets = new ArrayList<>();
         boolean overlay = definition.hasOverlayTextures();
 
-        for (BlockDefinition.RandomTextureVariant rv : definition.getRandomTextures()) {
+        for (RandomTextureVariant rv : definition.getRandomTextures()) {
             List<String> textures = rv.getTextures();
             int weight = rv.getWeight();
 
@@ -422,9 +425,9 @@ public abstract class BaseBlockExporter {
                         && definition.getOverlayTextures().size() >= textures.size()) {
                     overlayArray = definition.getOverlayTextures().subList(0, textures.size()).toArray(new String[0]);
                 }
-                sets.add(new BlockDefinition.TextureVariantSet(textureArray, weight, overlayArray));
+                sets.add(new TextureVariantSet(textureArray, weight, overlayArray));
             } else {
-                sets.add(new BlockDefinition.TextureVariantSet(new String[]{"missingno"}, weight, null));
+                sets.add(new TextureVariantSet(new String[]{"missingno"}, weight, null));
             }
         }
         return sets;

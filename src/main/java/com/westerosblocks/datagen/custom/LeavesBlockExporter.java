@@ -2,6 +2,7 @@ package com.westerosblocks.datagen.custom;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.TextureVariantSet;
 import com.westerosblocks.datagen.ModModels;
 import com.westerosblocks.datagen.ModTextureMap;
 import net.minecraft.data.client.*;
@@ -69,12 +70,12 @@ public class LeavesBlockExporter extends BaseBlockExporter {
 
     public static void registerLeavesBlockWithRandomTextures(BlockStateModelGenerator generator, Block block, boolean tinted,
                                                              boolean overlay, boolean betterFoliage, boolean rotateRandom,
-                                                             List<BlockDefinition.TextureVariantSet> textureSets) {
+                                                             List<TextureVariantSet> textureSets) {
         List<Identifier> modelIds = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
 
         for (int setIdx = 0; setIdx < textureSets.size(); setIdx++) {
-            BlockDefinition.TextureVariantSet set = textureSets.get(setIdx);
+            TextureVariantSet set = textureSets.get(setIdx);
 
             if (betterFoliage) {
                 TextureMap textureMap = createBetterFoliageTextureMap(set.getTexturesAsArray(), overlay);

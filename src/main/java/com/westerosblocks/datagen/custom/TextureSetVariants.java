@@ -1,6 +1,7 @@
 package com.westerosblocks.datagen.custom;
 
-import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.data.RandomTextureVariant;
+import com.westerosblocks.data.StateVariant;
 import net.minecraft.data.client.BlockStateVariant;
 import net.minecraft.data.client.VariantSettings;
 import net.minecraft.util.Identifier;
@@ -12,7 +13,7 @@ import java.util.List;
  * Turns a state's random texture sets into blockstate variants.
  *
  * <p>Every exporter does the same thing for each block-state it writes: walk the
- * {@code randomTextures} sets of a {@link BlockDefinition.StateVariant}, pick the model built for
+ * {@code randomTextures} sets of a {@link StateVariant}, pick the model built for
  * each set, and emit one variant per set (times any random Y rotations) carrying the set's weight
  * and the block-state's rotation. This class is the one place that does it:
  *
@@ -72,13 +73,13 @@ public final class TextureSetVariants {
         /**
          * @param setIdx 0-based texture set index
          * @param set    the texture set; null only for the single pass a custom-model state with
-         *               no texture sets gets (see {@link BlockDefinition.StateVariant#forEachTextureSet})
+         *               no texture sets gets (see {@link StateVariant#forEachTextureSet})
          */
-        Identifier model(int setIdx, BlockDefinition.RandomTextureVariant set);
+        Identifier model(int setIdx, RandomTextureVariant set);
     }
 
     /** One choice per texture set of {@code state}, weighted by the set, in set order. */
-    public static List<Choice> choices(BlockDefinition.StateVariant state, ModelForSet modelForSet) {
+    public static List<Choice> choices(StateVariant state, ModelForSet modelForSet) {
         List<Choice> choices = new ArrayList<>();
         state.forEachTextureSet((setIdx, set) -> {
             Identifier model = modelForSet.model(setIdx, set);
@@ -112,7 +113,7 @@ public final class TextureSetVariants {
     }
 
     /** Shorthand for {@code variants(choices(state, modelForSet), Transform.NONE, rotations)}. */
-    public static List<BlockStateVariant> variants(BlockDefinition.StateVariant state, ModelForSet modelForSet,
+    public static List<BlockStateVariant> variants(StateVariant state, ModelForSet modelForSet,
                                                    int rotations) {
         return variants(choices(state, modelForSet), Transform.NONE, rotations);
     }
