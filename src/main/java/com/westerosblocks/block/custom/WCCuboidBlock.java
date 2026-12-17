@@ -7,6 +7,8 @@ import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
+import net.minecraft.block.SlabBlock;
+import net.minecraft.block.enums.SlabType;
 import net.minecraft.block.Waterloggable;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
@@ -14,11 +16,13 @@ import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
@@ -31,6 +35,12 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
     protected BlockDefinition def;
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
     public ModProperties.StateProperty STATE;
+    /**
+     * Set when the definition has {@code options.layerSensitive}: how far the block sinks to sit
+     * on a layer block below it. 8 (the default) means no offset, so blocks saved before the
+     * property existed load as 8 and look unchanged.
+     */
+    public IntProperty LAYERS;
     protected boolean toggleOnUse = false;
     /** Outline for each definition state, in state order, by facing. */
     protected final List<FacingShapes> shapesByState;
@@ -42,8 +52,14 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
             AbstractBlock.Settings settings = definition.applyStateLuminance(definition.makeSettings(), stateProperty);
             boolean doToggleOnUse = definition.toggleOnUse();
 
+            boolean layerSensitive = definition.isLayerSensitive();
+            if (layerSensitive) {
+                applyLayerOffset(settings);
+            }
+
             return StagedProperties.builder()
                     .state(stateProperty)
+                    .addIf(layerSensitive, Properties.LAYERS)
                     .construct(() -> new WCCuboidBlock(settings, definition, doToggleOnUse));
         }
     }
@@ -60,13 +76,55 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
         if (STATE != null) {
             defbs = defbs.with(STATE, STATE.defValue);
         }
+        if (LAYERS != null) {
+            defbs = defbs.with(LAYERS, 8);
+        }
         this.setDefaultState(defbs);
     }
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(WATERLOGGED);
-        STATE = StagedProperties.appendTo(builder).state();
+        StagedProperties staged = StagedProperties.appendTo(builder);
+        STATE = staged.state();
+        LAYERS = staged.has(Properties.LAYERS) ? Properties.LAYERS : null;
+    }
+
+    /**
+     * Makes a layer-sensitive cuboid draw lower by its {@code layers} value, so one model serves
+     * every layer height. Vanilla refuses an offset on a block with a cached collision shape, so
+     * this also turns on dynamic bounds; {@link #shapeFor} applies the same offset to the shapes.
+     */
+    public static AbstractBlock.Settings applyLayerOffset(AbstractBlock.Settings settings) {
+        settings.offsetter = (state, world, pos) -> layerOffset(state);
+        return settings.dynamicBounds();
+    }
+
+    private static Vec3d layerOffset(BlockState state) {
+        if (!state.contains(Properties.LAYERS)) {
+            return Vec3d.ZERO;
+        }
+        int layers = state.get(Properties.LAYERS);
+        return layers >= 8 ? Vec3d.ZERO : new Vec3d(0, (layers - 8) / 8.0, 0);
+    }
+
+    /**
+     * Sets {@code layers} from the block below: the height of a layer block, 4 on a bottom slab,
+     * else 8. Unlike layer-sensitive plants, cuboids don't sink two layers into snow or soft
+     * layers: a solid object like a cabbage would be half buried.
+     */
+    protected BlockState withLayersFromBelow(BlockState state, ItemPlacementContext ctx) {
+        if (LAYERS == null) {
+            return state;
+        }
+        BlockState below = ctx.getWorld().getBlockState(ctx.getBlockPos().down());
+        int layers = 8;
+        if (below.contains(Properties.LAYERS)) {
+            layers = below.get(Properties.LAYERS);
+        } else if (below.getBlock() instanceof SlabBlock && below.get(Properties.SLAB_TYPE) == SlabType.BOTTOM) {
+            layers = 4;
+        }
+        return state.with(LAYERS, Math.max(1, Math.min(8, layers)));
     }
 
     @Override
@@ -76,7 +134,7 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
         if (STATE != null) {
             bs = bs.with(STATE, STATE.defValue);
         }
-        return bs;
+        return withLayersFromBelow(bs, ctx);
     }
 
     @Override
@@ -118,7 +176,14 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
     }
 
     protected VoxelShape shapeFor(BlockState state) {
-        return shapesByState.get(stateIndex(state)).get(shapeFacing(state));
+        VoxelShape shape = shapesByState.get(stateIndex(state)).get(shapeFacing(state));
+        if (LAYERS != null) {
+            double dy = layerOffset(state).y;
+            if (dy != 0) {
+                shape = shape.offset(0, dy, 0);
+            }
+        }
+        return shape;
     }
 
     @Override

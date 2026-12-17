@@ -3,3 +3,8 @@ accessWidener	v2	named
 # Expose the package-private RenderLayer.of(...) factory so we can build a custom
 # see-through line layer for the particle-emitter finder highlight.
 accessible	method	net/minecraft/client/render/RenderLayer	of	(Ljava/lang/String;Lnet/minecraft/client/render/VertexFormat;Lnet/minecraft/client/render/VertexFormat$DrawMode;ILnet/minecraft/client/render/RenderLayer$MultiPhaseParameters;)Lnet/minecraft/client/render/RenderLayer$MultiPhase;
+
+# Layer-sensitive cuboids (cabbages) sink onto layer blocks with a model offset computed from
+# their LAYERS state, so they need to set the block settings' offsetter directly.
+accessible	field	net/minecraft/block/AbstractBlock$Settings	offsetter	Lnet/minecraft/block/AbstractBlock$Offsetter;
+mutable	field	net/minecraft/block/AbstractBlock$Settings	offsetter	Lnet/minecraft/block/AbstractBlock$Offsetter;

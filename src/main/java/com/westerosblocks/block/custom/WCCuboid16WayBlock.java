@@ -32,9 +32,14 @@ public class WCCuboid16WayBlock extends WCCuboidBlock {
             AbstractBlock.Settings settings = definition.makeSettings();
             ModProperties.StateProperty stateProperty = definition.buildStateProperty();
             boolean doToggleOnUse = definition.toggleOnUse();
+            boolean layerSensitive = definition.isLayerSensitive();
+            if (layerSensitive) {
+                applyLayerOffset(settings);
+            }
 
             return StagedProperties.builder()
                     .state(stateProperty)
+                    .addIf(layerSensitive, Properties.LAYERS)
                     .construct(() -> new WCCuboid16WayBlock(settings, definition, doToggleOnUse));
         }
     }
@@ -85,7 +90,7 @@ public class WCCuboid16WayBlock extends WCCuboidBlock {
             state = state.with(STATE, STATE.defValue);
         }
 
-        return state;
+        return withLayersFromBelow(state, ctx);
     }
 
     @Override
