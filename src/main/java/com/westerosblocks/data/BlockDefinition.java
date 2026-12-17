@@ -104,12 +104,6 @@ public class BlockDefinition {
     private Integer itemTextureIndex;
 
     /**
-     * GUI transformation settings for item display in inventory
-     */
-    @SerializedName("display")
-    private DisplaySettings display;
-
-    /**
      * Tooltip text lines shown when hovering over the block in inventory
      */
     @SerializedName("tooltips")
@@ -210,50 +204,6 @@ public class BlockDefinition {
      */
     @SerializedName("particle")
     private String particle;
-
-    /**
-     * Display settings for GUI transformation (item rendering in inventory/hand).
-     * Contains transformation data for how the item appears in different contexts.
-     */
-    public static class DisplaySettings {
-        @SerializedName("gui")
-        private GuiTransform gui;
-
-        public GuiTransform getGui() {
-            return gui;
-        }
-
-        public boolean hasGui() {
-            return gui != null;
-        }
-    }
-
-    /**
-     * GUI transformation settings (rotation, translation, scale).
-     * Used to customize how items appear in inventory GUI.
-     */
-    public static class GuiTransform {
-        @SerializedName("rotation")
-        private double[] rotation;
-
-        @SerializedName("translation")
-        private double[] translation;
-
-        @SerializedName("scale")
-        private double[] scale;
-
-        public double[] getRotation() {
-            return rotation;
-        }
-
-        public double[] getTranslation() {
-            return translation;
-        }
-
-        public double[] getScale() {
-            return scale;
-        }
-    }
 
     private transient boolean didInit = false;
 
@@ -441,13 +391,6 @@ public class BlockDefinition {
         return new ModProperties.StateProperty(stateProperty.getValues());
     }
 
-    /**
-     * Returns the default state ID for multi-state blocks.
-     */
-    public String getDefaultStateID() {
-        return stateProperty != null ? stateProperty.getDefaultValue() : null;
-    }
-
     public String getBlockName() {
         return blockName;
     }
@@ -526,10 +469,6 @@ public class BlockDefinition {
 
     public List<BoundingBox> getCollisionBoxes() {
         return collisionBoxes;
-    }
-
-    public boolean hasCollisionBoxes() {
-        return collisionBoxes != null && !collisionBoxes.isEmpty();
     }
 
     // Ports 1.18.2 makeCollisionBoxShape(): union of collisionBoxes (0..1 coords),
@@ -647,14 +586,6 @@ public class BlockDefinition {
 
     public boolean hasItemTextureIndex() {
         return itemTextureIndex != null;
-    }
-
-    public DisplaySettings getDisplay() {
-        return display;
-    }
-
-    public boolean hasDisplay() {
-        return display != null;
     }
 
     public List<TooltipEntry> getTooltips() {
@@ -823,28 +754,6 @@ public class BlockDefinition {
 
     public String getParticle() {
         return particle != null ? particle : "flame";
-    }
-
-    // ========================================
-    // Random Texture Processing
-    // ========================================
-
-    /**
-     * Extracts random texture variants as structured sets with weights.
-     * Centralizes the common pattern used across all exporters.
-     *
-     * @return List of texture variant sets, empty if no random textures defined
-     */
-    public List<TextureVariantSet> getRandomTextureVariantSets() {
-        if (!hasRandomTextures()) {
-            return new ArrayList<>();
-        }
-
-        List<TextureVariantSet> variants = new ArrayList<>();
-        for (RandomTextureVariant rtv : randomTextures) {
-            variants.add(new TextureVariantSet(rtv.getTextures(), rtv.getWeight()));
-        }
-        return variants;
     }
 
     /**
