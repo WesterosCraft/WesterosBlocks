@@ -33942,6 +33942,9 @@
     {
       "blockName": "bushy_grass_birch",
       "blockType": "cuboid",
+      "options": {
+        "layerSensitive": true
+      },
       "soundGroup": "grass",
       "mapColor": "PALE_GREEN",
       "creativeTab": "westeros_grass_dirt_tab",
@@ -33969,6 +33972,9 @@
     {
       "blockName": "bushy_grass_jungle",
       "blockType": "cuboid",
+      "options": {
+        "layerSensitive": true
+      },
       "soundGroup": "grass",
       "mapColor": "PALE_GREEN",
       "creativeTab": "westeros_grass_dirt_tab",
@@ -33996,6 +34002,9 @@
     {
       "blockName": "bushy_grass_oak",
       "blockType": "cuboid",
+      "options": {
+        "layerSensitive": true
+      },
       "soundGroup": "grass",
       "mapColor": "PALE_GREEN",
       "creativeTab": "westeros_grass_dirt_tab",
@@ -34023,6 +34032,9 @@
     {
       "blockName": "bushy_grass_palm",
       "blockType": "cuboid",
+      "options": {
+        "layerSensitive": true
+      },
       "soundGroup": "grass",
       "mapColor": "PALE_GREEN",
       "creativeTab": "westeros_grass_dirt_tab",
@@ -34050,6 +34062,9 @@
     {
       "blockName": "bushy_grass_snowy_spruce",
       "blockType": "cuboid",
+      "options": {
+        "layerSensitive": true
+      },
       "soundGroup": "grass",
       "creativeTab": "westeros_grass_dirt_tab",
       "label": "Bushy Grass Snowy Spruce",
@@ -34070,6 +34085,9 @@
     {
       "blockName": "bushy_grass_spruce",
       "blockType": "cuboid",
+      "options": {
+        "layerSensitive": true
+      },
       "soundGroup": "grass",
       "mapColor": "PALE_GREEN",
       "creativeTab": "westeros_grass_dirt_tab",
@@ -34751,6 +34769,7 @@
       "creativeTab": "westeros_crops_herbs_tab",
       "label": "Hemp Dense",
       "options": {
+        "layerSensitive": true,
         "rotateRandom": true
       },
       "textures": [
@@ -34774,6 +34793,7 @@
       "creativeTab": "westeros_crops_herbs_tab",
       "label": "Hemp Short",
       "options": {
+        "layerSensitive": true,
         "rotateRandom": true
       },
       "randomTextures": [
@@ -34800,6 +34820,7 @@
       "creativeTab": "westeros_crops_herbs_tab",
       "label": "Hemp Tall",
       "options": {
+        "layerSensitive": true,
         "rotateRandom": true
       },
       "randomTextures": [

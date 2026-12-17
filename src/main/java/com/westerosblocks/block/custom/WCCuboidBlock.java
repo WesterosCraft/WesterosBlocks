@@ -7,8 +7,6 @@ import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
-import net.minecraft.block.SlabBlock;
-import net.minecraft.block.enums.SlabType;
 import net.minecraft.block.Waterloggable;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
@@ -22,7 +20,6 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
@@ -90,41 +87,20 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
         LAYERS = staged.has(Properties.LAYERS) ? Properties.LAYERS : null;
     }
 
-    /**
-     * Makes a layer-sensitive cuboid draw lower by its {@code layers} value, so one model serves
-     * every layer height. Vanilla refuses an offset on a block with a cached collision shape, so
-     * this also turns on dynamic bounds; {@link #shapeFor} applies the same offset to the shapes.
-     */
+    /** See {@link LayerSupport#applyOffset}. */
     public static AbstractBlock.Settings applyLayerOffset(AbstractBlock.Settings settings) {
-        settings.offsetter = (state, world, pos) -> layerOffset(state);
-        return settings.dynamicBounds();
-    }
-
-    private static Vec3d layerOffset(BlockState state) {
-        if (!state.contains(Properties.LAYERS)) {
-            return Vec3d.ZERO;
-        }
-        int layers = state.get(Properties.LAYERS);
-        return layers >= 8 ? Vec3d.ZERO : new Vec3d(0, (layers - 8) / 8.0, 0);
+        return LayerSupport.applyOffset(settings);
     }
 
     /**
-     * Sets {@code layers} from the block below: the height of a layer block, 4 on a bottom slab,
-     * else 8. Unlike layer-sensitive plants, cuboids don't sink two layers into snow or soft
-     * layers: a solid object like a cabbage would be half buried.
+     * Sets {@code layers} from the block below (see {@link LayerSupport#layersFromBelow}). Like
+     * layer-sensitive plants, cuboids sink two layers into snow and soft layers.
      */
     protected BlockState withLayersFromBelow(BlockState state, ItemPlacementContext ctx) {
         if (LAYERS == null) {
             return state;
         }
-        BlockState below = ctx.getWorld().getBlockState(ctx.getBlockPos().down());
-        int layers = 8;
-        if (below.contains(Properties.LAYERS)) {
-            layers = below.get(Properties.LAYERS);
-        } else if (below.getBlock() instanceof SlabBlock && below.get(Properties.SLAB_TYPE) == SlabType.BOTTOM) {
-            layers = 4;
-        }
-        return state.with(LAYERS, Math.max(1, Math.min(8, layers)));
+        return state.with(LAYERS, LayerSupport.layersFromBelow(ctx.getWorld(), ctx.getBlockPos(), true));
     }
 
     @Override
@@ -177,13 +153,7 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
 
     protected VoxelShape shapeFor(BlockState state) {
         VoxelShape shape = shapesByState.get(stateIndex(state)).get(shapeFacing(state));
-        if (LAYERS != null) {
-            double dy = layerOffset(state).y;
-            if (dy != 0) {
-                shape = shape.offset(0, dy, 0);
-            }
-        }
-        return shape;
+        return LAYERS != null ? LayerSupport.offsetShape(shape, state) : shape;
     }
 
     @Override

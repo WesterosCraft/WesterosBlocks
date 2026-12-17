@@ -28,6 +28,8 @@ public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
     public static final int MAX_FLOWERS = 4;
     public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public static final IntProperty FLOWER_AMOUNT = Properties.FLOWER_AMOUNT;
+    /** Set with {@code options.layerSensitive}: lets it lie on layer blocks. See {@link LayerSupport}. */
+    public IntProperty LAYERS;
 
     // Same outline as vanilla pink petals: one easy-to-click 3 px slab for every amount.
     private static final VoxelShape SHAPE = Block.createCuboidShape(0.0, 0.0, 0.0, 16.0, 3.0, 16.0);
@@ -44,7 +46,14 @@ public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
                     ? definition.makeSettings()
                     : AbstractBlock.Settings.create();
             // Like vanilla pink petals: walk through it, pistons break it.
-            return new WCFlowerbedBlock(settings.noCollision().pistonBehavior(PistonBehavior.DESTROY), definition);
+            AbstractBlock.Settings finalSettings = settings.noCollision().pistonBehavior(PistonBehavior.DESTROY);
+            boolean layerSensitive = definition != null && definition.isLayerSensitive();
+            if (layerSensitive) {
+                LayerSupport.applyOffset(finalSettings);
+            }
+            return StagedProperties.builder()
+                    .addIf(layerSensitive, Properties.LAYERS)
+                    .construct(() -> new WCFlowerbedBlock(finalSettings, definition));
         }
     }
 
@@ -56,9 +65,13 @@ public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
     public WCFlowerbedBlock(AbstractBlock.Settings settings, BlockDefinition def) {
         super(settings);
         this.def = def;
-        this.setDefaultState(this.stateManager.getDefaultState()
+        BlockState defbs = this.stateManager.getDefaultState()
             .with(FACING, Direction.NORTH)
-            .with(FLOWER_AMOUNT, 1));
+            .with(FLOWER_AMOUNT, 1);
+        if (LAYERS != null) {
+            defbs = defbs.with(LAYERS, 8);
+        }
+        this.setDefaultState(defbs);
     }
 
     public BlockState rotate(BlockState state, BlockRotation rotation) {
@@ -77,7 +90,7 @@ public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
     }
 
     public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return SHAPE;
+        return LAYERS != null ? LayerSupport.offsetShape(SHAPE, state) : SHAPE;
     }
 
     public BlockState getPlacementState(ItemPlacementContext ctx) {
@@ -85,17 +98,25 @@ public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
         if (existingState.isOf(this)) {
             return existingState.with(FLOWER_AMOUNT, Math.min(MAX_FLOWERS, existingState.get(FLOWER_AMOUNT) + 1));
         }
-        return this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
+        BlockState state = this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
+        if (LAYERS != null) {
+            // Leaves lie on top of snow and soft layers rather than sinking into them.
+            state = state.with(LAYERS, LayerSupport.layersFromBelow(ctx.getWorld(), ctx.getBlockPos(), false));
+        }
+        return state;
     }
 
     @Override
     protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
-        return floor.isSideSolid(world, pos, Direction.UP, SideShapeType.CENTER) || super.canPlantOnTop(floor, world, pos);
+        return floor.isSideSolid(world, pos, Direction.UP, SideShapeType.CENTER)
+            || (LAYERS != null && (floor.contains(Properties.LAYERS) || floor.getBlock() instanceof SlabBlock))
+            || super.canPlantOnTop(floor, world, pos);
     }
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(FACING, FLOWER_AMOUNT);
+        LAYERS = StagedProperties.appendTo(builder).has(Properties.LAYERS) ? Properties.LAYERS : null;
     }
 
     public BlockDefinition getDefinition() {
