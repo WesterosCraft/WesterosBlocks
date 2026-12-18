@@ -79,7 +79,7 @@ and warning in its report to Jacob. See that folder's `AGENTS.md`.
 
 `data/BlockCompatibilityValidator.java` enforces this at startup against
 `src/main/resources/definitions/known_blocks.json`, the baseline from the last
-release (now 2.7.7, `b8a50373`). It lists every block with all property values,
+release (now 2.8.0+mc1.21.1, refreshed in its release commit). It lists every block with all property values,
 its default state and whether it has an item, plus every item, block entity and
 entity id (`data/WorldIdManifest.java`). The game refuses to start if any of them
 is gone, a property or value is removed or renamed, a default changes, or an
