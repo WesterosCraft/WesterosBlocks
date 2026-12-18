@@ -208,9 +208,10 @@ public class BlockDefinition {
     private transient boolean didInit = false;
 
     /**
-     * State property for blocks with multiple states
+     * State IDs, in order, for blocks with more than one state; null otherwise.
+     * The first ID is the default state.
      */
-    private transient StateProperty stateProperty = null;
+    private transient List<String> stateIds = null;
 
     public void doInit() {
         if (didInit) return;
@@ -221,7 +222,7 @@ public class BlockDefinition {
 
         normalizeBaseTextures();
         processStates();
-        createStateProperty();
+        collectStateIds();
 
         didInit = true;
     }
@@ -328,53 +329,16 @@ public class BlockDefinition {
     }
 
     /**
-     * Creates StateProperty for blocks with multiple states.
+     * Records the state IDs for blocks with more than one state.
      */
-    private void createStateProperty() {
+    private void collectStateIds() {
         if (states != null && states.size() > 1) {
-            List<String> stateIds = new ArrayList<>();
+            List<String> ids = new ArrayList<>();
             for (StateVariant state : states) {
-                stateIds.add(state.getStateID());
+                ids.add(state.getStateID());
             }
-            stateProperty = new StateProperty(stateIds);
+            stateIds = List.copyOf(ids);
         }
-    }
-
-    /**
-     * Property for multi-state blocks.
-     * Similar to Minecraft's EnumProperty but for custom state IDs.
-     */
-    public static class StateProperty {
-        private final List<String> values;
-        private final Map<String, String> valueMap;
-        private final String defaultValue;
-
-        public StateProperty(List<String> stateIDs) {
-            this.values = List.copyOf(stateIDs); // Immutable copy
-            Map<String, String> map = new HashMap<>();
-            for (String id : stateIDs) {
-                map.put(id, id);
-            }
-            this.valueMap = Map.copyOf(map); // Immutable copy
-            this.defaultValue = stateIDs.get(0);
-        }
-
-        public List<String> getValues() {
-            return values;
-        }
-
-        public String getDefaultValue() {
-            return defaultValue;
-        }
-    }
-
-    /**
-     * Returns the state property for multi-state blocks.
-     *
-     * @return StateProperty if block has multiple states, null otherwise
-     */
-    public StateProperty getStateProperty() {
-        return stateProperty;
     }
 
     /**
@@ -384,11 +348,11 @@ public class BlockDefinition {
      * @return ModProperties.StateProperty if block has multiple states, null otherwise
      */
     public ModProperties.StateProperty buildStateProperty() {
-        if (stateProperty == null) {
+        if (stateIds == null) {
             return null;
         }
 
-        return new ModProperties.StateProperty(stateProperty.getValues());
+        return new ModProperties.StateProperty(stateIds);
     }
 
     public String getBlockName() {
@@ -461,10 +425,6 @@ public class BlockDefinition {
 
     public Integer getLightOpacity() {
         return lightOpacity;
-    }
-
-    public boolean hasLightOpacity() {
-        return lightOpacity != null;
     }
 
     public List<BoundingBox> getCollisionBoxes() {
@@ -730,10 +690,6 @@ public class BlockDefinition {
         }
         // Default to oak
         return "oak";
-    }
-
-    public boolean hasWoodType() {
-        return woodType != null && !woodType.isEmpty();
     }
 
     public boolean isNoClimb() {

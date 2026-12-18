@@ -39,7 +39,7 @@ final class BlockMaterialTables {
         map.put("lantern", BlockSoundGroup.LANTERN);
         map.put("nether_bricks", BlockSoundGroup.NETHER_BRICKS);
         map.put("netherite", BlockSoundGroup.NETHERITE);
-        return map;
+        return Map.copyOf(map);
     }
 
     /** Sound group for a definition's {@code soundGroup} name; STONE when missing or unknown. */
@@ -47,7 +47,7 @@ final class BlockMaterialTables {
         if (soundGroup == null || soundGroup.isEmpty()) {
             return BlockSoundGroup.STONE;
         }
-        return SOUND_GROUP_MAP.getOrDefault(soundGroup.toLowerCase(), BlockSoundGroup.STONE);
+        return SOUND_GROUP_MAP.getOrDefault(soundGroup.toLowerCase(Locale.ROOT), BlockSoundGroup.STONE);
     }
 
     private static final Map<String, MapColor> SOUND_GROUP_TO_MAP_COLOR = createSoundGroupMapColorMap();
@@ -73,7 +73,7 @@ final class BlockMaterialTables {
         map.put("wool", MapColor.WHITE_GRAY);
         map.put("glass", MapColor.CLEAR);
         map.put("slime", MapColor.PALE_GREEN);
-        return map;
+        return Map.copyOf(map);
     }
 
     /**
@@ -150,7 +150,7 @@ final class BlockMaterialTables {
         m.put("DEEPSLATE_GRAY", MapColor.DEEPSLATE_GRAY);
         m.put("RAW_IRON_PINK", MapColor.RAW_IRON_PINK);
         m.put("LICHEN_GREEN", MapColor.LICHEN_GREEN);
-        return m;
+        return Map.copyOf(m);
     }
 
     /**
