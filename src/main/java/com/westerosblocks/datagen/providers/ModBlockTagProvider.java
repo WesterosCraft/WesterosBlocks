@@ -5,6 +5,7 @@ import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 import com.westerosblocks.data.BlockTagDefinition;
 import com.westerosblocks.data.BlockTagEntry;
+import com.westerosblocks.data.HarvestLevel;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.block.Block;
@@ -86,6 +87,10 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
                 }
             }
 
+            // harvestLevel names the tool that mines the block quickly. Only the tool is used:
+            // the level is ignored, so any tier of that tool works at its normal speed.
+            addMiningTags(definition, block, type);
+
             // Blocks that opt in via the hasClimb option (e.g. steep ladders, which are
             // cuboid-nsew rather than the "ladder" type) join the climbable tag.
             if (definition.hasClimb()) {
@@ -103,5 +108,48 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
                 }
             }
         }
+    }
+
+    /**
+     * Adds the block (and its companion, if any) to the mining tag for each tool in its
+     * {@code harvestLevel}. Tools with no 1.21.1 block tag (such as shears) are skipped.
+     */
+    private void addMiningTags(BlockDefinition definition, Block block, BlockType type) {
+        List<HarvestLevel> levels = definition.getHarvestLevel();
+        if (levels == null) {
+            return;
+        }
+        Block companion = null;
+        if (type != null) {
+            String companionName = type.companionName(definition.getBlockName());
+            if (companionName != null) {
+                companion = ModBlocks.getAutoRegisteredBlock(companionName);
+            }
+        }
+        for (HarvestLevel level : levels) {
+            TagKey<Block> tag = miningTag(level.getTool());
+            if (tag == null) {
+                continue;
+            }
+            getOrCreateTagBuilder(tag).add(block);
+            if (companion != null) {
+                getOrCreateTagBuilder(tag).add(companion);
+            }
+        }
+    }
+
+    /** The 1.21.1 block tag for a harvestLevel tool name, or null when there is none. */
+    private static TagKey<Block> miningTag(String tool) {
+        if (tool == null) {
+            return null;
+        }
+        return switch (tool) {
+            case "pickaxe" -> BlockTags.PICKAXE_MINEABLE;
+            case "axe" -> BlockTags.AXE_MINEABLE;
+            case "shovel" -> BlockTags.SHOVEL_MINEABLE;
+            case "hoe" -> BlockTags.HOE_MINEABLE;
+            case "sword" -> BlockTags.SWORD_EFFICIENT;
+            default -> null;
+        };
     }
 }

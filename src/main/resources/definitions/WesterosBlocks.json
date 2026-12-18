@@ -48228,7 +48228,6 @@
       "blockName": "6sided_birch",
       "blockType": "solid",
       "strength": 2,
-      "requiresTool": true,
       "soundGroup": "wood",
       "mapColor": "IRON_GRAY",
       "creativeTab": "westeros_logs_tab",
