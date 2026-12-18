@@ -34568,6 +34568,366 @@
       }
     },
     {
+      "blockName": "fallen_oak_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Oak Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/oak"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_dead_oak_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dead Oak Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/dead_oak"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_autumn_oak_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Autumn Oak Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/autumn_oak"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_birch_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Birch Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/birch"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_dead_birch_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dead Birch Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/dead_birch"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_autumn_birch_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Autumn Birch Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/autumn_birch"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_jungle_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Jungle Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/jungle"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_dead_jungle_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dead Jungle Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/dead_jungle"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_autumn_jungle_leaves",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Autumn Jungle Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/autumn_jungle"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_oak_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Oak Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/oak_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_dead_oak_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Dead Oak Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/dead_oak_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_autumn_oak_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Autumn Oak Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/autumn_oak_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_birch_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Birch Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/birch_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_dead_birch_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Dead Birch Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/dead_birch_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_autumn_birch_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Autumn Birch Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/autumn_birch_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_jungle_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Jungle Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/jungle_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_dead_jungle_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Dead Jungle Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/dead_jungle_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_autumn_jungle_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "DARK_GREEN",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Autumn Jungle Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/autumn_jungle_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_weirwood_leaves_scattered",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "TERRACOTTA_RED",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Weirwood Leaves (Scattered)",
+      "textures": [
+        "transparent",
+        "fallen_leaves/weirwood"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
+      "blockName": "fallen_weirwood_leaves_dense",
+      "blockType": "flowerbed",
+      "options": {
+        "layerSensitive": true
+      },
+      "strength": 0,
+      "soundGroup": "grass",
+      "mapColor": "TERRACOTTA_RED",
+      "creativeTab": "westeros_foliage_tab",
+      "label": "Fallen Dense Weirwood Leaves",
+      "textures": [
+        "transparent",
+        "fallen_leaves/weirwood_dense"
+      ],
+      "renderLayer": "cutout",
+      "nonOpaque": true
+    },
+    {
       "blockName": "glass_flagon",
       "blockType": "cuboid",
       "strength": 5,

@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/untinted/flat_flowerbed_1",
+  "textures": {
+    "flowerbed": "westerosblocks:block/fallen_leaves/autumn_jungle",
+    "particle": "westerosblocks:block/fallen_leaves/autumn_jungle"
+  }
+}
