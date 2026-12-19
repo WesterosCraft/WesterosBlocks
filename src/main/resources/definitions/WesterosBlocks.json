@@ -31273,6 +31273,32 @@
       }
     },
     {
+      "blockName": "dark_wattle_fence_3d",
+      "blockType": "cuboid-nsew",
+      "strength": 5,
+      "soundGroup": "wood",
+      "mapColor": "BLACK",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_wood_planks_tab",
+      "label": "Dark Wattle Fence (3D)",
+      "renderLayer": "cutout",
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.125,
+        "yMin": 0,
+        "yMax": 1,
+        "zMin": 0,
+        "zMax": 1
+      },
+      "isCustomModel": true,
+      "nonOpaque": true
+    },
+    {
       "blockName": "dark_wattle_fence_short",
       "blockType": "cuboid-nsew",
       "strength": 5,
@@ -31303,6 +31329,32 @@
         "zMin": 0,
         "zMax": 1
       }
+    },
+    {
+      "blockName": "dark_wattle_fence_3d_short",
+      "blockType": "cuboid-nsew",
+      "strength": 5,
+      "soundGroup": "wood",
+      "mapColor": "TERRACOTTA_GRAY",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_wood_planks_tab",
+      "label": "Dark Wattle Fence Short (3D)",
+      "renderLayer": "cutout",
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.125,
+        "yMin": 0,
+        "yMax": 0.55,
+        "zMin": 0,
+        "zMax": 1
+      },
+      "isCustomModel": true,
+      "nonOpaque": true
     },
     {
       "blockName": "dreadfort_skeleton_sconce_left",
@@ -32064,6 +32116,32 @@
       }
     },
     {
+      "blockName": "light_wattle_fence_3d",
+      "blockType": "cuboid-nsew",
+      "strength": 5,
+      "soundGroup": "wood",
+      "mapColor": "BROWN",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_wood_planks_tab",
+      "label": "Light Wattle Fence (3D)",
+      "renderLayer": "cutout",
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.125,
+        "yMin": 0,
+        "yMax": 1,
+        "zMin": 0,
+        "zMax": 1
+      },
+      "isCustomModel": true,
+      "nonOpaque": true
+    },
+    {
       "blockName": "light_wattle_fence_short",
       "blockType": "cuboid-nsew",
       "strength": 5,
@@ -32094,6 +32172,32 @@
         "zMin": 0,
         "zMax": 1
       }
+    },
+    {
+      "blockName": "light_wattle_fence_3d_short",
+      "blockType": "cuboid-nsew",
+      "strength": 5,
+      "soundGroup": "wood",
+      "mapColor": "BROWN",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_wood_planks_tab",
+      "label": "Light Wattle Fence Short (3D)",
+      "renderLayer": "cutout",
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.125,
+        "yMin": 0,
+        "yMax": 0.55,
+        "zMin": 0,
+        "zMax": 1
+      },
+      "isCustomModel": true,
+      "nonOpaque": true
     },
     {
       "blockName": "mances_camp_mances_tent_antlers",
@@ -32594,6 +32698,32 @@
       }
     },
     {
+      "blockName": "wattle_fence_3d",
+      "blockType": "cuboid-nsew",
+      "strength": 5,
+      "soundGroup": "wood",
+      "mapColor": "TERRACOTTA_BROWN",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_wood_planks_tab",
+      "label": "Wattle Fence (3D)",
+      "renderLayer": "cutout",
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.125,
+        "yMin": 0,
+        "yMax": 1,
+        "zMin": 0,
+        "zMax": 1
+      },
+      "isCustomModel": true,
+      "nonOpaque": true
+    },
+    {
       "blockName": "wattle_fence_short",
       "blockType": "cuboid-nsew",
       "strength": 5,
@@ -32638,6 +32768,32 @@
         "zMin": 0,
         "zMax": 1
       }
+    },
+    {
+      "blockName": "wattle_fence_3d_short",
+      "blockType": "cuboid-nsew",
+      "strength": 5,
+      "soundGroup": "wood",
+      "mapColor": "TERRACOTTA_BROWN",
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 3
+        }
+      ],
+      "creativeTab": "westeros_wood_planks_tab",
+      "label": "Wattle Fence Short (3D)",
+      "renderLayer": "cutout",
+      "boundingBox": {
+        "xMin": 0,
+        "xMax": 0.125,
+        "yMin": 0,
+        "yMax": 0.55,
+        "zMin": 0,
+        "zMax": 1
+      },
+      "isCustomModel": true,
+      "nonOpaque": true
     },
     {
       "blockName": "icicles",

@@ -1,0 +1,298 @@
+{
+  "format_version": "1.21.11",
+  "credit": "Made with Blockbench by Thamus_Knoward",
+  "textures": {
+    "0": "westerosblocks:block/wattle_fence_3d/posts",
+    "1": "westerosblocks:block/wattle_fence_3d/weave",
+    "particle": "westerosblocks:block/wattle_fence_3d/posts"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        15.25
+      ],
+      "to": [
+        1.5,
+        8.1,
+        16.75
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.5,
+            0,
+            2,
+            8
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            6.5,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0,
+            6,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            0,
+            10,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0,
+            4,
+            1.5
+          ],
+          "texture": "#0",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2,
+            4,
+            3.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        7.25
+      ],
+      "to": [
+        1.5,
+        8.5,
+        8.75
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.5,
+            0,
+            2,
+            8
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            6.5,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0,
+            6,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            0,
+            10,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0,
+            4,
+            1.5
+          ],
+          "texture": "#0",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2,
+            4,
+            3.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        -0.01,
+        0,
+        -0.7899999999999991
+      ],
+      "to": [
+        1.54,
+        8.1,
+        0.7599999999999998
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.5,
+            8,
+            2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [
+            6.5,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            9.5,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0,
+            4,
+            1.5
+          ],
+          "texture": "#0",
+          "rotation": 270
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2,
+            4,
+            3.5
+          ],
+          "texture": "#0",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        0.75,
+        0,
+        0
+      ],
+      "to": [
+        0.75,
+        8,
+        16
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          1,
+          4,
+          12
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "groups": [
+    0,
+    1,
+    2,
+    {
+      "name": "group",
+      "origin": [
+        4,
+        8,
+        1
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": [
+        3
+      ]
+    }
+  ]
+}
