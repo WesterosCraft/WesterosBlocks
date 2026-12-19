@@ -90,6 +90,16 @@ Jacob's okay and a migration.
 - A property added to an existing block on purpose (Jacob's okay) goes in
   `definitions/known_blocks_changes.json` with the value placed blocks load as,
   which must equal the new default. Clear the list when the baseline is refreshed.
+- A change to existing blocks' states (Jacob's okay) needs rules in
+  `data/BlockStateRules.java`. The BlockStateConverter mod (a required dependency,
+  built from `Modding/BlockStateConverter`) applies them when the game reads saved
+  blocks. The startup check accepts a changed block only when `verify` proves that
+  every old state of it converts to a valid new state. Rules are append only: old
+  worlds and schematics need them forever. `gradlew runGametest` loads every old
+  state of every baseline block and every registered state in a real server; add
+  `-DmapStates=<file>` to load a list of every state saved on a map
+  (`Modding/_work/tests/block-state-migration/`). Chunks convert when they are
+  loaded and are then saved in the new form.
 - `runDatagen` writes the same manifest to
   `src/main/generated/reports/westerosblocks/known_blocks.json` (one line per
   block, not in the jar). Its diff shows every state change in a PR.

@@ -1,24 +1,24 @@
 {
   "variants": {
-    "facing=east,state=cut1": {
+    "axis=x,state=cut1": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut1_v1"
     },
-    "facing=east,state=cut2": {
+    "axis=x,state=cut2": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut2_v1"
     },
-    "facing=east,state=cut3": {
+    "axis=x,state=cut3": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut3_v1"
     },
-    "facing=east,state=cut4": {
+    "axis=x,state=cut4": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut4_v1"
     },
-    "facing=east,state=cut5": {
+    "axis=x,state=cut5": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut5_v1"
     },
-    "facing=east,state=cut6": {
+    "axis=x,state=cut6": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut6_v1"
     },
-    "facing=east,state=random": [
+    "axis=x,state=random": [
       {
         "model": "westerosblocks:block/city_profession_fishmongerer/random_v1"
       },
@@ -38,31 +38,31 @@
         "model": "westerosblocks:block/city_profession_fishmongerer/random_v6"
       }
     ],
-    "facing=north,state=cut1": {
+    "axis=z,state=cut1": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut1_v1",
       "y": 90
     },
-    "facing=north,state=cut2": {
+    "axis=z,state=cut2": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut2_v1",
       "y": 90
     },
-    "facing=north,state=cut3": {
+    "axis=z,state=cut3": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut3_v1",
       "y": 90
     },
-    "facing=north,state=cut4": {
+    "axis=z,state=cut4": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut4_v1",
       "y": 90
     },
-    "facing=north,state=cut5": {
+    "axis=z,state=cut5": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut5_v1",
       "y": 90
     },
-    "facing=north,state=cut6": {
+    "axis=z,state=cut6": {
       "model": "westerosblocks:block/city_profession_fishmongerer/cut6_v1",
       "y": 90
     },
-    "facing=north,state=random": [
+    "axis=z,state=random": [
       {
         "model": "westerosblocks:block/city_profession_fishmongerer/random_v1",
         "y": 90

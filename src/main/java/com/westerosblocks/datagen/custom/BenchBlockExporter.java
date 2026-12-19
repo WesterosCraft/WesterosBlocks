@@ -8,6 +8,7 @@ import com.westerosblocks.datagen.ModTextureKey;
 import net.minecraft.block.Block;
 import net.minecraft.data.client.BlockStateModelGenerator;
 import net.minecraft.data.client.BlockStateVariant;
+import net.minecraft.data.client.BlockStateSupplier;
 import net.minecraft.data.client.BlockStateVariantMap;
 import net.minecraft.data.client.TextureKey;
 import net.minecraft.data.client.TextureMap;
@@ -46,33 +47,22 @@ public class BenchBlockExporter extends BaseBlockExporter {
         Identifier middleLeft = ModModels.BENCH_MIDDLE_LEFT.upload(createNestedModelId(block, "middle_left"), textureMap, generator.modelCollector);
         Identifier middleRight = ModModels.BENCH_MIDDLE_RIGHT.upload(createNestedModelId(block, "middle_right"), textureMap, generator.modelCollector);
 
-        // The model file is chosen jointly by CONNECTION × OFFSET.
-        BlockStateVariantMap.DoubleProperty<WCBenchBlock.ConnectionType, WCBenchBlock.OffsetType> modelMap =
-            BlockStateVariantMap.create(WCBenchBlock.CONNECTION, WCBenchBlock.OFFSET);
-        modelMap.register(WCBenchBlock.ConnectionType.SINGLE, WCBenchBlock.OffsetType.MIDDLE, BlockStateVariant.create().put(VariantSettings.MODEL, singleMiddle));
-        modelMap.register(WCBenchBlock.ConnectionType.SINGLE, WCBenchBlock.OffsetType.LEFT, BlockStateVariant.create().put(VariantSettings.MODEL, singleLeft));
-        modelMap.register(WCBenchBlock.ConnectionType.SINGLE, WCBenchBlock.OffsetType.RIGHT, BlockStateVariant.create().put(VariantSettings.MODEL, singleRight));
-        modelMap.register(WCBenchBlock.ConnectionType.LEFT, WCBenchBlock.OffsetType.MIDDLE, BlockStateVariant.create().put(VariantSettings.MODEL, leftMiddle));
-        modelMap.register(WCBenchBlock.ConnectionType.LEFT, WCBenchBlock.OffsetType.LEFT, BlockStateVariant.create().put(VariantSettings.MODEL, leftLeft));
-        modelMap.register(WCBenchBlock.ConnectionType.LEFT, WCBenchBlock.OffsetType.RIGHT, BlockStateVariant.create().put(VariantSettings.MODEL, leftRight));
-        modelMap.register(WCBenchBlock.ConnectionType.RIGHT, WCBenchBlock.OffsetType.MIDDLE, BlockStateVariant.create().put(VariantSettings.MODEL, rightMiddle));
-        modelMap.register(WCBenchBlock.ConnectionType.RIGHT, WCBenchBlock.OffsetType.LEFT, BlockStateVariant.create().put(VariantSettings.MODEL, rightLeft));
-        modelMap.register(WCBenchBlock.ConnectionType.RIGHT, WCBenchBlock.OffsetType.RIGHT, BlockStateVariant.create().put(VariantSettings.MODEL, rightRight));
-        modelMap.register(WCBenchBlock.ConnectionType.MIDDLE, WCBenchBlock.OffsetType.MIDDLE, BlockStateVariant.create().put(VariantSettings.MODEL, middleMiddle));
-        modelMap.register(WCBenchBlock.ConnectionType.MIDDLE, WCBenchBlock.OffsetType.LEFT, BlockStateVariant.create().put(VariantSettings.MODEL, middleLeft));
-        modelMap.register(WCBenchBlock.ConnectionType.MIDDLE, WCBenchBlock.OffsetType.RIGHT, BlockStateVariant.create().put(VariantSettings.MODEL, middleRight));
-
-        // The Y rotation is chosen by FACING alone.
-        BlockStateVariantMap.SingleProperty<Direction> facingMap = BlockStateVariantMap.create(WCBenchBlock.FACING);
-        for (Direction facing : Direction.Type.HORIZONTAL) {
-            facingMap.register(facing, BlockStateVariant.create()
-                    .put(VariantSettings.Y, toYRotation(getFacingSouthDefaultRotation(facing))));
-        }
-
-        // Chaining the two coordinate maps produces the CONNECTION × OFFSET × FACING product,
-        // merging the MODEL and Y settings into each variant.
-        generator.blockStateCollector.accept(
-                VariantsBlockStateSupplier.create(block).coordinate(modelMap).coordinate(facingMap));
+        generator.blockStateCollector.accept(new BlockStateSupplier() {
+            @Override public Block getBlock() { return block; }
+            @Override public com.google.gson.JsonElement get() {
+                com.google.gson.JsonObject variants = new com.google.gson.JsonObject();
+                for (net.minecraft.block.BlockState s : block.getStateManager().getStates()) {
+                    Direction f = s.get(WCBenchBlock.FACING);
+                    WCBenchBlock.ConnectionType c = WCBenchBlock.connectionOf(f, s.get(WCBenchBlock.N), s.get(WCBenchBlock.E), s.get(WCBenchBlock.S), s.get(WCBenchBlock.W));
+                    String key = "east=" + s.get(WCBenchBlock.E) + ",facing=" + f.asString() + ",north=" + s.get(WCBenchBlock.N) + ",offset=" + s.get(WCBenchBlock.OFFSET).asString() + ",south=" + s.get(WCBenchBlock.S) + ",west=" + s.get(WCBenchBlock.W);
+                    variants.add(key, BlockStateVariant.create().put(VariantSettings.MODEL, createNestedModelId(block, c.asString() + "_" + s.get(WCBenchBlock.OFFSET).asString()))
+                            .put(VariantSettings.Y, toYRotation(getFacingSouthDefaultRotation(f))).get());
+                }
+                com.google.gson.JsonObject json = new com.google.gson.JsonObject();
+                json.add("variants", variants);
+                return json;
+            }
+        });
 
         // Register item model using the default (single, middle offset) variant.
         registerParentedItemModel(generator, block, singleMiddle);

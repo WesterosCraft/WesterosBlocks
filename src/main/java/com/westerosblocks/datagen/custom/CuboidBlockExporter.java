@@ -149,12 +149,18 @@ public class CuboidBlockExporter extends BaseBlockExporter {
      * - Per-state rotYOffset
      * - X-axis rotation (for UP/DOWN directions)
      */
+    protected static BlockStateSupplier generateFacingBlockState(Block block, Map<String, List<TextureSetVariants.Choice>> stateModelMap,
+            List<StateVariant> states, boolean hasMultipleStates, FacingRotationProvider rotationProvider) {
+        return generateFacingBlockState(block, stateModelMap, states, hasMultipleStates, rotationProvider, "facing");
+    }
+
     protected static BlockStateSupplier generateFacingBlockState(
             Block block,
             Map<String, List<TextureSetVariants.Choice>> stateModelMap,
             List<StateVariant> states,
             boolean hasMultipleStates,
-            FacingRotationProvider rotationProvider) {
+            FacingRotationProvider rotationProvider,
+            String facingKey) {
         return new BlockStateSupplier() {
             @Override
             public Block getBlock() {
@@ -175,8 +181,8 @@ public class CuboidBlockExporter extends BaseBlockExporter {
 
                     for (FacingRotation fr : rotationProvider.getRotations(state)) {
                         String key = hasMultipleStates
-                                ? "facing=" + fr.facingValue() + ",state=" + stateId
-                                : "facing=" + fr.facingValue();
+                                ? facingKey + "=" + fr.facingValue() + ",state=" + stateId
+                                : facingKey + "=" + fr.facingValue();
                         TextureSetVariants.Transform transform =
                                 TextureSetVariants.Transform.of(fr.xRot(), fr.yRot()).plusY(rotYOffset);
                         variants.add(key, BlockStateVariant.toJson(TextureSetVariants.variants(choices, transform)));

@@ -30,7 +30,8 @@ import net.minecraft.util.BlockRotation;
 public class WCChairBlock extends Block implements WCBlockDef {
     protected BlockDefinition def;
 
-    public static final IntProperty ROTATION = IntProperty.of("rotation", 0, 7);
+    public static final IntProperty ROTATION = net.minecraft.state.property.Properties.ROTATION;
+    public static final net.minecraft.state.property.BooleanProperty WATERLOGGED = net.minecraft.state.property.Properties.WATERLOGGED;
     private static final VoxelShape CHAIR_SHAPE = Block.createCuboidShape(2, 0, 2, 14, 18, 14);
 
     private final Map<BlockState, VoxelShape> shapeByIndex;
@@ -39,7 +40,7 @@ public class WCChairBlock extends Block implements WCBlockDef {
         super(settings);
         this.def = def;
 
-        setDefaultState(getDefaultState().with(ROTATION, 0));
+        setDefaultState(getDefaultState().with(ROTATION, 0).with(WATERLOGGED, false));
 
         this.shapeByIndex = this.makeShapes();
     }
@@ -59,11 +60,11 @@ public class WCChairBlock extends Block implements WCBlockDef {
     private Map<BlockState, VoxelShape> makeShapes() {
         ImmutableMap.Builder<BlockState, VoxelShape> builder = ImmutableMap.builder();
 
-        for (int rotation = 0; rotation < 8; rotation++) {
+        for (boolean w : new boolean[]{false, true}) for (int rotation = 0; rotation < 16; rotation++) {
             VoxelShape shape = CHAIR_SHAPE;
 
             BlockState state = this.getDefaultState()
-                    .with(ROTATION, rotation);
+                    .with(ROTATION, rotation).with(WATERLOGGED, w);
 
             builder.put(state, shape);
         }
@@ -90,14 +91,14 @@ public class WCChairBlock extends Block implements WCBlockDef {
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(ROTATION);
+        builder.add(ROTATION, WATERLOGGED);
     }
 
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {
         int rotation = MathHelper.floor((double) (ctx.getPlayerYaw() * 8.0F / 360.0F) + 0.5D) & 7;
 
-        return this.getDefaultState().with(ROTATION, rotation);
+        return this.getDefaultState().with(ROTATION, rotation * 2);
     }
 
     @Override
@@ -116,11 +117,11 @@ public class WCChairBlock extends Block implements WCBlockDef {
 
     @Override
     public BlockState rotate(BlockState state, BlockRotation rotation) {
-        return state.with(ROTATION, rotation.rotate(state.get(ROTATION), 8));
+        return state.with(ROTATION, rotation.rotate(state.get(ROTATION), 16));
     }
 
     @Override
     public BlockState mirror(BlockState state, BlockMirror mirror) {
-        return state.with(ROTATION, mirror.mirror(state.get(ROTATION), 8));
+        return state.with(ROTATION, mirror.mirror(state.get(ROTATION), 16));
     }
 }

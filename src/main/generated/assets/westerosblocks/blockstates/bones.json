@@ -1,15 +1,15 @@
 {
   "variants": {
-    "facing=east,state=bones1": {
+    "axis=x,state=bones1": {
       "model": "westerosblocks:block/bones/bones1_v1"
     },
-    "facing=east,state=bones2": {
+    "axis=x,state=bones2": {
       "model": "westerosblocks:block/bones/bones2_v1"
     },
-    "facing=east,state=bones3": {
+    "axis=x,state=bones3": {
       "model": "westerosblocks:block/bones/bones3_v1"
     },
-    "facing=east,state=random": [
+    "axis=x,state=random": [
       {
         "model": "westerosblocks:block/bones/random_v1"
       },
@@ -20,19 +20,19 @@
         "model": "westerosblocks:block/bones/random_v3"
       }
     ],
-    "facing=north,state=bones1": {
+    "axis=z,state=bones1": {
       "model": "westerosblocks:block/bones/bones1_v1",
       "y": 90
     },
-    "facing=north,state=bones2": {
+    "axis=z,state=bones2": {
       "model": "westerosblocks:block/bones/bones2_v1",
       "y": 90
     },
-    "facing=north,state=bones3": {
+    "axis=z,state=bones3": {
       "model": "westerosblocks:block/bones/bones3_v1",
       "y": 90
     },
-    "facing=north,state=random": [
+    "axis=z,state=random": [
       {
         "model": "westerosblocks:block/bones/random_v1",
         "y": 90

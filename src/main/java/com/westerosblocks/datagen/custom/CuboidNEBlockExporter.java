@@ -17,8 +17,8 @@ import java.util.Map;
 public class CuboidNEBlockExporter extends CuboidBlockExporter {
 
     private static final FacingRotation[] NE_ROTATIONS = {
-        new FacingRotation("east", 0),
-        new FacingRotation("north", 90)
+        new FacingRotation("x", 0),
+        new FacingRotation("z", 90)
     };
 
     public static void registerCustomCuboidNEBlock(BlockStateModelGenerator generator, Block block, BlockDefinition definition) {
@@ -41,7 +41,7 @@ public class CuboidNEBlockExporter extends CuboidBlockExporter {
         }
 
         generator.blockStateCollector.accept(
-                generateFacingBlockState(block, stateModelMap, states, hasMultipleStates, s -> NE_ROTATIONS));
+                generateFacingBlockState(block, stateModelMap, states, hasMultipleStates, s -> NE_ROTATIONS, "axis"));
 
         Identifier firstModel = stateModelMap.values().iterator().next().get(0).model();
         registerParentedItemModel(generator, block, firstModel);

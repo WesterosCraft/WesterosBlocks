@@ -2,6 +2,7 @@ package com.westerosblocks.data;
 
 import com.google.gson.Gson;
 import com.westerosblocks.WesterosBlocks;
+import westeroscraft.blockstateconverter.BlockStateConverter;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -70,7 +71,11 @@ public final class BlockCompatibilityValidator {
         }
         ReviewedChanges reviewed = loadReviewedChanges();
 
-        List<String> errors = compare(baseline, current, reviewed);
+        // Blocks with conversion rules are allowed to change: the converter proves every old state
+        // converts to a valid current one and no current state is mistaken for an old one.
+        BlockStateConverter converter = BlockStateRules.CONVERTER;
+        List<String> errors = compare(baseline, current, reviewed, converter);
+        errors.addAll(converter.verify(schema(baseline), schema(current)));
 
         if (errors.isEmpty()) {
             WesterosBlocks.LOGGER.info("World compatibility check passed: {} baseline blocks, {} items, {} block "
@@ -89,7 +94,21 @@ public final class BlockCompatibilityValidator {
         throw failure;
     }
 
-    static List<String> compare(WorldIdManifest baseline, WorldIdManifest current, ReviewedChanges reviewed) {
+    private static BlockStateConverter.Schema schema(WorldIdManifest manifest) {
+        return new BlockStateConverter.Schema() {
+            @Override public Set<String> blocks() {
+                Set<String> names = new java.util.LinkedHashSet<>();
+                for (String b : manifest.blocks.keySet()) names.add(WesterosBlocks.MOD_ID + ":" + b);
+                return names;
+            }
+            @Override public Map<String, List<String>> properties(String block) {
+                WorldIdManifest.BlockEntry e = manifest.blocks.get(block.substring(block.indexOf(':') + 1));
+                return e == null || !block.startsWith(WesterosBlocks.MOD_ID + ":") ? null : e.properties;
+            }
+        };
+    }
+
+    static List<String> compare(WorldIdManifest baseline, WorldIdManifest current, ReviewedChanges reviewed, BlockStateConverter converter) {
         List<String> errors = new ArrayList<>();
         Set<AddedProperty> usedReviews = new HashSet<>();
 
@@ -104,6 +123,7 @@ public final class BlockCompatibilityValidator {
             if (old.item && !now.item) {
                 errors.add("block '" + name + "' lost its block item");
             }
+            if (converter.handles(WesterosBlocks.MOD_ID + ":" + name)) continue; // checked by converter.verify
             for (Map.Entry<String, List<String>> prop : old.properties.entrySet()) {
                 List<String> nowValues = now.properties.get(prop.getKey());
                 if (nowValues == null) {

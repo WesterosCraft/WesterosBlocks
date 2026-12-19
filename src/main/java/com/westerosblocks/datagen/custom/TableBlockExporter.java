@@ -38,42 +38,22 @@ public class TableBlockExporter extends BaseBlockExporter {
         Identifier rightModelId = ModModels.TABLE_RIGHT.upload(createNestedModelId(block, "right"), textureMap, generator.modelCollector);
         Identifier middleModelId = ModModels.TABLE_MIDDLE.upload(createNestedModelId(block, "middle"), textureMap, generator.modelCollector);
 
-        // Create blockstate variant map (FACING first, then CONNECTION)
-        BlockStateVariantMap.DoubleProperty<Direction, WCTableBlock.ConnectionType> variantMap =
-            BlockStateVariantMap.create(WCTableBlock.FACING, WCTableBlock.CONNECTION);
-
-        // Register all combinations of facing and connection
-        for (Direction facing : Direction.Type.HORIZONTAL) {
-            VariantSettings.Rotation rotation = toYRotation(getFacingSouthDefaultRotation(facing));
-
-            // SINGLE connection
-            variantMap.register(facing, WCTableBlock.ConnectionType.SINGLE,
-                    BlockStateVariant.create()
-                            .put(VariantSettings.MODEL, singleModelId)
-                            .put(VariantSettings.Y, rotation));
-
-            // LEFT connection
-            variantMap.register(facing, WCTableBlock.ConnectionType.LEFT,
-                    BlockStateVariant.create()
-                            .put(VariantSettings.MODEL, leftModelId)
-                            .put(VariantSettings.Y, rotation));
-
-            // RIGHT connection
-            variantMap.register(facing, WCTableBlock.ConnectionType.RIGHT,
-                    BlockStateVariant.create()
-                            .put(VariantSettings.MODEL, rightModelId)
-                            .put(VariantSettings.Y, rotation));
-
-            // MIDDLE connection
-            variantMap.register(facing, WCTableBlock.ConnectionType.MIDDLE,
-                    BlockStateVariant.create()
-                            .put(VariantSettings.MODEL, middleModelId)
-                            .put(VariantSettings.Y, rotation));
-        }
-
-        // Register the blockstate with all variants
-        generator.blockStateCollector.accept(
-                VariantsBlockStateSupplier.create(block).coordinate(variantMap));
+        generator.blockStateCollector.accept(new BlockStateSupplier() {
+            @Override public Block getBlock() { return block; }
+            @Override public com.google.gson.JsonElement get() {
+                com.google.gson.JsonObject variants = new com.google.gson.JsonObject();
+                for (net.minecraft.block.BlockState s : block.getStateManager().getStates()) {
+                    Direction f = s.get(WCTableBlock.FACING);
+                    WCTableBlock.ConnectionType c = WCTableBlock.connectionOf(f, s.get(WCTableBlock.N), s.get(WCTableBlock.E), s.get(WCTableBlock.S), s.get(WCTableBlock.W));
+                    String key = "east=" + s.get(WCTableBlock.E) + ",facing=" + f.asString() + ",north=" + s.get(WCTableBlock.N) + ",south=" + s.get(WCTableBlock.S) + ",west=" + s.get(WCTableBlock.W);
+                    variants.add(key, BlockStateVariant.create().put(VariantSettings.MODEL, switch (c) { case SINGLE -> singleModelId; case LEFT -> leftModelId; case RIGHT -> rightModelId; case MIDDLE -> middleModelId; })
+                            .put(VariantSettings.Y, toYRotation(getFacingSouthDefaultRotation(f))).get());
+                }
+                com.google.gson.JsonObject json = new com.google.gson.JsonObject();
+                json.add("variants", variants);
+                return json;
+            }
+        });
 
         // Register item model (uses single variant)
         registerParentedItemModel(generator, block, singleModelId);

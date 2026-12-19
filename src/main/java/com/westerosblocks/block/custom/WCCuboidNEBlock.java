@@ -18,7 +18,7 @@ import net.minecraft.world.WorldAccess;
 
 
 public class WCCuboidNEBlock extends WCCuboidBlock {
-    public static final DirectionProperty FACING = DirectionProperty.of("facing", Direction.EAST, Direction.NORTH);
+    public static final net.minecraft.state.property.EnumProperty<Direction.Axis> FACING = net.minecraft.state.property.Properties.HORIZONTAL_AXIS;
 
     public static class Factory extends BlockFactory {
         @Override
@@ -38,7 +38,7 @@ public class WCCuboidNEBlock extends WCCuboidBlock {
 
         BlockState defbs = this.getDefaultState()
             .with(WATERLOGGED, false)
-            .with(FACING, Direction.EAST);
+            .with(FACING, Direction.Axis.X);
 
         if (STATE != null) {
             defbs = defbs.with(STATE, STATE.defValue);
@@ -70,7 +70,7 @@ public class WCCuboidNEBlock extends WCCuboidBlock {
         }
 
         BlockState bs = this.getDefaultState()
-            .with(FACING, dir)
+            .with(FACING, dir.getAxis())
             .with(WATERLOGGED, fluidState.getFluid() == Fluids.WATER);
 
         if (STATE != null) {
@@ -99,9 +99,9 @@ public class WCCuboidNEBlock extends WCCuboidBlock {
         switch (rotation) {
             case COUNTERCLOCKWISE_90:
             case CLOCKWISE_90:
-                return state.get(FACING) == Direction.EAST
-                    ? state.with(FACING, Direction.NORTH)
-                    : state.with(FACING, Direction.EAST);
+                return state.get(FACING) == Direction.Axis.X
+                    ? state.with(FACING, Direction.Axis.Z)
+                    : state.with(FACING, Direction.Axis.X);
             default:
                 return state;
         }
@@ -113,6 +113,6 @@ public class WCCuboidNEBlock extends WCCuboidBlock {
      */
     @Override
     protected Direction shapeFacing(BlockState state) {
-        return state.get(FACING) == Direction.EAST ? Direction.EAST : Direction.SOUTH;
+        return state.get(FACING) == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
     }
 }

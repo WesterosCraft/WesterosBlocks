@@ -1,24 +1,24 @@
 {
   "variants": {
-    "facing=east,state=coins1": {
+    "axis=x,state=coins1": {
       "model": "westerosblocks:block/coins/coins1_v1"
     },
-    "facing=east,state=coins2": {
+    "axis=x,state=coins2": {
       "model": "westerosblocks:block/coins/coins2_v1"
     },
-    "facing=east,state=coins3": {
+    "axis=x,state=coins3": {
       "model": "westerosblocks:block/coins/coins3_v1"
     },
-    "facing=east,state=coins4": {
+    "axis=x,state=coins4": {
       "model": "westerosblocks:block/coins/coins4_v1"
     },
-    "facing=east,state=coins5": {
+    "axis=x,state=coins5": {
       "model": "westerosblocks:block/coins/coins5_v1"
     },
-    "facing=east,state=coins6": {
+    "axis=x,state=coins6": {
       "model": "westerosblocks:block/coins/coins6_v1"
     },
-    "facing=east,state=random": [
+    "axis=x,state=random": [
       {
         "model": "westerosblocks:block/coins/random_v1"
       },
@@ -38,31 +38,31 @@
         "model": "westerosblocks:block/coins/random_v6"
       }
     ],
-    "facing=north,state=coins1": {
+    "axis=z,state=coins1": {
       "model": "westerosblocks:block/coins/coins1_v1",
       "y": 90
     },
-    "facing=north,state=coins2": {
+    "axis=z,state=coins2": {
       "model": "westerosblocks:block/coins/coins2_v1",
       "y": 90
     },
-    "facing=north,state=coins3": {
+    "axis=z,state=coins3": {
       "model": "westerosblocks:block/coins/coins3_v1",
       "y": 90
     },
-    "facing=north,state=coins4": {
+    "axis=z,state=coins4": {
       "model": "westerosblocks:block/coins/coins4_v1",
       "y": 90
     },
-    "facing=north,state=coins5": {
+    "axis=z,state=coins5": {
       "model": "westerosblocks:block/coins/coins5_v1",
       "y": 90
     },
-    "facing=north,state=coins6": {
+    "axis=z,state=coins6": {
       "model": "westerosblocks:block/coins/coins6_v1",
       "y": 90
     },
-    "facing=north,state=random": [
+    "axis=z,state=random": [
       {
         "model": "westerosblocks:block/coins/random_v1",
         "y": 90

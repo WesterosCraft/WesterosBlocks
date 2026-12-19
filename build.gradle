@@ -10,8 +10,33 @@ base {
     archivesName = project.archives_base_name
 }
 
+// Game tests live in their own source set, so nothing from them ships in the jar.
+sourceSets {
+    gametest {
+        compileClasspath += main.compileClasspath
+        runtimeClasspath += main.runtimeClasspath
+    }
+}
+
 loom {
     accessWidenerPath = file("src/main/resources/westerosblocks.accesswidener")
+
+    mods {
+        westerosblocks { sourceSet sourceSets.main }
+        westerosblocks_gametest { sourceSet sourceSets.gametest }
+    }
+    runs {
+        // gradlew runGametest. Add -DmapStates=<file> to also load a list of every state saved on a map.
+        gametest {
+            server()
+            name "Game Test"
+            source sourceSets.gametest
+            vmArg "-Dfabric-api.gametest"
+            vmArg "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.get()}/gametest/report.xml"
+            vmArg "-DmapStates=${System.getProperty('mapStates', '')}"
+            runDir "build/gametest"
+        }
+    }
 }
 
 repositories {
@@ -52,6 +77,11 @@ dependencies {
 
     modImplementation "mod.azure.azurelib:azurelib-fabric-${minecraft_version}:${project.azurelib_version}"
     modImplementation "maven.modrinth:shield-api:${project.shield_api_version}"
+
+    // BlockStateConverter converts block states saved by older versions (see data/BlockStateRules).
+    // It has no published build yet: build it in the sibling folder first (gradlew build on Java 21).
+    modImplementation files("../BlockStateConverter/build/libs/blockstateconverter-${project.blockstateconverter_version}.jar")
+    gametestImplementation sourceSets.main.output
 }
 
 processResources {

@@ -23,7 +23,19 @@ public class WCTableBlock extends Block implements WCBlockDef {
     protected BlockDefinition def;
 
     public static final DirectionProperty FACING = HorizontalFacingBlock.FACING;
-    public static final EnumProperty<ConnectionType> CONNECTION = EnumProperty.of("connection", ConnectionType.class);
+    public static final net.minecraft.state.property.BooleanProperty N = net.minecraft.state.property.Properties.NORTH, E = net.minecraft.state.property.Properties.EAST, S = net.minecraft.state.property.Properties.SOUTH, W = net.minecraft.state.property.Properties.WEST;
+    private static BlockState join(BlockState s, ConnectionType c) {
+        Direction f = s.get(FACING), l = f.rotateYCounterclockwise(), r = f.rotateYClockwise();
+        boolean jl = c == ConnectionType.RIGHT || c == ConnectionType.MIDDLE, jr = c == ConnectionType.LEFT || c == ConnectionType.MIDDLE;
+        return s.with(N, false).with(E, false).with(S, false).with(W, false).with(prop(l), jl).with(prop(r), jr);
+    }
+    /** Which end of a row a state shows, for choosing its model. */
+    public static ConnectionType connectionOf(Direction f, boolean n, boolean e, boolean s, boolean w) {
+        boolean[] on = {s, w, n, e}; // by Direction.getHorizontal()
+        boolean l = on[f.rotateYCounterclockwise().getHorizontal()], r = on[f.rotateYClockwise().getHorizontal()];
+        return l && r ? ConnectionType.MIDDLE : l ? ConnectionType.RIGHT : r ? ConnectionType.LEFT : ConnectionType.SINGLE;
+    }
+    private static net.minecraft.state.property.BooleanProperty prop(Direction d) { return d == Direction.NORTH ? N : d == Direction.EAST ? E : d == Direction.SOUTH ? S : W; }
 
     private static final VoxelShape TABLE_SHAPE_NS = Block.createCuboidShape(0, 15, 0, 16, 16, 16);
     private static final VoxelShape TABLE_SHAPE_EW = Block.createCuboidShape(0, 15, 0, 16, 16, 16);
@@ -34,8 +46,7 @@ public class WCTableBlock extends Block implements WCBlockDef {
         super(settings);
         this.def = def;
         this.setDefaultState(this.getDefaultState()
-                .with(FACING, Direction.NORTH)
-                .with(CONNECTION, ConnectionType.SINGLE));
+                .with(FACING, Direction.NORTH).with(N, false).with(E, false).with(S, false).with(W, false));
         this.shapeByIndex = this.makeShapes();
     }
 
@@ -78,13 +89,7 @@ public class WCTableBlock extends Block implements WCBlockDef {
                     ? TABLE_SHAPE_NS
                     : TABLE_SHAPE_EW;
 
-            for (ConnectionType connection : ConnectionType.values()) {
-                BlockState state = this.getDefaultState()
-                        .with(FACING, facing)
-                        .with(CONNECTION, connection);
-
-                builder.put(state, shape);
-            }
+            for (BlockState state : this.getStateManager().getStates()) if (state.get(FACING) == facing) builder.put(state, shape);
         }
 
         return builder.build();
@@ -92,7 +97,7 @@ public class WCTableBlock extends Block implements WCBlockDef {
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(FACING, CONNECTION);
+        builder.add(FACING, N, E, S, W);
     }
 
     @Override
@@ -103,9 +108,7 @@ public class WCTableBlock extends Block implements WCBlockDef {
 
         ConnectionType connectionType = getConnectionType(world, pos, facing);
 
-        return this.getDefaultState()
-                .with(FACING, facing)
-                .with(CONNECTION, connectionType);
+        return join(this.getDefaultState().with(FACING, facing), connectionType);
     }
 
     @Override
@@ -120,7 +123,7 @@ public class WCTableBlock extends Block implements WCBlockDef {
             // Only recalculate if the neighbor change is on our left or right
             if (direction == left || direction == right) {
                 ConnectionType newConnection = getConnectionType(world, pos, facing);
-                return state.with(CONNECTION, newConnection);
+                return join(state, newConnection);
             }
         }
 
@@ -184,21 +187,16 @@ public class WCTableBlock extends Block implements WCBlockDef {
 
     @Override
     public BlockState rotate(BlockState state, BlockRotation rotation) {
-        return state.with(FACING, rotation.rotate(state.get(FACING)));
+        BlockState o = state.with(FACING, rotation.rotate(state.get(FACING)));
+        for (Direction d : Direction.Type.HORIZONTAL) o = o.with(prop(rotation.rotate(d)), state.get(prop(d)));
+        return o;
     }
 
     @Override
     public BlockState mirror(BlockState state, BlockMirror mirror) {
-        if (mirror == BlockMirror.NONE) {
-            return state;
-        }
-        // A mirror swaps the left and right ends of a row.
-        ConnectionType connection = switch (state.get(CONNECTION)) {
-            case LEFT -> ConnectionType.RIGHT;
-            case RIGHT -> ConnectionType.LEFT;
-            default -> state.get(CONNECTION);
-        };
-        return state.with(FACING, mirror.apply(state.get(FACING))).with(CONNECTION, connection);
+        BlockState o = state.with(FACING, mirror.apply(state.get(FACING)));
+        for (Direction d : Direction.Type.HORIZONTAL) o = o.with(prop(mirror.apply(d)), state.get(prop(d)));
+        return o;
     }
 
     @Override

@@ -1,9 +1,9 @@
 {
   "variants": {
-    "facing=east": {
+    "axis=x": {
       "model": "westerosblocks:block/broken_sword/base_v1"
     },
-    "facing=north": {
+    "axis=z": {
       "model": "westerosblocks:block/broken_sword/base_v1",
       "y": 90
     }

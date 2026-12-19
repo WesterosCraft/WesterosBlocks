@@ -1,195 +1,771 @@
 {
   "variants": {
-    "connection=left,facing=east,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/left_left",
-      "y": 270
-    },
-    "connection=left,facing=east,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/left_middle",
-      "y": 270
-    },
-    "connection=left,facing=east,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/left_right",
-      "y": 270
-    },
-    "connection=left,facing=north,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/left_left",
-      "y": 180
-    },
-    "connection=left,facing=north,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/left_middle",
-      "y": 180
-    },
-    "connection=left,facing=north,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/left_right",
-      "y": 180
-    },
-    "connection=left,facing=south,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/left_left",
-      "y": 0
-    },
-    "connection=left,facing=south,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/left_middle",
-      "y": 0
-    },
-    "connection=left,facing=south,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/left_right",
-      "y": 0
-    },
-    "connection=left,facing=west,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/left_left",
-      "y": 90
-    },
-    "connection=left,facing=west,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/left_middle",
-      "y": 90
-    },
-    "connection=left,facing=west,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/left_right",
-      "y": 90
-    },
-    "connection=middle,facing=east,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/middle_left",
-      "y": 270
-    },
-    "connection=middle,facing=east,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/middle_middle",
-      "y": 270
-    },
-    "connection=middle,facing=east,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/middle_right",
-      "y": 270
-    },
-    "connection=middle,facing=north,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/middle_left",
-      "y": 180
-    },
-    "connection=middle,facing=north,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/middle_middle",
-      "y": 180
-    },
-    "connection=middle,facing=north,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/middle_right",
-      "y": 180
-    },
-    "connection=middle,facing=south,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/middle_left",
-      "y": 0
-    },
-    "connection=middle,facing=south,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/middle_middle",
-      "y": 0
-    },
-    "connection=middle,facing=south,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/middle_right",
-      "y": 0
-    },
-    "connection=middle,facing=west,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/middle_left",
-      "y": 90
-    },
-    "connection=middle,facing=west,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/middle_middle",
-      "y": 90
-    },
-    "connection=middle,facing=west,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/middle_right",
-      "y": 90
-    },
-    "connection=right,facing=east,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/right_left",
-      "y": 270
-    },
-    "connection=right,facing=east,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/right_middle",
-      "y": 270
-    },
-    "connection=right,facing=east,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/right_right",
-      "y": 270
-    },
-    "connection=right,facing=north,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/right_left",
-      "y": 180
-    },
-    "connection=right,facing=north,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/right_middle",
-      "y": 180
-    },
-    "connection=right,facing=north,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/right_right",
-      "y": 180
-    },
-    "connection=right,facing=south,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/right_left",
-      "y": 0
-    },
-    "connection=right,facing=south,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/right_middle",
-      "y": 0
-    },
-    "connection=right,facing=south,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/right_right",
-      "y": 0
-    },
-    "connection=right,facing=west,offset=left": {
-      "model": "westerosblocks:block/jungle_bench/right_left",
-      "y": 90
-    },
-    "connection=right,facing=west,offset=middle": {
-      "model": "westerosblocks:block/jungle_bench/right_middle",
-      "y": 90
-    },
-    "connection=right,facing=west,offset=right": {
-      "model": "westerosblocks:block/jungle_bench/right_right",
-      "y": 90
-    },
-    "connection=single,facing=east,offset=left": {
+    "east=false,facing=east,north=false,offset=left,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_left",
       "y": 270
     },
-    "connection=single,facing=east,offset=middle": {
+    "east=false,facing=east,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=middle,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_middle",
       "y": 270
     },
-    "connection=single,facing=east,offset=right": {
+    "east=false,facing=east,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=right,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_right",
       "y": 270
     },
-    "connection=single,facing=north,offset=left": {
+    "east=false,facing=east,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 270
+    },
+    "east=false,facing=north,north=false,offset=left,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_left",
       "y": 180
     },
-    "connection=single,facing=north,offset=middle": {
+    "east=false,facing=north,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=middle,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_middle",
       "y": 180
     },
-    "connection=single,facing=north,offset=right": {
+    "east=false,facing=north,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=right,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_right",
       "y": 180
     },
-    "connection=single,facing=south,offset=left": {
+    "east=false,facing=north,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=south,north=false,offset=left,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_left",
       "y": 0
     },
-    "connection=single,facing=south,offset=middle": {
+    "east=false,facing=south,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=middle,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_middle",
       "y": 0
     },
-    "connection=single,facing=south,offset=right": {
+    "east=false,facing=south,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=right,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_right",
       "y": 0
     },
-    "connection=single,facing=west,offset=left": {
+    "east=false,facing=south,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 0
+    },
+    "east=false,facing=south,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 0
+    },
+    "east=false,facing=south,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 0
+    },
+    "east=false,facing=west,north=false,offset=left,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_left",
       "y": 90
     },
-    "connection=single,facing=west,offset=middle": {
+    "east=false,facing=west,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=middle,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_middle",
       "y": 90
     },
-    "connection=single,facing=west,offset=right": {
+    "east=false,facing=west,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=false,west=false": {
       "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 90
+    },
+    "east=true,facing=east,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 270
+    },
+    "east=true,facing=north,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=south,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 0
+    },
+    "east=true,facing=south,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 0
+    },
+    "east=true,facing=south,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 0
+    },
+    "east=true,facing=west,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/single_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/right_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/jungle_bench/left_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/jungle_bench/middle_right",
       "y": 90
     }
   }

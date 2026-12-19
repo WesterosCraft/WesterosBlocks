@@ -25,7 +25,8 @@
     "java": ">=21",
     "fabric-api": ">=0.116.19",
     "azurelib": ">=3.2.11",
-    "shield_api": ">=2.2.0"
+    "shield_api": ">=2.2.0",
+    "blockstateconverter": ">=1.0.0"
   },
   "suggests": {
     "polytone": "*",

@@ -41,6 +41,7 @@ public class WesterosBlocks implements ModInitializer {
         // property value and default, items, block entities, entities) must match the committed
         // baseline definitions/known_blocks.json. With exportKnownBlocks it only reports, so a new
         // baseline can be written. See BlockCompatibilityValidator.
+        westeroscraft.blockstateconverter.minecraft.ConverterHooks.install(com.westerosblocks.data.BlockStateRules.CONVERTER);
         BlockCompatibilityValidator.validate(WorldIdManifest.capture(), CONFIG != null && CONFIG.exportKnownBlocks);
 
         if (CONFIG.dumpWorldPainterCSV) {

@@ -1,9 +1,9 @@
 {
   "variants": {
-    "facing=east": {
+    "axis=x": {
       "model": "westerosblocks:block/frying_pan/base_v1"
     },
-    "facing=north": {
+    "axis=z": {
       "model": "westerosblocks:block/frying_pan/base_v1",
       "y": 90
     }

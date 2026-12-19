@@ -6,29 +6,59 @@
     "rotation=1": {
       "model": "westerosblocks:block/chair_oak/diagonal"
     },
-    "rotation=2": {
+    "rotation=10": {
+      "model": "westerosblocks:block/chair_oak/diagonal",
+      "y": 180
+    },
+    "rotation=11": {
+      "model": "westerosblocks:block/chair_oak/diagonal",
+      "y": 180
+    },
+    "rotation=12": {
       "model": "westerosblocks:block/chair_oak/cardinal",
-      "y": 90
+      "y": 270
+    },
+    "rotation=13": {
+      "model": "westerosblocks:block/chair_oak/diagonal",
+      "y": 270
+    },
+    "rotation=14": {
+      "model": "westerosblocks:block/chair_oak/diagonal",
+      "y": 270
+    },
+    "rotation=15": {
+      "model": "westerosblocks:block/chair_oak/diagonal",
+      "y": 270
+    },
+    "rotation=2": {
+      "model": "westerosblocks:block/chair_oak/diagonal"
     },
     "rotation=3": {
-      "model": "westerosblocks:block/chair_oak/diagonal",
-      "y": 90
+      "model": "westerosblocks:block/chair_oak/diagonal"
     },
     "rotation=4": {
       "model": "westerosblocks:block/chair_oak/cardinal",
-      "y": 180
+      "y": 90
     },
     "rotation=5": {
       "model": "westerosblocks:block/chair_oak/diagonal",
-      "y": 180
+      "y": 90
     },
     "rotation=6": {
-      "model": "westerosblocks:block/chair_oak/cardinal",
-      "y": 270
+      "model": "westerosblocks:block/chair_oak/diagonal",
+      "y": 90
     },
     "rotation=7": {
       "model": "westerosblocks:block/chair_oak/diagonal",
-      "y": 270
+      "y": 90
+    },
+    "rotation=8": {
+      "model": "westerosblocks:block/chair_oak/cardinal",
+      "y": 180
+    },
+    "rotation=9": {
+      "model": "westerosblocks:block/chair_oak/diagonal",
+      "y": 180
     }
   }
 }

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Updated Blocks
+
+- Chairs (`chair_oak`, `chair_spruce`), tables, benches and the 42 sign-like blocks that face north or east (profession signs, `bones`, `coins`, `sword_rack` and others) now save their direction in the way Minecraft and WorldEdit expect, so rotating and flipping them works. Chairs can be waterlogged. Blocks already placed keep their look: they are converted when the game loads them.
+
+### Behind the scenes
+
+- WesterosBlocks now needs the BlockStateConverter mod on the server and the client. It converts blocks saved by older versions (rules in `data/BlockStateRules.java`).
+- `gradlew runGametest` checks every state of every block against the last release.
+
 ## December 2026 (2.8.0+mc1.21.1)
 
 ### New Blocks
