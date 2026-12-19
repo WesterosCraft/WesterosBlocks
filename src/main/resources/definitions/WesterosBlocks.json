@@ -65461,8 +65461,7 @@
         "alyssas_tears_mist/mist4"
       ],
       "nonOpaque": true,
-      "alphaRender": true,
-      "connectTo": "material"
+      "alphaRender": true
     },
     {
       "blockName": "alyssas_tears_mist_one",
@@ -65496,8 +65495,7 @@
       ],
       "renderLayer": "translucent",
       "nonOpaque": true,
-      "alphaRender": true,
-      "connectTo": "material"
+      "alphaRender": true
     },
     {
       "blockName": "alyssas_tears_mist_two",
@@ -65514,8 +65512,7 @@
       ],
       "renderLayer": "translucent",
       "nonOpaque": true,
-      "alphaRender": true,
-      "connectTo": "material"
+      "alphaRender": true
     },
     {
       "blockName": "bees",
@@ -68125,7 +68122,6 @@
       ],
       "creativeTab": "westeros_grass_dirt_tab",
       "baseLabel": "Bog",
-      "connectTo": "material",
       "randomTextures": [
         {
           "textures": {

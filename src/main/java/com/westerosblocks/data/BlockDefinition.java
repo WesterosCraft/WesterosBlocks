@@ -149,12 +149,6 @@ public class BlockDefinition {
     private Boolean noCollision;
 
     /**
-     * What block material to connect to (e.g., "material" for webs)
-     */
-    @SerializedName("connectTo")
-    private String connectTo;
-
-    /**
      * Uses custom model files instead of generated ones
      */
     @SerializedName("isCustomModel")

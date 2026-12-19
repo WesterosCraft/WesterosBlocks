@@ -418,10 +418,6 @@
           "default": false,
           "deprecated": true
         },
-        "connectTo": {
-          "type": "string",
-          "description": "What block material to connect to (e.g., for webs)"
-        },
         "symmetrical": {
           "type": "boolean",
           "description": "[DEPRECATED: Use type.symmetrical] Block has symmetrical texture mapping",
