@@ -16,7 +16,7 @@ below).
   It reads OptiFine-format CTM `.properties` files. It is not a Gradle
   dependency, so `runClient` shows plain textures. That is expected.
 - The mod ships 1,403 `.properties` files (1,339 in the `westerosblocks`
-  namespace, 64 in `minecraft`) and about 16,900 tile PNGs, almost all 32x32.
+  namespace, 64 in `minecraft`) and about 13,200 tile PNGs, almost all 32x32.
 - The fork adds two properties: `connect_to_tag=<block tag>` and
   `connect_to_states=<property>[,<property>...]`. The key is
   **`connect_to_states` (plural)** in the code. The Modrinth page and the old
@@ -213,6 +213,12 @@ Details from the code:
   before `_e`. Keep that property when you edit one of them.
 - Multipass chains use `matchTiles=./<tile folder>/<n>` (bark, mossy bark).
 - Folder `ctm/ctm/` holds the test and demo blocks for each method.
+- A `tiles=` list may name the same tile more than once. Sets whose tiles
+  repeat (for example a 47-tile `ctm` set drawn from 6 images) keep one PNG
+  per distinct image and repeat its name, so the list still has the full
+  count in the right order. Don't add byte-identical copies of a tile. A tile
+  must not be the block's own base texture, or the file would match its own
+  output on the next pass.
 
 Method use, by count: vertical 472, repeat 419, ctm 212, fixed 156, horizontal
 100, random 40, h+v 2, v+h 1, ctm_compact 1. Connect use: `connect=block` 401,
