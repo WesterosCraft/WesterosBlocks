@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## December 2026 (2.8.1+mc1.21.1)
 
 ### Updated Blocks
 
