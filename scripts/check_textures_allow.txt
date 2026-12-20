@@ -16,12 +16,3 @@ missing-texture westerosblocks:block/cuboid_block/pitchfork_left
 missing-texture westerosblocks:block/cuboid_block/pitchfork_right
 missing-texture westerosblocks:block/timber/grey_dark/window_frame
 missing-texture westerosblocks:block/timber/grey_dark/window_frame_mullion
-
-# CTM files that match textures no longer in the repo
-# (docs/connected-textures.md, Known problems 3).
-missing-texture westerosblocks:block/roofing/tiles/tiles_0
-missing-texture westerosblocks:block/roofing/tiles/tiles_1
-missing-texture westerosblocks:block/roofing/tiles/tiles_2
-missing-texture westerosblocks:block/roofing/tiles/tiles_3
-missing-texture westerosblocks:block/roofing/tiles/tiles_4
-missing-texture westerosblocks:block/roofing/tiles/tiles_5

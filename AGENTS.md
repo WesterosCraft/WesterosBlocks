@@ -150,7 +150,7 @@ is a fork of Continuity that adds connected textures. Follow the
 [Continuity Connected Textures Specification](https://github.com/PepperCode1/Continuity/wiki/Continuity-Connected-Textures-Specification),
 which uses the OptiFine CTM `.properties` format.
 
-- Files: `assets/*/optifine/ctm/**.properties` plus their tile PNGs (1,374
+- Files: `assets/*/optifine/ctm/**.properties` plus their tile PNGs (1,367
   `.properties` files; methods `ctm`, `ctm_compact`, `fixed`, `horizontal`,
   `vertical`, `horizontal+vertical`, `vertical+horizontal`, `repeat`,
   `random`). The fork adds `connect_to_tag` and `connect_to_states`.

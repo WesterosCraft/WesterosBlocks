@@ -15,7 +15,7 @@ below).
 - The client mod is **WesterosContinuity**, a fork of **Continuity** (Fabric).
   It reads OptiFine-format CTM `.properties` files. It is not a Gradle
   dependency, so `runClient` shows plain textures. That is expected.
-- The mod ships 1,374 `.properties` files (1,314 in the `westerosblocks`
+- The mod ships 1,367 `.properties` files (1,307 in the `westerosblocks`
   namespace, 60 in `minecraft`) and about 11,700 tile PNGs, almost all 32x32.
 - The fork adds two properties: `connect_to_tag=<block tag>` and
   `connect_to_states=<property>[,<property>...]`. The key is
@@ -323,11 +323,10 @@ fixes change how existing builds look.
    `"solid": ["wood/oak/all", "wood/oak/all", "wood/oak/woodctm"]`). The art is
    in git history (last present in commit `4a31e56c9`). The `wood_ctm` and
    `plank_ctm` block tags are still generated and connect nothing.
-3. **Orphaned roofing files (6 files).** `roofing/tiles/tiles_0` to `tiles_5`
-   match `westerosblocks:block/roofing/tiles/tiles_N`, which does not exist.
-   They look left over from before the roofing rename (commit `ad98a803`);
-   the current roofing textures are `beavertail`, `imbrex` and `shingle`. The demo
-   `ctm/pillar.properties` is also unused.
+3. **Orphaned roofing files: removed.** `roofing/tiles/tiles_0` to `tiles_5`
+   (left over from before the roofing rename, commit `ad98a803`) and the demo
+   `ctm/pillar.properties` matched textures that do not exist. The 7 files and
+   their 58 tiles were deleted in December 2026.
 4. **`connect_to_tag` on non-connecting methods (3 files).**
    `minecraft/optifine/ctm/{oak,spruce,jungle}_planks.properties` are `repeat`
    files, so their `connect_to_tag=westerosblocks:plank_ctm` does nothing. They
