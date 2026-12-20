@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.*;
@@ -50,8 +51,7 @@ public class WCPlantBlock extends Block implements WCBlockDef {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
             ModProperties.StateProperty stateProperty = definition.buildStateProperty();
-            AbstractBlock.Settings settings = definition.applyStateLuminance(
-                    definition.makeSettings().noCollision().breakInstantly(),
+            AbstractBlock.Settings settings = BlockSettingsFactory.applyStateLuminance(definition, BlockSettingsFactory.makeSettings(definition).noCollision().breakInstantly(),
                     stateProperty);
 
             boolean layerSensitive = definition.isLayerSensitive();

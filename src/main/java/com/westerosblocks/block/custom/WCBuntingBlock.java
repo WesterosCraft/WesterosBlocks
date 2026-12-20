@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.block.BlockTypes;
 import com.westerosblocks.block.ModBlocks;
 import com.westerosblocks.block.shape.Box;
@@ -48,7 +49,7 @@ public class WCBuntingBlock extends Block implements WCBlockDef {
             boolean allowUnsupported = definition.isAllowUnsupported();
 
             // Create ceiling block first
-            AbstractBlock.Settings ceilingSettings = definition.makeSettings();
+            AbstractBlock.Settings ceilingSettings = BlockSettingsFactory.makeSettings(definition);
             VoxelShape ceilingShape = createCeilingShape(definition);
             Block ceilingBlock = new WCCeilingBuntingBlock(ceilingSettings, definition, ceilingShape, allowUnsupported);
 
@@ -57,7 +58,7 @@ public class WCBuntingBlock extends Block implements WCBlockDef {
             Block registeredCeilingBlock = ModBlocks.registerBlockWithoutItem(ceilingName, ceilingBlock);
 
             // Create wall (main) block with reference to ceiling block
-            AbstractBlock.Settings wallSettings = definition.makeSettings();
+            AbstractBlock.Settings wallSettings = BlockSettingsFactory.makeSettings(definition);
             // The bounding box is authored facing east, with the wall on its west side.
             FacingShapes wallShapes = definition.hasBoundingBox()
                     ? FacingShapes.of(Direction.EAST, Box.of(definition.getBoundingBox()))

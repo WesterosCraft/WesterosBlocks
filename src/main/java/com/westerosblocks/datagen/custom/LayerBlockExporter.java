@@ -27,7 +27,7 @@ public class LayerBlockExporter extends BaseBlockExporter {
 
         var states = definition.getStates();
         if (states == null || states.isEmpty()) {
-            throw new IllegalStateException("Block definition states should never be null/empty after doInit() for block: " + getBlockName(block));
+            throw new IllegalStateException("Block definition states should never be null/empty after resolving for block: " + getBlockName(block));
         }
 
         StateVariant state = states.getFirst();

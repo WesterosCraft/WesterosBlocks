@@ -1,4 +1,4 @@
-package com.westerosblocks.data;
+package com.westerosblocks.block;
 
 import net.minecraft.block.MapColor;
 import net.minecraft.sound.BlockSoundGroup;

@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -21,7 +22,7 @@ public class WCFenceGateBlock extends FenceGateBlock implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             String woodTypeString = definition.getWoodType() != null ? definition.getWoodType() : "oak";
             WoodType woodType = ModWoodType.getWoodType(woodTypeString);
             boolean locked = definition.isLocked();

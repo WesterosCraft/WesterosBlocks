@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -58,7 +59,7 @@ public class WCLayerBlock extends Block implements WCBlockDef, Waterloggable {
             boolean softLayer = definition.isSoftLayer();
 
             // Apply custom block vision settings for layers
-            AbstractBlock.Settings settings = definition.makeSettings()
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition)
                     .blockVision((state, level, pos) -> state.get(LAYERS) >= 8);
 
             return new WCLayerBlock(settings, definition, layerCount, softLayer);

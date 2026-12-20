@@ -21,7 +21,7 @@ public class SlabBlockExporter extends BaseBlockExporter {
     public static void registerCustomSlabBlock(BlockStateModelGenerator generator, Block block, BlockDefinition definition) {
         var states = definition.getStates();
         if (states == null || states.isEmpty()) {
-            throw new IllegalStateException("Block definition states should never be null/empty after doInit() for block: " + getBlockName(block));
+            throw new IllegalStateException("Block definition states should never be null/empty after resolving for block: " + getBlockName(block));
         }
 
         ModProperties.StateProperty stateProperty = getStateProperty(block);

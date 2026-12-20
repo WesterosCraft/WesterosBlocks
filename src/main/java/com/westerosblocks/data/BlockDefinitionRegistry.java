@@ -53,6 +53,7 @@ public class BlockDefinitionRegistry {
             WesterosBlocks.LOGGER.warn("No individual block definitions were loaded!");
         }
 
+        resolveAll(loadedDefinitions.values(), errors);
         definitions.putAll(loadedDefinitions);
         loader.validateDefinitions(loadedDefinitions);
 
@@ -73,6 +74,7 @@ public class BlockDefinitionRegistry {
                     }
                 }
                 List<BlockDefinition> expandedDefinitions = BlockSetExpander.expand(blockSet);
+                resolveAll(expandedDefinitions, errors);
                 for (BlockDefinition def : expandedDefinitions) {
                     if (definitions.containsKey(def.getBlockName())) {
                         errors.add("Block set '" + blockSet.getBaseBlockName() + "' generates block name '"
@@ -116,6 +118,18 @@ public class BlockDefinitionRegistry {
         initialized = true;
         WesterosBlocks.LOGGER.info("BlockDefinitionRegistry initialized with {} total definitions.",
             definitions.size());
+    }
+
+    /** Resolves each raw definition once; see {@link BlockDefinitionResolver}. */
+    private static void resolveAll(Collection<BlockDefinition> raw, List<String> errors) {
+        for (BlockDefinition def : raw) {
+            try {
+                BlockDefinitionResolver.resolve(def);
+            } catch (RuntimeException e) {
+                WesterosBlocks.LOGGER.error("Failed to resolve block definition '{}'", def.getBlockName(), e);
+                errors.add("Block '" + def.getBlockName() + "' failed to resolve: " + e);
+            }
+        }
     }
 
     /**

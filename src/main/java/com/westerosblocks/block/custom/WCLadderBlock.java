@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -18,7 +19,7 @@ public class WCLadderBlock extends LadderBlock {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
 
             boolean allowUnsupported = definition.isAllowUnsupported();
             boolean noClimb = definition.isNoClimb();

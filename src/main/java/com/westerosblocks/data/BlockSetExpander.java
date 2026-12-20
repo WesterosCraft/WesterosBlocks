@@ -167,7 +167,7 @@ public class BlockSetExpander {
         List<String> textures = pickVariantTextures(blockSet.getTextures(), altTextures, variant);
         if (textures != null && !textures.isEmpty()) def.textures = textures;
 
-        // 5a. Overlay textures (set-level — applies to all variants; doInit() propagates to states.
+        // 5a. Overlay textures (set-level — applies to all variants; the resolver propagates them to states.
         //     Mirrors the state-level overlay handling below.)
         if (blockSet.getOverlayTextures() != null && !blockSet.getOverlayTextures().isEmpty()) {
             Map<String, String> overlayMap = preprocessTextureMap(blockSet.getOverlayTextures());
@@ -239,9 +239,6 @@ public class BlockSetExpander {
 
         // 7. Special geometry
         addSpecialGeometry(def, variant);
-
-        // 8. Initialize (normalizes textures, creates synthetic base state, etc.)
-        def.doInit();
 
         return def;
     }

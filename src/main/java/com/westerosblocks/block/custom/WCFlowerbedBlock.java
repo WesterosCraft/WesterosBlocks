@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.mojang.serialization.MapCodec;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.*;
@@ -43,7 +44,7 @@ public class WCFlowerbedBlock extends PlantBlock implements WCBlockDef {
         public Block buildBlockClass(BlockDefinition definition) {
             // Handle null definition for manual block creation
             AbstractBlock.Settings settings = definition != null
-                    ? definition.makeSettings()
+                    ? BlockSettingsFactory.makeSettings(definition)
                     : AbstractBlock.Settings.create();
             // Like vanilla pink petals: walk through it, pistons break it.
             AbstractBlock.Settings finalSettings = settings.noCollision().pistonBehavior(PistonBehavior.DESTROY);

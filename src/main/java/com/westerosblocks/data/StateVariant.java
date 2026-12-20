@@ -2,7 +2,6 @@ package com.westerosblocks.data;
 
 import com.google.gson.annotations.SerializedName;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -76,6 +75,10 @@ public class StateVariant {
         return cuboids != null && !cuboids.isEmpty();
     }
 
+    public Integer getLuminance() {
+        return luminance;
+    }
+
     public Integer getRotYOffset() {
         return rotYOffset;
     }
@@ -139,67 +142,5 @@ public class StateVariant {
             return textures.get(index);
         }
         return null;
-    }
-
-
-    public void doInit() {
-        // Normalize textures to randomTextures format
-        if ((randomTextures == null || randomTextures.isEmpty()) &&
-                textures != null && !textures.isEmpty()) {
-            randomTextures = new ArrayList<>();
-            RandomTextureVariant rtv = new RandomTextureVariant();
-            rtv.textures = new ArrayList<>(textures);
-            rtv.weight = 1;
-            randomTextures.add(rtv);
-        }
-
-        // Compute bounding box from cuboids if needed
-        if (cuboids != null && !cuboids.isEmpty() && boundingBox == null) {
-            computeBoundingBoxFromCuboids();
-        }
-
-        // Create trivial cuboid from bounding box if needed
-        if (boundingBox != null && (cuboids == null || cuboids.isEmpty())) {
-            createCuboidFromBoundingBox();
-        }
-    }
-
-    /**
-     * Computes bounding box from cuboid list.
-     */
-    private void computeBoundingBoxFromCuboids() {
-        double minX = 1.0, minY = 1.0, minZ = 1.0;
-        double maxX = 0.0, maxY = 0.0, maxZ = 0.0;
-
-        for (CuboidElement c : cuboids) {
-            minX = Math.min(minX, c.getXMin());
-            minY = Math.min(minY, c.getYMin());
-            minZ = Math.min(minZ, c.getZMin());
-            maxX = Math.max(maxX, c.getXMax());
-            maxY = Math.max(maxY, c.getYMax());
-            maxZ = Math.max(maxZ, c.getZMax());
-        }
-
-        boundingBox = new BoundingBox();
-        boundingBox.xMin = minX;
-        boundingBox.xMax = maxX;
-        boundingBox.yMin = minY;
-        boundingBox.yMax = maxY;
-        boundingBox.zMin = minZ;
-        boundingBox.zMax = maxZ;
-    }
-
-    /**
-     * Creates a single cuboid from bounding box.
-     */
-    void createCuboidFromBoundingBox() {
-        CuboidElement c = new CuboidElement();
-        c.xMin = boundingBox.xMin;
-        c.xMax = boundingBox.xMax;
-        c.yMin = boundingBox.yMin;
-        c.yMax = boundingBox.yMax;
-        c.zMin = boundingBox.zMin;
-        c.zMax = boundingBox.zMax;
-        cuboids = List.of(c);
     }
 }

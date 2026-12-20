@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.google.common.collect.ImmutableMap;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.entity.ModEntities;
@@ -68,7 +69,7 @@ public class WCBenchBlock extends Block implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             return new WCBenchBlock(settings, definition);
         }
     }

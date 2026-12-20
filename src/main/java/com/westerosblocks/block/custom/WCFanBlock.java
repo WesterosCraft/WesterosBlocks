@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.block.BlockTypes;
 import com.westerosblocks.block.ModBlocks;
 import net.minecraft.block.*;
@@ -34,13 +35,13 @@ public class WCFanBlock extends Block implements Waterloggable, WCBlockDef {
         public Block buildBlockClass(BlockDefinition definition) {
             boolean allowUnsupported = definition.isAllowUnsupported();
 
-            AbstractBlock.Settings wallSettings = definition.makeSettings();
+            AbstractBlock.Settings wallSettings = BlockSettingsFactory.makeSettings(definition);
             Block wallBlock = new WCWallFanBlock(wallSettings, definition, allowUnsupported);
 
             String wallFanName = BlockTypes.FAN.companionName(definition.getBlockName());
             Block registeredWallBlock = ModBlocks.registerBlockWithoutItem(wallFanName, wallBlock);
 
-            AbstractBlock.Settings floorSettings = definition.makeSettings();
+            AbstractBlock.Settings floorSettings = BlockSettingsFactory.makeSettings(definition);
             return new WCFanBlock(floorSettings, definition, registeredWallBlock, allowUnsupported);
         }
     }

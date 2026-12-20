@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.mojang.serialization.MapCodec;
 import com.westerosblocks.block.blockentity.custom.WCItemFrameBlockEntity;
 import com.westerosblocks.data.BlockDefinition;
@@ -52,7 +53,7 @@ public class WCItemFrameBlock extends Block implements WCBlockDef, BlockEntityPr
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            return new WCItemFrameBlock(definition.makeSettings(), definition);
+            return new WCItemFrameBlock(BlockSettingsFactory.makeSettings(definition), definition);
         }
     }
 

@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -17,7 +18,7 @@ public class WCFlowerPotBlock extends FlowerPotBlock implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             Block content = Blocks.AIR; // Default to empty pot
             return new WCFlowerPotBlock(content, settings, definition);
         }

@@ -206,7 +206,7 @@ public class RailBlockExporter extends BaseBlockExporter {
         var states = definition.getStates();
 
         if (states == null || states.isEmpty()) {
-            throw new IllegalStateException("Block definition states should never be null/empty after doInit() for block: " + getBlockName(block));
+            throw new IllegalStateException("Block definition states should never be null/empty after resolving for block: " + getBlockName(block));
         }
 
         // For now, use the first state (multi-state rail blocks can be handled later if needed)

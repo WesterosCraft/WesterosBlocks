@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -23,7 +24,7 @@ public class WCRailBlock extends RailBlock implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings().nonOpaque().noCollision();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition).nonOpaque().noCollision();
             boolean allowUnsupported = definition.isAllowUnsupported();
             return new WCRailBlock(settings, definition, allowUnsupported);
         }

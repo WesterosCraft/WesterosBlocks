@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.utils.ModBlockSetType;
 import net.minecraft.block.*;
@@ -96,7 +97,7 @@ public class WCTallDoorBlock extends Block implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            return new WCTallDoorBlock(definition.makeSettings(), definition, definition.isLocked(),
+            return new WCTallDoorBlock(BlockSettingsFactory.makeSettings(definition), definition, definition.isLocked(),
                     ModBlockSetType.getBlockSetType(definition.getWoodType()));
         }
     }

@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.google.common.collect.ImmutableMap;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.*;
@@ -53,7 +54,7 @@ public class WCTableBlock extends Block implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            Settings settings = definition.makeSettings();
+            Settings settings = BlockSettingsFactory.makeSettings(definition);
             return new WCTableBlock(settings, definition);
         }
     }

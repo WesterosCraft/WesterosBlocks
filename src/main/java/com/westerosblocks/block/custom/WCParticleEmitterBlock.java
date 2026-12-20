@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.*;
 import net.minecraft.fluid.FluidState;
@@ -29,7 +30,7 @@ public class WCParticleEmitterBlock extends Block implements Waterloggable, WCBl
             // block isn't treated as a full opaque occluder, which would cull the faces
             // of neighbors below it (e.g. fences rendered invisible). See definition's
             // renderLayer:cutout — that only sets the render layer, not opacity.
-            AbstractBlock.Settings settings = definition.makeSettings().nonOpaque();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition).nonOpaque();
             return new WCParticleEmitterBlock(settings, definition);
         }
     }

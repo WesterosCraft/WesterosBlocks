@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.block.shape.Box;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.CuboidElement;
@@ -40,7 +41,7 @@ public class WCBeaconBlock extends WCCuboidBlock {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             return new WCBeaconBlock(settings, definition);
         }
     }

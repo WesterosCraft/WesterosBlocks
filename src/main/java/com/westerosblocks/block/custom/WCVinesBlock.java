@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.*;
 import net.minecraft.entity.ai.pathing.NavigationType;
@@ -42,7 +43,7 @@ public class WCVinesBlock extends VineBlock implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public WCVinesBlock buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             boolean allowUnsupported = definition.isAllowUnsupported();
             boolean canGrowDownward = definition.canGrowDownward();
 

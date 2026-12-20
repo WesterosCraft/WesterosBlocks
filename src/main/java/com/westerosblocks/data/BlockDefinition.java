@@ -1,16 +1,9 @@
 package com.westerosblocks.data;
 
 import com.google.gson.annotations.SerializedName;
-import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.utils.ModProperties;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.MapColor;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.shape.VoxelShape;
 
 import java.util.*;
-import java.util.function.UnaryOperator;
 
 /**
  * Represents a block definition loaded from the "blocks" section of definitions/WesterosBlocks.json.
@@ -159,7 +152,7 @@ public class BlockDefinition {
      * Uses custom model files instead of generated ones
      */
     @SerializedName("isCustomModel")
-    private Boolean isCustomModel;
+    Boolean isCustomModel;
 
     /**
      * Block uses tinted rendering (grass-like color variation)
@@ -200,140 +193,25 @@ public class BlockDefinition {
     @SerializedName("woodType")
     private String woodType;
 
-    private transient boolean didInit = false;
+    /** Set by {@link BlockDefinitionResolver}; a resolved block never changes again. */
+    transient boolean resolved = false;
 
     /**
      * State IDs, in order, for blocks with more than one state; null otherwise.
      * The first ID is the default state.
      */
-    private transient List<String> stateIds = null;
+    transient List<String> stateIds = null;
 
-    public void doInit() {
-        if (didInit) return;
-
-        if (hasOverlayTextures()) {
-            this.nonOpaque = true;
-        }
-
-        normalizeBaseTextures();
-        processStates();
-        collectStateIds();
-
-        didInit = true;
+    /** Freezes the lists only this class can reach; see {@link BlockDefinitionResolver}. */
+    void freezeOwnLists() {
+        colorMults = colorMults == null ? null : Collections.unmodifiableList(colorMults);
+        tooltips = tooltips == null ? null : Collections.unmodifiableList(tooltips);
+        collisionBoxes = collisionBoxes == null ? null : Collections.unmodifiableList(collisionBoxes);
+        stack = stack == null ? null : Collections.unmodifiableList(stack);
     }
 
-    /**
-     * Converts simple texture list to randomTextures format.
-     * If randomTextures already exists, this is a no-op.
-     */
-    private void normalizeBaseTextures() {
-        if (randomTextures == null && textures != null && !textures.isEmpty()) {
-            randomTextures = new ArrayList<>();
-            RandomTextureVariant rtv = new RandomTextureVariant();
-            rtv.textures = new ArrayList<>(textures);
-            rtv.weight = 1;
-            randomTextures.add(rtv);
-        }
-    }
-
-    /**
-     * Processes state variants - inherits properties from base and initializes each state.
-     * If no states are defined, creates a synthetic "base" state from this definition's properties.
-     * This ensures states is never null/empty after initialization, simplifying exporter logic.
-     */
-    private void processStates() {
-        // If no states defined, create a synthetic base state from this definition
-        // This matches the old 1.18.2 pattern where def.states always had at least one element
-        if (states == null || states.isEmpty()) {
-            StateVariant baseState = new StateVariant();
-            baseState.stateID = "base";
-
-            // Copy all base-level properties to the synthetic state
-            baseState.textures = this.textures;
-            baseState.randomTextures = this.randomTextures;
-            baseState.overlayTextures = this.overlayTextures;
-            baseState.boundingBox = this.boundingBox;
-            baseState.cuboids = this.cuboids;
-            baseState.rotYOffset = 0;
-            baseState.isCustomModel = this.isCustomModel;
-
-            // Initialize the synthetic state
-            baseState.doInit();
-
-            // Set states to contain just this synthetic base state
-            states = new ArrayList<>();
-            states.add(baseState);
-        } else {
-            // Process existing states
-            for (int i = 0; i < states.size(); i++) {
-                StateVariant state = states.get(i);
-
-                // Generate stateID if missing
-                if (state.stateID == null || state.stateID.isEmpty()) {
-                    state.stateID = "state" + i;
-                }
-
-                // Initialize the state FIRST (normalizes textures, computes bounding boxes)
-                // This must happen before inheritance so state-specific textures aren't overwritten
-                state.doInit();
-
-                // Then inherit undefined properties from base definition
-                inheritPropertiesToState(state);
-
-                // If state has overlay textures, mark base as nonOpaque
-                if (state.hasOverlayTextures()) {
-                    this.nonOpaque = true;
-                }
-            }
-        }
-    }
-
-    /**
-     * Inherits properties from base definition to a state variant if not defined.
-     */
-    private void inheritPropertiesToState(StateVariant state) {
-        // Inherit textures
-        if ((state.textures == null || state.textures.isEmpty()) && this.textures != null) {
-            state.textures = new ArrayList<>(this.textures);
-        }
-
-        // Inherit randomTextures
-        if ((state.randomTextures == null || state.randomTextures.isEmpty()) && this.randomTextures != null) {
-            state.randomTextures = new ArrayList<>(this.randomTextures);
-        }
-
-        // Inherit overlayTextures
-        if ((state.overlayTextures == null || state.overlayTextures.isEmpty()) && this.overlayTextures != null) {
-            state.overlayTextures = new ArrayList<>(this.overlayTextures);
-        }
-
-        // Inherit bounding box
-        if (state.boundingBox == null && this.boundingBox != null) {
-            state.boundingBox = this.boundingBox;
-        }
-
-        // Inherit cuboids
-        if ((state.cuboids == null || state.cuboids.isEmpty()) && this.cuboids != null) {
-            state.cuboids = new ArrayList<>(this.cuboids);
-        }
-
-        // If state now has a boundingBox but still no cuboids, create cuboid from bbox
-        if (state.boundingBox != null && (state.cuboids == null || state.cuboids.isEmpty())) {
-            state.createCuboidFromBoundingBox();
-        }
-    }
-
-    /**
-     * Records the state IDs for blocks with more than one state.
-     */
-    private void collectStateIds() {
-        if (states != null && states.size() > 1) {
-            List<String> ids = new ArrayList<>();
-            for (StateVariant state : states) {
-                ids.add(state.getStateID());
-            }
-            stateIds = List.copyOf(ids);
-        }
+    public boolean isResolved() {
+        return resolved;
     }
 
     /**
@@ -424,12 +302,6 @@ public class BlockDefinition {
 
     public List<BoundingBox> getCollisionBoxes() {
         return collisionBoxes;
-    }
-
-    // Ports 1.18.2 makeCollisionBoxShape(): union of collisionBoxes (0..1 coords),
-    // defaulting to a full cube when none are defined.
-    public VoxelShape makeCollisionBoxShape() {
-        return BlockSettingsFactory.makeCollisionBoxShape(this);
     }
 
     public String getRenderLayer() {
@@ -561,19 +433,6 @@ public class BlockDefinition {
             if (sv.luminance != null) return true;
         }
         return false;
-    }
-
-    /**
-     * Overrides the settings luminance function with one that reads the
-     * per-state {@code luminance} field from {@link StateVariant}. Falls back
-     * to the top-level luminance when a state has none. If no state defines
-     * a luminance, the settings are returned unchanged so the top-level value
-     * already applied by {@link #makeSettings()} remains in effect.
-     */
-    public AbstractBlock.Settings applyStateLuminance(
-            AbstractBlock.Settings settings,
-            ModProperties.StateProperty stateProperty) {
-        return BlockSettingsFactory.applyStateLuminance(this, settings, stateProperty);
     }
 
     public boolean hasCustomModel() {
@@ -724,78 +583,12 @@ public class BlockDefinition {
         return textures != null ? textures.size() : 0;
     }
 
-    public BlockSoundGroup getBlockSoundGroup() {
-        return BlockMaterialTables.soundGroup(soundGroup);
-    }
-
     public String getMapColor() {
         return mapColor;
     }
 
     public boolean hasMapColor() {
         return mapColor != null && !mapColor.isEmpty();
-    }
-
-    /**
-     * Resolves the effective {@link MapColor} for this definition. Checks the explicit
-     * {@code mapColor} field first, then falls back to a soundGroup-derived default.
-     * Returns null if no sensible color can be determined (caller should leave settings unchanged).
-     */
-    public MapColor resolveMapColor() {
-        if (hasMapColor()) {
-            MapColor named = BlockMaterialTables.resolveNamedMapColor(mapColor);
-            if (named != null) {
-                return named;
-            }
-            WesterosBlocks.LOGGER.warn("Unknown mapColor '{}' on block '{}' — using soundGroup fallback",
-                    mapColor, blockName);
-        }
-        if (soundGroup != null) {
-            return BlockMaterialTables.mapColorForSoundGroup(soundGroup);
-        }
-        return null;
-    }
-
-    /**
-     * Creates AbstractBlock.Settings from this block definition.
-     * This is the primary method for creating block settings with default behavior.
-     *
-     * @return Configured AbstractBlock.Settings
-     */
-    public AbstractBlock.Settings makeSettings() {
-        return makeSettings(null);
-    }
-
-    /**
-     * Creates AbstractBlock.Settings from this block definition, optionally copying from another block.
-     * Applies all relevant properties from the block definition including:
-     * - Strength (hardness/resistance)
-     * - Sound group
-     * - Luminance (light level)
-     * - Opacity
-     * - Collision
-     * - Tool requirements
-     *
-     * @param copyFrom Optional block to copy base settings from, or null to create fresh settings
-     * @return Configured AbstractBlock.Settings based on this block definition
-     */
-    public AbstractBlock.Settings makeSettings(Block copyFrom) {
-        return BlockSettingsFactory.makeSettings(this, copyFrom);
-    }
-
-    /**
-     * Creates AbstractBlock.Settings with custom overrides applied after base settings.
-     * Useful when you need to apply the definition's settings but then customize further.
-     *
-     * @param copyFrom   Optional block to copy from
-     * @param customizer Function to apply custom modifications to the settings
-     * @return Configured and customized AbstractBlock.Settings
-     */
-    public AbstractBlock.Settings makeSettings(
-            Block copyFrom,
-            UnaryOperator<AbstractBlock.Settings> customizer) {
-        AbstractBlock.Settings settings = makeSettings(copyFrom);
-        return customizer.apply(settings);
     }
 
     @Override

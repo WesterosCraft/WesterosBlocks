@@ -216,12 +216,21 @@ src/main/java/com/westerosblocks/
   block/BlockTypes.java           # the one list of block types ("solid", "stair", ...)
   block/custom/WC*Block.java      # one class per type, each with a nested Factory
   block/ModBlocks.java            # registration from definitions
-  data/                           # definition model, loaders, block-set expansion, validator
+  block/BlockSettingsFactory.java # settings, sounds, map colors and shapes built from a definition
+  data/                           # definition model, loaders, block-set expansion, resolver, validator
   datagen/providers/              # Fabric datagen providers (models, lang, tags, Polytone, Dynmap)
   datagen/custom/*Exporter.java   # per-type blockstate/model generation
 src/main/resources/assets/westerosblocks/  # textures, hand-made models, sounds, geo
 scripts/                # one-off Python tools (CTM to Continuity conversion)
 ```
+
+Definitions load in one path: the loader reads the JSON and `BlockSetExpander`
+turns each block set into raw definitions, then `data/BlockDefinitionResolver`
+resolves every definition once (synthetic `base` state, inherited state
+textures and geometry) and freezes its lists. The game, datagen and every
+exporter read only resolved definitions and never change them; anything
+Minecraft builds from a definition (settings, sounds, map colors, shapes) is
+made in `block/BlockSettingsFactory.java`.
 
 `definitions/WesterosBlocks.json` is the source of truth for blocks. Array order
 is authoritative and drives creative-tab order. It is large: search it with

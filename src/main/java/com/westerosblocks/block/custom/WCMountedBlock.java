@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.block.shape.Box;
 import com.westerosblocks.block.shape.FacingShapes;
 import com.westerosblocks.data.BlockDefinition;
@@ -43,7 +44,7 @@ public class WCMountedBlock extends Block implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             FacingShapes shapes = createShapes(definition);
             boolean allowUnsupported = definition.isAllowUnsupported();
             return new WCMountedBlock(settings, definition, shapes, allowUnsupported);

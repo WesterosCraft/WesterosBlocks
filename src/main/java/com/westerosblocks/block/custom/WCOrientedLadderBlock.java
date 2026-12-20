@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -71,7 +72,7 @@ public class WCOrientedLadderBlock extends Block implements WCBlockDef, Waterlog
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings().nonOpaque();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition).nonOpaque();
             return new WCOrientedLadderBlock(settings, definition,
                     definition.isAllowUnsupported(), definition.toggleOnUse());
         }

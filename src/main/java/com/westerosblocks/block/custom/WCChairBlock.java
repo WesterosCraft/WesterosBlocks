@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.google.common.collect.ImmutableMap;
 import com.westerosblocks.entity.ModEntities;
 import com.westerosblocks.entity.custom.ChairEntity;
@@ -50,7 +51,7 @@ public class WCChairBlock extends Block implements WCBlockDef {
         public Block buildBlockClass(BlockDefinition definition) {
             // Handle null definition for manual block creation
             AbstractBlock.Settings settings = definition != null
-                    ? definition.makeSettings()
+                    ? BlockSettingsFactory.makeSettings(definition)
                     : AbstractBlock.Settings.create();
 
             return new WCChairBlock(settings, definition);

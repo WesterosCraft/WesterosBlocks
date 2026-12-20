@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.utils.ModProperties;
 
@@ -37,7 +38,7 @@ public class WCSolidBlock extends Block implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             ModProperties.StateProperty stateProperty = definition.buildStateProperty();
 
             boolean doConnectState = definition.isConnectState();
@@ -57,7 +58,7 @@ public class WCSolidBlock extends Block implements WCBlockDef {
             boolean doToggleOnUse, boolean addStates, boolean doSymmetrical) {
         super(settings);
         this.def = def;
-        this.collisionBox = def.makeCollisionBoxShape();
+        this.collisionBox = BlockSettingsFactory.makeCollisionBoxShape(def);
 
         if (doToggleOnUse) {
             toggleOnUse = true;

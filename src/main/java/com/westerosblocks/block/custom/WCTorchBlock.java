@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.block.BlockTypes;
 import com.westerosblocks.block.ModBlocks;
 import net.minecraft.block.AbstractBlock;
@@ -29,14 +30,14 @@ public class WCTorchBlock extends TorchBlock implements WCBlockDef {
             boolean allowUnsupported = definition.isAllowUnsupported();
             boolean noParticle = definition.isNoParticle();
 
-            AbstractBlock.Settings wallSettings = definition.makeSettings();
+            AbstractBlock.Settings wallSettings = BlockSettingsFactory.makeSettings(definition);
             Block wallBlock = new WCWallTorchBlock(wallSettings, definition, allowUnsupported, noParticle);
 
             String wallTorchName = BlockTypes.TORCH.companionName(definition.getBlockName());
             Block registeredWallBlock = ModBlocks.registerBlockWithoutItem(wallTorchName, wallBlock);
 
 
-            AbstractBlock.Settings floorSettings = definition.makeSettings();
+            AbstractBlock.Settings floorSettings = BlockSettingsFactory.makeSettings(definition);
             return new WCTorchBlock(floorSettings, definition, registeredWallBlock, allowUnsupported, noParticle);
         }
     }

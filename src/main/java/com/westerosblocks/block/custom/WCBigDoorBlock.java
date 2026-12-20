@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.block.blockentity.custom.WCBigDoorBlockEntity;
 import com.westerosblocks.data.BlockDefinition;
@@ -128,7 +129,7 @@ public class WCBigDoorBlock extends Block implements WCBlockDef, BlockEntityProv
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            return new WCBigDoorBlock(definition.makeSettings(), definition, definition.isLocked());
+            return new WCBigDoorBlock(BlockSettingsFactory.makeSettings(definition), definition, definition.isLocked());
         }
     }
 

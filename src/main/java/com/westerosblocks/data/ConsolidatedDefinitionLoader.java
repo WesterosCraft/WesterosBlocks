@@ -236,17 +236,6 @@ public class ConsolidatedDefinitionLoader {
             return false;
         }
 
-        // Initialize the definition after loading (normalizes textures, inherits properties, etc.)
-        try {
-            definition.doInit();
-            WesterosBlocks.LOGGER.debug("Initialized block definition: {}", definition.getBlockName());
-        } catch (Exception e) {
-            WesterosBlocks.LOGGER.error("Failed to initialize block definition '{}'",
-                definition.getBlockName(), e);
-            error("Block '" + definition.getBlockName() + "' (blocks[" + index + "]) failed to initialize: " + e);
-            return false;
-        }
-
         if (definitions.containsKey(definition.getBlockName())) {
             error("Duplicate blockName '" + definition.getBlockName() + "' (blocks[" + index + "])");
         }

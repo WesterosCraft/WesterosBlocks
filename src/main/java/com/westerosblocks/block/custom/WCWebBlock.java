@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.utils.ModProperties;
 
@@ -61,7 +62,7 @@ public class WCWebBlock extends CobwebBlock implements WCBlockDef {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
             // Web blocks never collide.
-            AbstractBlock.Settings settings = definition.makeSettings().noCollision();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition).noCollision();
             ModProperties.StateProperty stateProperty = definition.buildStateProperty();
 
             boolean doToggleOnUse = definition.toggleOnUse();

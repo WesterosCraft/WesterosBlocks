@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.mojang.serialization.MapCodec;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.AbstractBlock;
@@ -16,7 +17,7 @@ public class WCSandBlock extends FallingBlock implements WCBlockDef {
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition);
             // TODO: Add getDustColor() getter to BlockDefinition
             int dustColor = 14406560; // Default sand dust color
             return new WCSandBlock(settings, definition, dustColor);

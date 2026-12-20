@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.block.shape.Box;
 import com.westerosblocks.block.shape.FacingShapes;
 import com.westerosblocks.data.BlockDefinition;
@@ -40,7 +41,7 @@ public class WCCuboidNSEWStackBlock extends WCCuboidBlock implements WCBlockDef 
     public static class Factory extends BlockFactory {
         @Override
         public Block buildBlockClass(BlockDefinition definition) {
-            AbstractBlock.Settings settings = definition.makeSettings().nonOpaque();
+            AbstractBlock.Settings settings = BlockSettingsFactory.makeSettings(definition).nonOpaque();
             boolean doAllowHalfBreak = definition.isAllowHalfBreak();
 
             return new WCCuboidNSEWStackBlock(settings, definition, doAllowHalfBreak);

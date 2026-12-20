@@ -1,5 +1,6 @@
 package com.westerosblocks.block.custom;
 
+import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
 import net.minecraft.block.Block;
 
@@ -13,7 +14,7 @@ public abstract class BlockFactory {
     /**
      * Builds a block instance from a BlockDefinition (primary method for JSON-based blocks).
      * This method should:
-     * 1. Call definition.makeSettings() to build block settings
+     * 1. Call BlockSettingsFactory.makeSettings(definition) to build block settings
      * 2. Call definition.buildStateProperty() to get state property
      * 3. Extract block-specific properties from definition
      * 4. Create and return the block instance

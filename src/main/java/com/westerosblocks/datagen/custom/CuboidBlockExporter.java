@@ -16,7 +16,7 @@ public class CuboidBlockExporter extends BaseBlockExporter {
     public static void registerCustomCuboidBlock(BlockStateModelGenerator generator, Block block, BlockDefinition definition) {
         List<StateVariant> states = definition.getStates();
         if (states == null || states.isEmpty()) {
-            throw new IllegalStateException("Block definition states should never be null/empty after doInit() for block: " + getBlockName(block));
+            throw new IllegalStateException("Block definition states should never be null/empty after resolving for block: " + getBlockName(block));
         }
 
         int rotationCount = definition.hasRotateRandom() ? 4 : 1;
