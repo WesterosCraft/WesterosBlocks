@@ -15,8 +15,8 @@ below).
 - The client mod is **WesterosContinuity**, a fork of **Continuity** (Fabric).
   It reads OptiFine-format CTM `.properties` files. It is not a Gradle
   dependency, so `runClient` shows plain textures. That is expected.
-- The mod ships 1,403 `.properties` files (1,339 in the `westerosblocks`
-  namespace, 64 in `minecraft`) and about 13,200 tile PNGs, almost all 32x32.
+- The mod ships 1,374 `.properties` files (1,314 in the `westerosblocks`
+  namespace, 60 in `minecraft`) and about 11,700 tile PNGs, almost all 32x32.
 - The fork adds two properties: `connect_to_tag=<block tag>` and
   `connect_to_states=<property>[,<property>...]`. The key is
   **`connect_to_states` (plural)** in the code. The Modrinth page and the old
@@ -314,18 +314,15 @@ fixes change how existing builds look.
    Their intent is to tile the interior CTM tile (26) with a repeat pattern.
    The likely fix is `matchTiles=./26`, the same form the bark files use.
    Untested; it changes how existing grassy and muddy sand surfaces look.
-2. **The connected wood and plank textures are not wired up (36 files).**
+2. **Connected wood and plank textures: removed.** The 32 files
    `wood/*/woodctm.properties`, `wood/*/plankctm.properties` (14 colors each)
-   and `minecraft/optifine/ctm/{oak,birch,spruce,jungle}_planks-woodctm.properties`
-   match `wood/<color>/woodctm`, `wood/<color>/plankctm` and
-   `minecraft:block/<wood>_planks-woodctm`. No block or model uses those
-   textures, and the base PNGs are not in the repo. On 1.18.2 the wood sets used
-   them through `altTextures` (for example
-   `"solid": ["wood/oak/all", "wood/oak/all", "wood/oak/woodctm"]`) and a
-   `westeros_ctm` `.mcmeta`. The port's wood sets use `cut`/`base` states with
-   `all_lines`/`all` instead. So the `wood_ctm` and `plank_ctm` tags currently
-   connect nothing. Decide whether connected wood should come back before
-   deleting or rewiring these.
+   and `minecraft/optifine/ctm/{oak,birch,spruce,jungle}_planks-woodctm.properties`,
+   their 1,504 tiles and the 6 leftover trigger textures were deleted in
+   December 2026. No block or model had used them since the 1.18.2 port, where
+   the wood sets reached them through `altTextures` (for example
+   `"solid": ["wood/oak/all", "wood/oak/all", "wood/oak/woodctm"]`). The art is
+   in git history (last present in commit `4a31e56c9`). The `wood_ctm` and
+   `plank_ctm` block tags are still generated and connect nothing.
 3. **Orphaned roofing files (6 files).** `roofing/tiles/tiles_0` to `tiles_5`
    match `westerosblocks:block/roofing/tiles/tiles_N`, which does not exist.
    They look left over from before the roofing rename (commit `ad98a803`);
