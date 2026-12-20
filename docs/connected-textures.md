@@ -305,15 +305,16 @@ and against `definitions/WesterosBlocks.json`. None of them crash; they make
 some files do nothing. Confirm in game before fixing, and remember that some
 fixes change how existing builds look.
 
-1. **Interior repeat patterns never apply (5 files).** These nested files from
-   the `westeros_ctm+pattern` conversion use `matchTiles=26`, which resolves
-   to `minecraft:block/26`, a texture that does not exist:
+1. **Fixed: interior repeat patterns never applied (5 files).** These nested
+   files from the `westeros_ctm+pattern` conversion used `matchTiles=26`,
+   which resolved to `minecraft:block/26`, a texture that does not exist:
    `ctm/westerosctmpattern/26.properties`,
    `grassy_sand/side_a/26.properties`, `grassy_sand/side_b/26.properties`,
    `grassy_sand/side_default/26.properties`, `muddy_sand/side/26.properties`.
    Their intent is to tile the interior CTM tile (26) with a repeat pattern.
-   The likely fix is `matchTiles=./26`, the same form the bark files use.
-   Untested; it changes how existing grassy and muddy sand surfaces look.
+   They now use `matchTiles=./26`, the same form the bark files use. Tested
+   2026-12-20 in the CTM test world with solid walls: only fully surrounded
+   centre tiles change, and large grassy and muddy sand walls look less tiled.
 2. **Connected wood and plank textures: removed.** The 32 files
    `wood/*/woodctm.properties`, `wood/*/plankctm.properties` (14 colors each)
    and `minecraft/optifine/ctm/{oak,birch,spruce,jungle}_planks-woodctm.properties`,
