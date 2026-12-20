@@ -67,9 +67,13 @@ public class BlockSetDefinition {
     @SerializedName("resistance")
     private Float resistance;
 
-    /** Light opacity (0-15) */
+    /** Light opacity (0-15); only block types that read it (solid) receive it */
     @SerializedName("lightOpacity")
     private Integer lightOpacity;
+
+    /** False turns ambient occlusion off on every variant (see BlockDefinition). */
+    @SerializedName("ambientOcclusion")
+    private Boolean ambientOcclusion;
 
     /** Harvest level requirements */
     @SerializedName("harvestLevel")
@@ -211,6 +215,7 @@ public class BlockSetDefinition {
     public String getSoundGroup() { return soundGroup; }
     public Float getResistance() { return resistance; }
     public Integer getLightOpacity() { return lightOpacity; }
+    public Boolean getAmbientOcclusion() { return ambientOcclusion; }
     public List<HarvestLevel> getHarvestLevel() { return harvestLevel; }
     public String getCreativeTab() { return creativeTab; }
     public List<String> getCustomTags() { return customTags; }

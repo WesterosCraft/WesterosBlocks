@@ -1,5 +1,6 @@
 {
   "parent": "westerosblocks:block/untinted/stairs",
+  "ambientocclusion": false,
   "textures": {
     "bottom": "westerosblocks:block/snow/top_bottom",
     "particle": "westerosblocks:block/snow/top_bottom",

@@ -313,4 +313,20 @@ public class ModModels {
                 ModTextureKey.DOWN_OVERLAY, ModTextureKey.UP_OVERLAY, ModTextureKey.NORTH_OVERLAY,
                 ModTextureKey.SOUTH_OVERLAY, ModTextureKey.EAST_OVERLAY, ModTextureKey.WEST_OVERLAY, TextureKey.PARTICLE);
     }
+
+    /**
+     * The model collector to upload a block's models to. With ambient occlusion off it adds
+     * {@code "ambientocclusion": false} to each model, as 1.18.2's noocclusion parents did.
+     */
+    public static java.util.function.BiConsumer<Identifier, java.util.function.Supplier<com.google.gson.JsonElement>> collector(
+            net.minecraft.data.client.BlockStateModelGenerator generator, boolean ambientOcclusion) {
+        if (ambientOcclusion) {
+            return generator.modelCollector;
+        }
+        return (id, json) -> generator.modelCollector.accept(id, () -> {
+            com.google.gson.JsonObject model = json.get().getAsJsonObject();
+            model.addProperty("ambientocclusion", false);
+            return model;
+        });
+    }
 }

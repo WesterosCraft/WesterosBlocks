@@ -10,7 +10,6 @@ import com.google.gson.annotations.SerializedName;
  * <pre>
  * {"options": {"unconnect": false, "noUvlock": true}}
  * {"options": {"barsModel": true, "legacyModel": true}}
- * {"options": {"plantId": "blue_bells"}}
  * </pre>
  */
 public class OptionsProperties {
@@ -32,7 +31,6 @@ public class OptionsProperties {
         this.noParticle = other.noParticle;
         this.locked = other.locked;
         this.alwaysOn = other.alwaysOn;
-        this.plantId = other.plantId;
         this.noInWeb = other.noInWeb;
         this.noClimb = other.noClimb;
         this.toggleOnUse = other.toggleOnUse;
@@ -93,10 +91,6 @@ public class OptionsProperties {
     // Furnace properties
     @SerializedName("alwaysOn")
     private Boolean alwaysOn;
-
-    // Flowerpot properties
-    @SerializedName("plantId")
-    private String plantId;
 
     // Web properties
     @SerializedName("noInWeb")
@@ -197,10 +191,6 @@ public class OptionsProperties {
 
     public Boolean getAlwaysOn() {
         return alwaysOn;
-    }
-
-    public String getPlantId() {
-        return plantId;
     }
 
     public Boolean getNoInWeb() {
@@ -306,10 +296,6 @@ public class OptionsProperties {
 
     public void setAlwaysOn(Boolean alwaysOn) {
         this.alwaysOn = alwaysOn;
-    }
-
-    public void setPlantId(String plantId) {
-        this.plantId = plantId;
     }
 
     public void setNoInWeb(Boolean noInWeb) {

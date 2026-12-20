@@ -10,8 +10,7 @@
       "textures": [
         "ashlar_smooth/black/arrow_slit"
       ],
-      "nonOpaque": true,
-      "lightOpacity": 0
+      "nonOpaque": true
     },
     {
       "blockName": "awning_red",
@@ -2504,7 +2503,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -2680,7 +2678,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -2856,7 +2853,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -3032,7 +3028,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -3208,7 +3203,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -3384,7 +3378,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -3560,7 +3553,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -3736,7 +3728,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -3912,7 +3903,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -4088,7 +4078,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -4264,7 +4253,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -4440,7 +4428,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -4616,7 +4603,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -4792,7 +4778,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -4968,7 +4953,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -5144,7 +5128,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -5320,7 +5303,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -5496,7 +5478,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -5672,7 +5653,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -5848,7 +5828,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -6024,7 +6003,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -6200,7 +6178,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -6376,7 +6353,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -6552,7 +6528,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -6728,7 +6703,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -6904,7 +6878,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -7080,7 +7053,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -7256,7 +7228,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -7432,7 +7403,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -7608,7 +7578,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -7784,7 +7753,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -7960,7 +7928,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0,
@@ -8085,7 +8052,6 @@
         }
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "boundingBox": {
         "xMin": 0,
         "xMax": 1,
@@ -8289,7 +8255,6 @@
         "cuboid_block/horseshoes"
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "boundingBox": {
         "xMin": 0,
         "xMax": 1,
@@ -8323,7 +8288,6 @@
         "cuboid_block/rack_bottom"
       ],
       "renderLayer": "cutout",
-      "lightOpacity": 0,
       "boundingBox": {
         "xMin": 0,
         "xMax": 1,
@@ -35003,7 +34967,6 @@
       "renderLayer": "translucent",
       "nonOpaque": true,
       "alphaRender": true,
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0.3125,
@@ -35497,7 +35460,6 @@
       "renderLayer": "translucent",
       "nonOpaque": true,
       "alphaRender": true,
-      "lightOpacity": 0,
       "cuboids": [
         {
           "xMin": 0.3125,
@@ -35682,7 +35644,6 @@
       ],
       "renderLayer": "cutout",
       "nonOpaque": true,
-      "lightOpacity": 0,
       "boundingBox": {
         "xMin": 0,
         "xMax": 1,
@@ -36777,9 +36738,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Blue Bells",
-      "options": {
-        "plantId": "blue_bells"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -36793,9 +36751,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Blue Chicory",
-      "options": {
-        "plantId": "blue_chicory"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -36834,9 +36789,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Blue Flax",
-      "options": {
-        "plantId": "blue_flax"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -36875,9 +36827,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Blue Forget-me-nots",
-      "options": {
-        "plantId": "blue_forgetmenots"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -36916,9 +36865,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Blue Hyacinth",
-      "options": {
-        "plantId": "blue_hyacinth"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -36957,9 +36903,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Blue Orchid",
-      "options": {
-        "plantId": "blue_orchid"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -36991,9 +36934,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Blue Swamp Bells",
-      "options": {
-        "plantId": "blue_swamp_bells"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -37007,9 +36947,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Bracken",
-      "options": {
-        "plantId": "bracken"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37076,9 +37013,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "GRAY",
       "label": "Potted Brown Mushroom 1",
-      "options": {
-        "plantId": "brown_mushroom_1"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -37092,9 +37026,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_CYAN",
       "label": "Potted Brown Mushroom 13",
-      "options": {
-        "plantId": "brown_mushroom_13"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -37108,9 +37039,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_LIGHT_GRAY",
       "label": "Potted Brown Mushroom 3",
-      "options": {
-        "plantId": "brown_mushroom_3"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -37124,9 +37052,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "CYAN",
       "label": "Potted Brown Mushroom 6",
-      "options": {
-        "plantId": "brown_mushroom_6"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -37140,9 +37065,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Cattails",
-      "options": {
-        "plantId": "cattails"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37210,9 +37132,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "IRON_GRAY",
       "label": "Potted Cow Parsely",
-      "options": {
-        "plantId": "cow_parsely"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37237,9 +37156,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Dead Bracken",
-      "options": {
-        "plantId": "dead_bracken"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37334,9 +37250,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "BROWN",
       "label": "Potted Dead bush",
-      "options": {
-        "plantId": "dead_bush"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37368,9 +37281,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "BROWN",
       "label": "Potted Dead Scrub Grass",
-      "options": {
-        "plantId": "dead_scrub_grass"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37444,9 +37354,6 @@
       "creativeTab": "westeros_crops_herbs_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Dock Leaf",
-      "options": {
-        "plantId": "dock_leaf"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37471,9 +37378,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "DARK_DULL_PINK",
       "label": "Potted Fireweed",
-      "options": {
-        "plantId": "fireweed"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37512,9 +37416,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "PALE_GREEN",
       "label": "Potted Grass",
-      "options": {
-        "plantId": "fern"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37568,9 +37469,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Green Leafy Herb",
-      "options": {
-        "plantId": "green_leafy_herb"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -37584,9 +37482,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Green Scrub Grass",
-      "options": {
-        "plantId": "green_scrub_grass"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37639,9 +37534,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Green Spiny Herb",
-      "options": {
-        "plantId": "green_spiny_herb"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37687,9 +37579,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Heather",
-      "options": {
-        "plantId": "heather"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37728,9 +37617,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Lady Fern",
-      "options": {
-        "plantId": "lady_fern"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37769,9 +37655,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "DARK_DULL_PINK",
       "label": "Potted Magenta Roses",
-      "options": {
-        "plantId": "magenta_roses"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37810,9 +37693,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Meadow Fescue",
-      "options": {
-        "plantId": "meadow_fescue"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37837,9 +37717,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Nettle",
-      "options": {
-        "plantId": "nettle"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37871,9 +37748,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Orange Bells",
-      "options": {
-        "plantId": "orange_bells"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -37887,9 +37761,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Orange Bog Asphodel",
-      "options": {
-        "plantId": "orange_bog_asphodel"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37928,9 +37799,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Orange Marigolds",
-      "options": {
-        "plantId": "orange_marigolds"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37969,9 +37837,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Orange Sun Star",
-      "options": {
-        "plantId": "orange_sun_star"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -37996,9 +37861,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Orange Trollius",
-      "options": {
-        "plantId": "orange_trollius"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38023,9 +37885,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Pink Allium",
-      "options": {
-        "plantId": "pink_allium"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38064,9 +37923,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Pink Primrose",
-      "options": {
-        "plantId": "pink_primrose"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38091,9 +37947,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_PURPLE",
       "label": "Potted Pink Roses",
-      "options": {
-        "plantId": "pink_roses"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38132,9 +37985,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Pink Sweet Peas",
-      "options": {
-        "plantId": "pink_sweet_peas"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38148,9 +37998,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Pink Thistle",
-      "options": {
-        "plantId": "pink_thistle"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38189,9 +38036,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Pink Tulips",
-      "options": {
-        "plantId": "pink_tulips"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38230,9 +38074,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Pink Wildflowers",
-      "options": {
-        "plantId": "pink_wildflowers"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38246,9 +38087,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Purple Alpine Sow-thistle",
-      "options": {
-        "plantId": "purple_alpine_sowthistle"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38287,9 +38125,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BLUE",
       "label": "Potted Purple Foxglove",
-      "options": {
-        "plantId": "purple_foxglove"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38328,9 +38163,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Purple Lavender",
-      "options": {
-        "plantId": "purple_lavender"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38362,9 +38194,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Purple Pansies",
-      "options": {
-        "plantId": "purple_pansies"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38403,9 +38232,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "DARK_DULL_PINK",
       "label": "Potted Purple Roses",
-      "options": {
-        "plantId": "purple_roses"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38444,9 +38270,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted Purple Violets",
-      "options": {
-        "plantId": "purple_violets"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38478,9 +38301,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Red Aster",
-      "options": {
-        "plantId": "red_aster"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38519,9 +38339,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Red Carnations",
-      "options": {
-        "plantId": "red_carnations"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38560,9 +38377,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Red Chrysanthemum",
-      "options": {
-        "plantId": "red_chrysanthemum"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38576,9 +38390,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Red Dark Roses",
-      "options": {
-        "plantId": "red_dark_roses"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38617,9 +38428,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Red Fern",
-      "options": {
-        "plantId": "red_fern"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38651,9 +38459,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Red Flowering Spiny Herb",
-      "options": {
-        "plantId": "red_flowering_spiny_herb"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38667,9 +38472,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "DIRT_BROWN",
       "label": "Potted Red Mushroom 1",
-      "options": {
-        "plantId": "red_mushroom_1"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38683,9 +38485,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "BROWN",
       "label": "Potted Red Mushroom 2",
-      "options": {
-        "plantId": "red_mushroom_2"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38699,9 +38498,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "GRAY",
       "label": "Potted Red Mushroom 3",
-      "options": {
-        "plantId": "red_mushroom_3"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38715,9 +38511,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_RED",
       "label": "Potted Red Mushroom 7",
-      "options": {
-        "plantId": "red_mushroom_7"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38731,9 +38524,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "DIRT_BROWN",
       "label": "Potted Red Mushroom 8",
-      "options": {
-        "plantId": "red_mushroom_8"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38747,9 +38537,6 @@
       "creativeTab": "westeros_grasses_shrubs_tab",
       "mapColor": "TERRACOTTA_PINK",
       "label": "Potted Red Mushroom 9",
-      "options": {
-        "plantId": "red_mushroom_9"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38763,9 +38550,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Red Poppies",
-      "options": {
-        "plantId": "red_poppies"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38790,9 +38574,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "DARK_CRIMSON",
       "label": "Potted Red Roses",
-      "options": {
-        "plantId": "red_roses"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38831,9 +38612,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Red Sorrel",
-      "options": {
-        "plantId": "red_sorrel"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -38847,9 +38625,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BLACK",
       "label": "Potted Red Sourleaf Bush",
-      "options": {
-        "plantId": "red_sourleaf_bush"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38874,9 +38649,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GRAY",
       "label": "Potted Red Tulips",
-      "options": {
-        "plantId": "red_tulips"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38915,9 +38687,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_CYAN",
       "label": "Potted White Chamomile",
-      "options": {
-        "plantId": "white_chamomile"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38949,9 +38718,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "GRAY",
       "label": "Potted White Daisies",
-      "options": {
-        "plantId": "white_daisies"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -38990,9 +38756,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "DEEPSLATE_GRAY",
       "label": "Potted White Lily-of-the-valley",
-      "options": {
-        "plantId": "white_lilyofthevalley"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -39006,9 +38769,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "DEEPSLATE_GRAY",
       "label": "Potted White Peony",
-      "options": {
-        "plantId": "white_peony"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -39022,9 +38782,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "STONE_GRAY",
       "label": "Potted White Roses",
-      "options": {
-        "plantId": "white_roses"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39063,9 +38820,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Bedstraw",
-      "options": {
-        "plantId": "yellow_bedstraw"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39097,9 +38851,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Bells",
-      "options": {
-        "plantId": "yellow_bells"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -39113,9 +38864,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Buttercups",
-      "options": {
-        "plantId": "yellow_buttercups"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39154,9 +38902,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Daffodils",
-      "options": {
-        "plantId": "yellow_daffodils"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39195,9 +38940,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Daisies",
-      "options": {
-        "plantId": "yellow_daisies"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39222,9 +38964,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Dandelions",
-      "options": {
-        "plantId": "yellow_dandelions"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39256,9 +38995,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Hellebore",
-      "options": {
-        "plantId": "yellow_hellebore"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39283,9 +39019,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_LIME",
       "label": "Potted Yellow Lupine",
-      "options": {
-        "plantId": "yellow_lupine"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39324,9 +39057,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_LIME",
       "label": "Potted Yellow Roses",
-      "options": {
-        "plantId": "yellow_roses"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39365,9 +39095,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Rudbeckia",
-      "options": {
-        "plantId": "yellow_rudbeckia"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -39381,9 +39108,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "OAK_TAN",
       "label": "Potted Yellow Sunflower",
-      "options": {
-        "plantId": "yellow_sunflower"
-      },
       "randomTextures": [
         {
           "textures": [
@@ -39415,9 +39139,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_GREEN",
       "label": "Potted Yellow Tansy",
-      "options": {
-        "plantId": "yellow_tansy"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -39431,9 +39152,6 @@
       "creativeTab": "westeros_flowers_tab",
       "mapColor": "TERRACOTTA_BROWN",
       "label": "Potted Yellow Wildflowers",
-      "options": {
-        "plantId": "yellow_wildflowers"
-      },
       "textures": [
         "minecraft:block/dirt",
         "minecraft:block/flower_pot",
@@ -43322,8 +43040,7 @@
         {
           "text": "Typically used to enhance water sources such as waterfalls and rapids."
         }
-      ],
-      "particle": "foam"
+      ]
     },
     {
       "blockName": "cosy_smoke_particle_emitter",
@@ -43340,8 +43057,7 @@
         "zMin": 0.25,
         "zMax": 0.75
       },
-      "customItemTexture": true,
-      "particle": "cosy_smoke"
+      "customItemTexture": true
     },
     {
       "blockName": "signal_smoke_particle_emitter",
@@ -43358,8 +43074,7 @@
         "zMin": 0.25,
         "zMax": 0.75
       },
-      "customItemTexture": true,
-      "particle": "signal_smoke"
+      "customItemTexture": true
     },
     {
       "blockName": "bat_particle_emitter",
@@ -43376,8 +43091,7 @@
         "zMin": 0.25,
         "zMax": 0.75
       },
-      "customItemTexture": true,
-      "particle": "bat"
+      "customItemTexture": true
     },
     {
       "blockName": "butterfly_particle_emitter",
@@ -43394,8 +43108,7 @@
         "zMin": 0.25,
         "zMax": 0.75
       },
-      "customItemTexture": true,
-      "particle": "butterfly"
+      "customItemTexture": true
     },
     {
       "blockName": "blue_bells",
@@ -47508,8 +47221,7 @@
         "seat/side"
       ],
       "renderLayer": "cutout",
-      "nonOpaque": true,
-      "lightOpacity": 0
+      "nonOpaque": true
     },
     {
       "blockName": "stool_cushion",
@@ -47531,8 +47243,7 @@
         "seat/side_cushion"
       ],
       "renderLayer": "cutout",
-      "nonOpaque": true,
-      "lightOpacity": 0
+      "nonOpaque": true
     },
     {
       "blockName": "turnip_basket_slab",
@@ -62706,8 +62417,7 @@
       "textures": [
         "tables/wood_table_oak"
       ],
-      "renderLayer": "cutout",
-      "woodType": "oak"
+      "renderLayer": "cutout"
     },
     {
       "blockName": "table_birch",
@@ -62719,8 +62429,7 @@
       "textures": [
         "tables/wood_table_birch"
       ],
-      "renderLayer": "cutout",
-      "woodType": "birch"
+      "renderLayer": "cutout"
     },
     {
       "blockName": "table_jungle",
@@ -62732,8 +62441,7 @@
       "textures": [
         "tables/wood_table_jungle"
       ],
-      "renderLayer": "cutout",
-      "woodType": "birch"
+      "renderLayer": "cutout"
     },
     {
       "blockName": "table_northern",
@@ -62745,8 +62453,7 @@
       "textures": [
         "tables/wood_table_northern"
       ],
-      "renderLayer": "cutout",
-      "woodType": "birch"
+      "renderLayer": "cutout"
     },
     {
       "blockName": "table_spruce",
@@ -62758,8 +62465,7 @@
       "textures": [
         "tables/wood_table_spruce"
       ],
-      "renderLayer": "cutout",
-      "woodType": "birch"
+      "renderLayer": "cutout"
     },
     {
       "blockName": "ctm_compact",

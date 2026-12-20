@@ -218,7 +218,7 @@
     },
     "ambientOcclusion": {
       "type": "boolean",
-      "description": "Enable ambient occlusion"
+      "description": "False turns ambient occlusion off on every variant (see the block definition schema)"
     },
     "nonOpaque": {
       "type": "boolean",
@@ -463,10 +463,6 @@
         "alwaysOn": {
           "type": "boolean",
           "description": "Furnace: always show lit state"
-        },
-        "plantId": {
-          "type": "string",
-          "description": "Flowerpot: ID of the plant to display"
         },
         "noInWeb": {
           "type": "boolean",

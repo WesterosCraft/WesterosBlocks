@@ -130,11 +130,16 @@ public class BlockSetExpander {
         if (blockSet.getHardness() != null) def.hardness = blockSet.getHardness();
         if (blockSet.getSoundGroup() != null) def.soundGroup = blockSet.getSoundGroup();
         if (blockSet.getResistance() != null) def.resistance = blockSet.getResistance();
-        if (blockSet.getLightOpacity() != null) def.lightOpacity = blockSet.getLightOpacity();
+        // lightOpacity reaches only the variants whose type reads it (the solid variant).
+        if (blockSet.getLightOpacity() != null && BlockTypes.get(def.blockType) != null
+                && BlockTypes.get(def.blockType).reads("lightOpacity")) {
+            def.lightOpacity = blockSet.getLightOpacity();
+        }
         if (blockSet.getHarvestLevel() != null) def.harvestLevel = blockSet.getHarvestLevel();
         if (blockSet.getCreativeTab() != null) def.creativeTab = blockSet.getCreativeTab();
         if (blockSet.getAlphaRender() != null) def.alphaRender = blockSet.getAlphaRender();
         if (blockSet.getNonOpaque() != null) def.nonOpaque = blockSet.getNonOpaque();
+        if (blockSet.getAmbientOcclusion() != null) def.ambientOcclusion = blockSet.getAmbientOcclusion();
         if (blockSet.getRenderLayer() != null) def.renderLayer = blockSet.getRenderLayer();
         if (blockSet.getColorMult() != null) def.colorMult = blockSet.getColorMult();
         if (blockSet.getMapColor() != null) def.mapColor = blockSet.getMapColor();
@@ -461,7 +466,6 @@ public class BlockSetExpander {
             case "arrow_slit", "arrow_slit_window", "arrow_slit_ornate",
                  "window_frame", "window_frame_mullion" -> {
                 def.nonOpaque = true;
-                def.lightOpacity = 0;
                 def.renderLayer = "cutout";
             }
         }
@@ -480,7 +484,6 @@ public class BlockSetExpander {
 
     private static void addHopperGeometry(BlockDefinition def) {
         def.nonOpaque = true;
-        def.lightOpacity = 0;
         def.cuboids = List.of(
             cuboid(0.3755, 0, 0.3755, 0.6245, 0.275, 0.6245, SIDES_ALL),
             cuboid(0.25, 0.275, 0.25, 0.75, 0.625, 0.75, SIDES_ALL),
@@ -490,7 +493,6 @@ public class BlockSetExpander {
 
     private static void addTipGeometry(BlockDefinition def) {
         def.nonOpaque = true;
-        def.lightOpacity = 0;
         def.cuboids = List.of(
             cuboid(0.3755, 0.625, 0.3755, 0.6245, 1, 0.6245, SIDES_ALL),
             cuboid(0.25, 0.275, 0.25, 0.75, 0.625, 0.75, SIDES_ALL),
@@ -500,13 +502,11 @@ public class BlockSetExpander {
 
     private static void addCarpetGeometry(BlockDefinition def) {
         def.nonOpaque = true;
-        def.lightOpacity = 0;
         def.cuboids = List.of(cuboid(0, 0, 0, 1, 0.0625, 1, SIDES_ALL));
     }
 
     private static void addHollowHopperGeometry(BlockDefinition def) {
         def.nonOpaque = true;
-        def.lightOpacity = 0;
         def.cuboids = List.of(
             cuboid(0.3755, 0.16, 0.3755, 0.6245, 0.275, 0.6245, SIDES_ALL),
             cuboid(0.25, 0.275, 0.25, 0.75, 0.625, 0.75, SIDES_ALL),
@@ -520,7 +520,6 @@ public class BlockSetExpander {
 
     private static void addPathGeometry(BlockDefinition def) {
         def.nonOpaque = true;
-        def.lightOpacity = 0;
         def.cuboids = List.of(cuboid(0, 0, 0, 1, 0.9375, 1, SIDES_ALL));
     }
 }

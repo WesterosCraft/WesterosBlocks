@@ -21,7 +21,7 @@ import java.util.Set;
 final class DefinitionTypeChecker {
     /** Top-level keys only some types read. */
     private static final Set<String> TYPE_SPECIFIC = Set.of(
-        "stack", "woodType", "itemTexture", "customItemTexture", "lightOpacity", "particle", "itemTextureIndex");
+        "stack", "woodType", "itemTexture", "customItemTexture", "lightOpacity", "itemTextureIndex");
 
     /** Option keys every type reads: the "Cyclable" item tooltip, and the climbable tag. */
     private static final Set<String> ALL_TYPES = Set.of("options.toggleOnUse", "options.hasClimb");
@@ -32,21 +32,13 @@ final class DefinitionTypeChecker {
      * Remove an entry once its decision is carried out. Keyed {@code "<type>:<key>"}.
      */
     private static final Map<String, String> AWAITING_DECISION = Map.ofEntries(
-        Map.entry("flowerpot:options.plantId", "never read: the pot doesn't use the plant id"),
-        Map.entry("table:woodType", "never read: tables have no wood type"),
-        Map.entry("particle:particle", "never read: emitters take their particle from their Polytone file"),
         Map.entry("cuboid-ne:itemTexture", "never read: waits on the itemTextureIndex flat-icon work"),
         Map.entry("cuboid-nsew:itemTexture", "never read: waits on the itemTextureIndex flat-icon work"),
         Map.entry("bed:itemTexture", "never read: waits on the itemTextureIndex flat-icon work"),
         Map.entry("cuboid:itemTextureIndex", "never read: to be wired up as flat item icons"),
         Map.entry("cuboid-ne:itemTextureIndex", "never read: to be wired up as flat item icons"),
         Map.entry("cuboid-nsew:itemTextureIndex", "never read: to be wired up as flat item icons"),
-        Map.entry("cuboid-nsew-stack:itemTextureIndex", "never read: to be wired up as flat item icons"),
-        Map.entry("cuboid:lightOpacity", "never read: only solid blocks read it (always 0 here)"),
-        Map.entry("cuboid-ne:lightOpacity", "never read: only solid blocks read it (always 0 here)"),
-        Map.entry("pane:lightOpacity", "never read: only solid blocks read it (always 0 here)"),
-        Map.entry("slab:lightOpacity", "never read: only solid blocks read it (always 0 here)"),
-        Map.entry("arrow-slit:lightOpacity", "never read: only solid blocks read it (always 0 here)"));
+        Map.entry("cuboid-nsew-stack:itemTextureIndex", "never read: to be wired up as flat item icons"));
 
     private DefinitionTypeChecker() {}
 

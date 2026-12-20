@@ -93,7 +93,7 @@ public class SlabBlockExporter extends BaseBlockExporter {
         RandomTextureVariant set = state.getRandomTextureSet(setIdx);
         if (set == null || set.getTextureCount() == 0) {
             generateSlabModelsWithTextures(generator, block, fname, setIdx,
-                new String[]{"missing"}, false, false, null);
+                new String[]{"missing"}, false, false, null, definition.hasAmbientOcclusion());
             return;
         }
 
@@ -106,13 +106,13 @@ public class SlabBlockExporter extends BaseBlockExporter {
         boolean isOverlay = state.hasOverlayTextures();
 
         generateSlabModelsWithTextures(generator, block, fname, setIdx, textures, isTinted, isOverlay,
-                isOverlay ? state.getOverlayTextures() : null);
+                isOverlay ? state.getOverlayTextures() : null, definition.hasAmbientOcclusion());
     }
 
     private static void generateSlabModelsWithTextures(BlockStateModelGenerator generator, Block block,
                                                        String fname, int setIdx, String[] textures,
                                                        boolean isTinted, boolean isOverlay,
-                                                       List<String> overlayTextures) {
+                                                       List<String> overlayTextures, boolean ambientOcclusion) {
         String[] filledTextures = fillTextureArray(textures);
         TextureMap textureMap = ModTextureMap.customAllSides(filledTextures);
 
@@ -140,14 +140,16 @@ public class SlabBlockExporter extends BaseBlockExporter {
             doubleModel = Models.CUBE;
         }
 
+        // 1.18.2 pointed tinted no-occlusion slabs at a missing parent, so only untinted ones change.
+        var collector = ModModels.collector(generator, ambientOcclusion || isTinted);
         Identifier bottomModelId = createNestedModelId(block, getModelName(fname, setIdx, "bottom"));
-        bottomModel.upload(bottomModelId, textureMap, generator.modelCollector);
+        bottomModel.upload(bottomModelId, textureMap, collector);
 
         Identifier topModelId = createNestedModelId(block, getModelName(fname, setIdx, "top"));
-        topModel.upload(topModelId, textureMap, generator.modelCollector);
+        topModel.upload(topModelId, textureMap, collector);
 
         Identifier doubleModelId = createNestedModelId(block, getModelName(fname, setIdx, "double"));
-        doubleModel.upload(doubleModelId, textureMap, generator.modelCollector);
+        doubleModel.upload(doubleModelId, textureMap, collector);
     }
 
     protected static String getModelName(String fname, int setIdx, String variant) {

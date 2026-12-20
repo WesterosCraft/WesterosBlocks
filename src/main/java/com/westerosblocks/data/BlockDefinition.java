@@ -143,6 +143,13 @@ public class BlockDefinition {
     Boolean nonOpaque;
 
     /**
+     * False turns ambient occlusion off, as in 1.18.2: the block doesn't occlude or block
+     * vision, and untinted slab and stair models render without smooth-lighting shade.
+     */
+    @SerializedName("ambientOcclusion")
+    Boolean ambientOcclusion;
+
+    /**
      * Block has no collision box (can walk through)
      */
     @SerializedName("noCollision")
@@ -192,12 +199,6 @@ public class BlockDefinition {
      */
     @SerializedName("woodType")
     private String woodType;
-
-    /**
-     * Particle type for particle emitter blocks (e.g., "flame", "cascade", "wildfire")
-     */
-    @SerializedName("particle")
-    private String particle;
 
     private transient boolean didInit = false;
 
@@ -441,6 +442,10 @@ public class BlockDefinition {
 
     public boolean isNonOpaque() {
         return Boolean.TRUE.equals(nonOpaque);
+    }
+
+    public boolean hasAmbientOcclusion() {
+        return !Boolean.FALSE.equals(ambientOcclusion);
     }
 
     public boolean isLayerSensitive() {
@@ -696,10 +701,6 @@ public class BlockDefinition {
 
     public boolean isBarsModel() {
         return options != null && Boolean.TRUE.equals(options.getBarsModel());
-    }
-
-    public String getParticle() {
-        return particle != null ? particle : "flame";
     }
 
     /**

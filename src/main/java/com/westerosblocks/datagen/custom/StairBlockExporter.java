@@ -216,7 +216,9 @@ public class StairBlockExporter extends BaseBlockExporter {
             textureMap = ModTextureMap.stairTextures(bottomTex, topTex, sideTex);
         }
 
-        model.upload(modelId, textureMap, generator.modelCollector);
+        model.upload(modelId, textureMap, com.westerosblocks.datagen.ModModels.collector(generator,
+            // 1.18.2 pointed tinted no-occlusion stairs at a missing parent, so only untinted ones change.
+            definition.hasAmbientOcclusion() || isTinted));
         return modelId;
     }
 

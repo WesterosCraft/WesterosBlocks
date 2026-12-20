@@ -65,6 +65,10 @@ final class BlockSettingsFactory {
         if (def.isNonOpaque()) {
             settings = settings.nonOpaque();
         }
+        // 1.18.2: ambientOcclusion false meant noOcclusion() and isViewBlocking(never).
+        if (!def.hasAmbientOcclusion()) {
+            settings = settings.nonOpaque().blockVision((state, world, pos) -> false);
+        }
 
         // Apply collision settings
         if (def.hasNoCollision()) {

@@ -43966,9 +43966,9 @@ muddy_sand_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 veloc
   [1 states #36162b71] opacity=1 collision=[0,0,0..1,0.5,1]
   [1 states #7b7394cf] opacity=0 collision=[0,0,0..1,0.5,1]
   [2 states #1d9b5445] opacity=15 collision=[0,0,0..1,1,1]
-muddy_snow class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow item=westerosblocks:muddy_snow light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=22 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-muddy_snow_alt class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_alt item=westerosblocks:muddy_snow_alt light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-muddy_snow_alt_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_alt_layer item=westerosblocks:muddy_snow_alt_layer light=0 hardness=2.0 toolRequired=false opaque=true mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false
+muddy_snow class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow item=westerosblocks:muddy_snow light=0 hardness=2.0 toolRequired=false opaque=false opacity=1 mapColor=22 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
+muddy_snow_alt class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_alt item=westerosblocks:muddy_snow_alt light=0 hardness=2.0 toolRequired=false opaque=false opacity=1 mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
+muddy_snow_alt_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_alt_layer item=westerosblocks:muddy_snow_alt_layer light=0 hardness=2.0 toolRequired=false opaque=false mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false
   [1 states #684a9d7d] opacity=1 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #74de8868] opacity=0 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #95c0b56f] opacity=1 solid=false blocksMovement=false collision=[0,0,0..1,0.125,1] outline=[0,0,0..1,0.25,1]
@@ -43983,15 +43983,15 @@ muddy_snow_alt_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0.
   [1 states #4c90e421] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.625,1] outline=[0,0,0..1,0.75,1]
   [1 states #af138529] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
   [1 states #3756032d] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
-  [2 states #aacca101] opacity=15 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
-muddy_snow_alt_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_alt_slab item=westerosblocks:muddy_snow_alt_slab light=0 hardness=2.0 toolRequired=false opaque=true mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
+  [2 states #aacca101] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
+muddy_snow_alt_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_alt_slab item=westerosblocks:muddy_snow_alt_slab light=0 hardness=2.0 toolRequired=false opaque=false mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #97d67d87] opacity=1 collision=[0,0.5,0..1,1,1]
   [1 states #091368f3] opacity=0 collision=[0,0.5,0..1,1,1]
   [1 states #36162b71] opacity=1 collision=[0,0,0..1,0.5,1]
   [1 states #7b7394cf] opacity=0 collision=[0,0,0..1,0.5,1]
-  [2 states #1d9b5445] opacity=15 collision=[0,0,0..1,1,1]
-muddy_snow_dark class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_dark item=westerosblocks:muddy_snow_dark light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=44 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-muddy_snow_dark_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_dark_layer item=westerosblocks:muddy_snow_dark_layer light=0 hardness=2.0 toolRequired=false opaque=true mapColor=44 sound=snow piston=NORMAL replaceable=false randomTicks=false
+  [2 states #1d9b5445] opacity=1 collision=[0,0,0..1,1,1]
+muddy_snow_dark class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_dark item=westerosblocks:muddy_snow_dark light=0 hardness=2.0 toolRequired=false opaque=false opacity=1 mapColor=44 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
+muddy_snow_dark_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_dark_layer item=westerosblocks:muddy_snow_dark_layer light=0 hardness=2.0 toolRequired=false opaque=false mapColor=44 sound=snow piston=NORMAL replaceable=false randomTicks=false
   [1 states #684a9d7d] opacity=1 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #74de8868] opacity=0 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #95c0b56f] opacity=1 solid=false blocksMovement=false collision=[0,0,0..1,0.125,1] outline=[0,0,0..1,0.25,1]
@@ -44006,15 +44006,15 @@ muddy_snow_dark_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0
   [1 states #4c90e421] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.625,1] outline=[0,0,0..1,0.75,1]
   [1 states #af138529] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
   [1 states #3756032d] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
-  [2 states #aacca101] opacity=15 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
-muddy_snow_dark_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_dark_slab item=westerosblocks:muddy_snow_dark_slab light=0 hardness=2.0 toolRequired=false opaque=true mapColor=44 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
+  [2 states #aacca101] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
+muddy_snow_dark_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_dark_slab item=westerosblocks:muddy_snow_dark_slab light=0 hardness=2.0 toolRequired=false opaque=false mapColor=44 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #97d67d87] opacity=1 collision=[0,0.5,0..1,1,1]
   [1 states #091368f3] opacity=0 collision=[0,0.5,0..1,1,1]
   [1 states #36162b71] opacity=1 collision=[0,0,0..1,0.5,1]
   [1 states #7b7394cf] opacity=0 collision=[0,0,0..1,0.5,1]
-  [2 states #1d9b5445] opacity=15 collision=[0,0,0..1,1,1]
-muddy_snow_light class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_light item=westerosblocks:muddy_snow_light light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-muddy_snow_light_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_light_layer item=westerosblocks:muddy_snow_light_layer light=0 hardness=2.0 toolRequired=false opaque=true mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false
+  [2 states #1d9b5445] opacity=1 collision=[0,0,0..1,1,1]
+muddy_snow_light class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_light item=westerosblocks:muddy_snow_light light=0 hardness=2.0 toolRequired=false opaque=false opacity=1 mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
+muddy_snow_light_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_light_layer item=westerosblocks:muddy_snow_light_layer light=0 hardness=2.0 toolRequired=false opaque=false mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false
   [1 states #684a9d7d] opacity=1 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #74de8868] opacity=0 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #95c0b56f] opacity=1 solid=false blocksMovement=false collision=[0,0,0..1,0.125,1] outline=[0,0,0..1,0.25,1]
@@ -44029,19 +44029,19 @@ muddy_snow_light_layer class=WCLayerBlock states=16 resistance=2.0 slipperiness=
   [1 states #4c90e421] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.625,1] outline=[0,0,0..1,0.75,1]
   [1 states #af138529] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
   [1 states #3756032d] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
-  [2 states #aacca101] opacity=15 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
-muddy_snow_light_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_light_slab item=westerosblocks:muddy_snow_light_slab light=0 hardness=2.0 toolRequired=false opaque=true mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
+  [2 states #aacca101] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
+muddy_snow_light_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_light_slab item=westerosblocks:muddy_snow_light_slab light=0 hardness=2.0 toolRequired=false opaque=false mapColor=6 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #97d67d87] opacity=1 collision=[0,0.5,0..1,1,1]
   [1 states #091368f3] opacity=0 collision=[0,0.5,0..1,1,1]
   [1 states #36162b71] opacity=1 collision=[0,0,0..1,0.5,1]
   [1 states #7b7394cf] opacity=0 collision=[0,0,0..1,0.5,1]
-  [2 states #1d9b5445] opacity=15 collision=[0,0,0..1,1,1]
-muddy_snow_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_slab item=westerosblocks:muddy_snow_slab light=0 hardness=2.0 toolRequired=false opaque=true mapColor=22 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
+  [2 states #1d9b5445] opacity=1 collision=[0,0,0..1,1,1]
+muddy_snow_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/muddy_snow_slab item=westerosblocks:muddy_snow_slab light=0 hardness=2.0 toolRequired=false opaque=false mapColor=22 sound=snow piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #97d67d87] opacity=1 collision=[0,0.5,0..1,1,1]
   [1 states #091368f3] opacity=0 collision=[0,0.5,0..1,1,1]
   [1 states #36162b71] opacity=1 collision=[0,0,0..1,0.5,1]
   [1 states #7b7394cf] opacity=0 collision=[0,0,0..1,0.5,1]
-  [2 states #1d9b5445] opacity=15 collision=[0,0,0..1,1,1]
+  [2 states #1d9b5445] opacity=1 collision=[0,0,0..1,1,1]
 mullendore_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/mullendore_banner item=westerosblocks:mullendore_banner light=0 hardness=1.0 toolRequired=false opaque=false mapColor=6 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #5c19235b] opacity=1 collision=[0.96875,0,0..1,1,1]
   [2 states #9a121c7f] opacity=0 collision=[0.96875,0,0..1,1,1]
@@ -66438,8 +66438,8 @@ smallwood_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperin
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 smoke class=WCWebBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/smoke item=westerosblocks:smoke light=0 hardness=0.0 toolRequired=false opaque=false opacity=1 mapColor=11 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[] outline=[0,0,0..1,1,1]
-snow class=WCSolidBlock states=1 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow item=westerosblocks:snow light=0 hardness=5.0 toolRequired=false opaque=true opacity=15 mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-snow_fence class=WCFenceBlock states=64 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_fence item=westerosblocks:snow_fence light=0 hardness=5.0 toolRequired=false opaque=true mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true
+snow class=WCSolidBlock states=1 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow item=westerosblocks:snow light=0 hardness=5.0 toolRequired=false opaque=false opacity=1 mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
+snow_fence class=WCFenceBlock states=64 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_fence item=westerosblocks:snow_fence light=0 hardness=5.0 toolRequired=false opaque=false mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true
   [2 states #1b986aaf] opacity=1 collision=[0,0,0.375..1,1.5,0.625 0.375,0,0..0.625,1.5,0.375 0.375,0,0.625..0.625,1.5,1] outline=[0,0,0.375..1,1,0.625 0.375,0,0..0.625,1,0.375 0.375,0,0.625..0.625,1,1]
   [2 states #7ad4bb0d] opacity=1 collision=[0.375,0,0..0.625,1.5,1 0.625,0,0.375..1,1.5,0.625] outline=[0.375,0,0..0.625,1,1 0.625,0,0.375..1,1,0.625]
   [2 states #8799985e] opacity=0 collision=[0,0,0.375..1,1.5,0.625 0.375,0,0..0.625,1.5,0.375 0.375,0,0.625..0.625,1.5,1] outline=[0,0,0.375..1,1,0.625 0.375,0,0..0.625,1,0.375 0.375,0,0.625..0.625,1,1]
@@ -66472,7 +66472,7 @@ snow_fence class=WCFenceBlock states=64 resistance=10.0 slipperiness=0.6 velocit
   [2 states #29969f4c] opacity=1 collision=[0.375,0,0.375..0.625,1.5,0.625] outline=[0.375,0,0.375..0.625,1,0.625]
   [2 states #ee0fc589] opacity=0 collision=[0,0,0.375..0.625,1.5,0.625] outline=[0,0,0.375..0.625,1,0.625]
   [2 states #0fd328cb] opacity=0 collision=[0.375,0,0.375..0.625,1.5,0.625] outline=[0.375,0,0.375..0.625,1,0.625]
-snow_layer class=WCLayerBlock states=16 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_layer item=westerosblocks:snow_layer light=0 hardness=5.0 toolRequired=false opaque=true mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false
+snow_layer class=WCLayerBlock states=16 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_layer item=westerosblocks:snow_layer light=0 hardness=5.0 toolRequired=false opaque=false mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false
   [1 states #684a9d7d] opacity=1 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #74de8868] opacity=0 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
   [1 states #95c0b56f] opacity=1 solid=false blocksMovement=false collision=[0,0,0..1,0.125,1] outline=[0,0,0..1,0.25,1]
@@ -66487,14 +66487,14 @@ snow_layer class=WCLayerBlock states=16 resistance=10.0 slipperiness=0.6 velocit
   [1 states #4c90e421] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.625,1] outline=[0,0,0..1,0.75,1]
   [1 states #af138529] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
   [1 states #3756032d] opacity=0 solid=true blocksMovement=true collision=[0,0,0..1,0.75,1] outline=[0,0,0..1,0.875,1]
-  [2 states #aacca101] opacity=15 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
-snow_slab class=WCSlabBlock states=6 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_slab item=westerosblocks:snow_slab light=0 hardness=5.0 toolRequired=false opaque=true mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
+  [2 states #aacca101] opacity=1 solid=true blocksMovement=true collision=[0,0,0..1,0.875,1] outline=[0,0,0..1,1,1]
+snow_slab class=WCSlabBlock states=6 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_slab item=westerosblocks:snow_slab light=0 hardness=5.0 toolRequired=false opaque=false mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #97d67d87] opacity=1 collision=[0,0.5,0..1,1,1]
   [1 states #091368f3] opacity=0 collision=[0,0.5,0..1,1,1]
   [1 states #36162b71] opacity=1 collision=[0,0,0..1,0.5,1]
   [1 states #7b7394cf] opacity=0 collision=[0,0,0..1,0.5,1]
-  [2 states #1d9b5445] opacity=15 collision=[0,0,0..1,1,1]
-snow_stairs class=WCStairBlock states=160 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_stairs item=westerosblocks:snow_stairs light=0 hardness=5.0 toolRequired=false opaque=true mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
+  [2 states #1d9b5445] opacity=1 collision=[0,0,0..1,1,1]
+snow_stairs class=WCStairBlock states=160 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_stairs item=westerosblocks:snow_stairs light=0 hardness=5.0 toolRequired=false opaque=false mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #a11d3593] opacity=1 collision=[0,0,0..1,1,0.5 0,0.5,0.5..1,1,1]
   [2 states #cad31cb8] opacity=0 collision=[0,0,0..1,1,0.5 0,0.5,0.5..1,1,1]
   [4 states #d65787a5] opacity=1 collision=[0,0,0..0.5,1,1 0.5,0,0..1,1,0.5 0.5,0.5,0.5..1,1,1]
@@ -66543,7 +66543,7 @@ snow_stairs class=WCStairBlock states=160 resistance=10.0 slipperiness=0.6 veloc
   [2 states #220652b7] opacity=0 collision=[0.5,0,0..1,1,1 0,0.5,0..0.5,1,1]
   [2 states #33f448e4] opacity=1 collision=[0,0,0..1,0.5,1 0.5,0.5,0..1,1,1]
   [2 states #114160b5] opacity=0 collision=[0,0,0..1,0.5,1 0.5,0.5,0..1,1,1]
-snow_wall class=WCWallBlock states=648 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_wall item=westerosblocks:snow_wall light=0 hardness=5.0 toolRequired=false opaque=true mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false
+snow_wall class=WCWallBlock states=648 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/snow_wall item=westerosblocks:snow_wall light=0 hardness=5.0 toolRequired=false opaque=false mapColor=14 sound=gravel piston=NORMAL replaceable=false randomTicks=false
   [2 states #8d1d465e] opacity=1 solid=true blocksMovement=true collision=[0.25,0,0.25..0.75,1.5,0.75] outline=[0.25,0,0.25..0.75,1,0.75]
   [4 states #e5bf7d45] opacity=1 solid=true blocksMovement=true collision=[0,0,0.3125..0.75,1.5,0.6875 0.25,0,0.25..0.75,1.5,0.3125 0.25,0,0.6875..0.75,1.5,0.75] outline=[0,0,0.3125..0.75,1,0.6875 0.25,0,0.25..0.75,1,0.3125 0.25,0,0.6875..0.75,1,0.75]
   [2 states #662f23ea] opacity=0 solid=true blocksMovement=true collision=[0.25,0,0.25..0.75,1.5,0.75] outline=[0.25,0,0.25..0.75,1,0.75]

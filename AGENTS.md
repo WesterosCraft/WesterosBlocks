@@ -275,8 +275,10 @@ The definitions load strictly, and every problem stops startup and datagen:
   (`data/DefinitionTypeChecker.java`). Each type lists the keys it reads with
   `.reads(...)` in `block/BlockTypes.java`; when a type starts reading a key,
   add it there.
-- Keys that do nothing today but wait on a decision are listed in each
-  checker's `AWAITING_DECISION`. Remove an entry once it is wired up or deleted.
+- Datagen caches its output: if you restore a generated file by hand, delete it
+  before the next `runDatagen`, or the stale copy stays.
+- Keys that do nothing today but wait on a decision are listed in
+  `DefinitionTypeChecker`'s `AWAITING_DECISION`. Remove an entry once it is wired up or deleted.
 
 ## Common tasks
 

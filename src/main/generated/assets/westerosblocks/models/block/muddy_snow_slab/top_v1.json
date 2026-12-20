@@ -1,5 +1,6 @@
 {
   "parent": "westerosblocks:block/untinted/slab_top",
+  "ambientocclusion": false,
   "textures": {
     "down": "westerosblocks:block/muddy_snow/all",
     "east": "westerosblocks:block/muddy_snow/all",

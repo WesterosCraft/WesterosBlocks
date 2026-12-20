@@ -29,14 +29,6 @@ final class DefinitionKeyChecker {
     private static final String DATA_PACKAGE = DefinitionKeyChecker.class.getPackageName();
     private static final Map<Class<?>, Map<String, Field>> FIELDS = new HashMap<>();
 
-    /**
-     * Keys nothing reads that are kept until Jacob decides to wire each up or delete it (see the
-     * "Ignored fields" decision in the block definitions redesign). Remove an entry once its
-     * decision is carried out.
-     */
-    private static final Map<Class<?>, java.util.Set<String>> AWAITING_DECISION = Map.of(
-        // 8 snow and muddy snow block sets. In 1.18.2, false made the block non-occluding.
-        BlockSetDefinition.class, java.util.Set.of("ambientOcclusion"));
 
     private DefinitionKeyChecker() {}
 
@@ -102,9 +94,6 @@ final class DefinitionKeyChecker {
             String keyPath = path.isEmpty() ? key : path + "." + key;
             Field field = fields.get(key);
             if (field == null) {
-                if (AWAITING_DECISION.getOrDefault(cls, java.util.Set.of()).contains(key)) {
-                    continue;
-                }
                 errors.add(where + ": unknown key '" + keyPath + "'; nothing reads it");
             } else {
                 check(e.getValue(), field.getGenericType(), where, keyPath, errors);

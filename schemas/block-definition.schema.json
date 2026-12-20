@@ -355,6 +355,11 @@
           "description": "Block is transparent/non-opaque (lets light through)",
           "default": false
         },
+        "ambientOcclusion": {
+          "type": "boolean",
+          "description": "False: no occlusion, does not block vision, and slab and stair models render without ambient occlusion (1.18.2 behavior)",
+          "default": true
+        },
         "noCollision": {
           "type": "boolean",
           "description": "Block has no collision box (can walk through)",
@@ -501,11 +506,6 @@
         "woodType": {
           "type": "string",
           "description": "Wood type for wooden blocks (e.g., 'oak', 'spruce', 'birch')"
-        },
-        "particle": {
-          "type": "string",
-          "description": "Particle type for particle emitter blocks",
-          "default": "flame"
         },
         "options": {
           "type": ["string", "object"],
@@ -1362,12 +1362,7 @@
     "FlowerpotOptionsProperties": {
       "type": "object",
       "description": "Type properties for flowerpot blocks",
-      "properties": {
-        "plantId": {
-          "type": "string",
-          "description": "ID of plant to display in pot"
-        }
-      },
+      "properties": {},
       "additionalProperties": false
     },
     "WebOptionsProperties": {

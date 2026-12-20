@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/cube",
+  "ambientocclusion": false,
   "textures": {
     "down": "westerosblocks:block/snow/top_bottom",
     "east": "westerosblocks:block/snow/top_bottom",
