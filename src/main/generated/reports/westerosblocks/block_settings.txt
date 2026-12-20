@@ -3386,9 +3386,9 @@ birch_bark_fence class=WCFenceBlock states=64 resistance=2.0 slipperiness=0.6 ve
 birch_beam_brace class=WCMountedSlabBlock states=8 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/birch_beam_brace item=westerosblocks:birch_beam_brace light=0 hardness=3.0 toolRequired=false opaque=true opacity=0 mapColor=13 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [4 states #95078edc] collision=[0,0.75,0..1,1,1]
   [4 states #c4d24180] collision=[0,0,0..1,0.25,1]
-birch_bench class=WCBenchBlock states=48 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/birch_bench item=westerosblocks:birch_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=34 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
-  [24 states #677c0e69] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
-  [24 states #8d5eecbc] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
+birch_bench class=WCBenchBlock states=192 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/birch_bench item=westerosblocks:birch_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=34 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
+  [96 states #112b25f7] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
+  [96 states #1d951f6d] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
 birch_carpet class=WCCuboidBlock states=4 resistance=4.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/birch_carpet item=westerosblocks:birch_carpet light=0 hardness=5.0 toolRequired=false opaque=false mapColor=34 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0,0..1,0.0625,1] outline=same
   [2 states #dd9543ef] opacity=1
   [2 states #0268ef3d] opacity=0
@@ -7220,8 +7220,8 @@ bolton_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 bone_dirt class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/bone_dirt item=westerosblocks:bone_dirt light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=26 sound=grass piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 bones class=WCCuboidNEBlock states=16 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/bones item=westerosblocks:bones light=0 hardness=5.0 toolRequired=false opaque=false mapColor=44 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.03,0..1,0.039,1] outline=same
-  [8 states #0c28cd28] opacity=1
-  [8 states #9052cfdf] opacity=0
+  [8 states #0b3e4c4d] opacity=1
+  [8 states #92cd0824] opacity=0
 bookshelf_abandoned class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/bookshelf_abandoned item=westerosblocks:bookshelf_abandoned light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 bookshelf_library class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/bookshelf_library item=westerosblocks:bookshelf_library light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 bookshelf_maester class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/bookshelf_maester item=westerosblocks:bookshelf_maester light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
@@ -7365,8 +7365,8 @@ bridges_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperines
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 broken_cabinet class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/broken_cabinet item=westerosblocks:broken_cabinet light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 broken_sword class=WCCuboidNEBlock states=4 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/broken_sword item=westerosblocks:broken_sword light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.03,0..1,0.039,1] outline=same
-  [2 states #11b39582] opacity=1
-  [2 states #f6023809] opacity=0
+  [2 states #06dd39c4] opacity=1
+  [2 states #2738e040] opacity=0
 bronze_block class=WCSolidBlock states=1 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/bronze_block item=westerosblocks:bronze_block light=0 hardness=5.0 toolRequired=false opaque=true opacity=15 mapColor=26 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 bronze_fence class=WCFenceBlock states=64 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/bronze_fence item=westerosblocks:bronze_fence light=0 hardness=5.0 toolRequired=false opaque=true mapColor=26 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true
   [2 states #1b986aaf] opacity=1 collision=[0,0,0.375..1,1.5,0.625 0.375,0,0..0.625,1.5,0.375 0.375,0,0.625..0.625,1.5,1] outline=[0,0,0.375..1,1,0.625 0.375,0,0..0.625,1,0.375 0.375,0,0.625..0.625,1,1]
@@ -10387,8 +10387,8 @@ cerwyn_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 chain_block_harness class=WCWebBlock states=2 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/chain_block_harness item=westerosblocks:chain_block_harness light=0 hardness=0.0 toolRequired=false opaque=false opacity=1 mapColor=29 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[] outline=[0,0,0..1,1,1]
 chain_pulley class=WCCuboidNSEWUDBlock states=12 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/chain_pulley item=westerosblocks:chain_pulley light=0 hardness=3.0 toolRequired=false opaque=false opacity=1 mapColor=13 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-chair_oak class=WCChairBlock states=8 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/chair_oak item=westerosblocks:chair_oak light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0.125,0,0.125..0.875,1.125,0.875] outline=same
-chair_spruce class=WCChairBlock states=8 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/chair_spruce item=westerosblocks:chair_spruce light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0.125,0,0.125..0.875,1.125,0.875] outline=same
+chair_oak class=WCChairBlock states=32 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/chair_oak item=westerosblocks:chair_oak light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0.125,0,0.125..0.875,1.125,0.875] outline=same
+chair_spruce class=WCChairBlock states=32 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/chair_spruce item=westerosblocks:chair_spruce light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0.125,0,0.125..0.875,1.125,0.875] outline=same
 charlton_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/charlton_banner item=westerosblocks:charlton_banner light=0 hardness=1.0 toolRequired=false opaque=false mapColor=41 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #5c19235b] opacity=1 collision=[0.96875,0,0..1,1,1]
   [2 states #9a121c7f] opacity=0 collision=[0.96875,0,0..1,1,1]
@@ -10423,10 +10423,10 @@ chester_of_greenshield_banner class=WCCuboidNSEWStackBlock states=16 resistance=
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 cheval_de_frise class=WCCuboidNEBlock states=4 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/cheval_de_frise item=westerosblocks:cheval_de_frise light=0 hardness=2.0 toolRequired=false opaque=false mapColor=13 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
-  [1 states #8073db41] opacity=1 collision=[0,0.31875,0.40625..1,0.50625,0.59375]
-  [1 states #65ea12b2] opacity=0 collision=[0,0.31875,0.40625..1,0.50625,0.59375]
-  [1 states #6d7e7b6d] opacity=1 collision=[0.40625,0.31875,0..0.59375,0.50625,1]
-  [1 states #c21e1054] opacity=0 collision=[0.40625,0.31875,0..0.59375,0.50625,1]
+  [1 states #b729d97e] opacity=1 collision=[0,0.31875,0.40625..1,0.50625,0.59375]
+  [1 states #406c4e46] opacity=0 collision=[0,0.31875,0.40625..1,0.50625,0.59375]
+  [1 states #96ba164d] opacity=1 collision=[0.40625,0.31875,0..0.59375,0.50625,1]
+  [1 states #37d3dc56] opacity=0 collision=[0.40625,0.31875,0..0.59375,0.50625,1]
 chili_pepper_basket_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/chili_pepper_basket_slab item=westerosblocks:chili_pepper_basket_slab light=0 hardness=2.0 toolRequired=false opaque=true mapColor=26 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #97d67d87] opacity=1 collision=[0,0.5,0..1,1,1]
   [1 states #091368f3] opacity=0 collision=[0,0.5,0..1,1,1]
@@ -10623,165 +10623,165 @@ citadel_green_marble_wall class=WCWallBlock states=648 resistance=4.0 slipperine
   [16 states #44bd4299] opacity=0 solid=true blocksMovement=true collision=[0.3125,0,0..0.6875,1.5,1 0.6875,0,0.3125..1,1.5,0.6875] outline=[0.3125,0,0..0.6875,1,1 0.6875,0,0.3125..1,1,0.6875]
   [32 states #fe61ac59] opacity=0 solid=true blocksMovement=true collision=[0,0,0.3125..1,1.5,0.6875 0.3125,0,0..0.6875,1.5,0.3125 0.3125,0,0.6875..0.6875,1.5,1] outline=[0,0,0.3125..1,1,0.6875 0.3125,0,0..0.6875,1,0.3125 0.3125,0,0.6875..0.6875,1,1]
 city_profession_ale_merchant class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_ale_merchant item=westerosblocks:city_profession_ale_merchant light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_apothecary class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_apothecary item=westerosblocks:city_profession_apothecary light=0 hardness=5.0 toolRequired=false opaque=false mapColor=49 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_armorer class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_armorer item=westerosblocks:city_profession_armorer light=0 hardness=5.0 toolRequired=false opaque=false mapColor=21 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_baker class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_baker item=westerosblocks:city_profession_baker light=0 hardness=5.0 toolRequired=false opaque=false mapColor=34 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_barber class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_barber item=westerosblocks:city_profession_barber light=0 hardness=5.0 toolRequired=false opaque=false mapColor=44 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_blacksmith class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_blacksmith item=westerosblocks:city_profession_blacksmith light=0 hardness=5.0 toolRequired=false opaque=false mapColor=51 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_bookbinder class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_bookbinder item=westerosblocks:city_profession_bookbinder light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_butcher class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_butcher item=westerosblocks:city_profession_butcher light=0 hardness=5.0 toolRequired=false opaque=false mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_carpenter class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_carpenter item=westerosblocks:city_profession_carpenter light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_cartwright class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_cartwright item=westerosblocks:city_profession_cartwright light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_chandler class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_chandler item=westerosblocks:city_profession_chandler light=0 hardness=5.0 toolRequired=false opaque=false mapColor=44 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_cobbler class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_cobbler item=westerosblocks:city_profession_cobbler light=0 hardness=5.0 toolRequired=false opaque=false mapColor=51 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_cooper class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_cooper item=westerosblocks:city_profession_cooper light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_fishmongerer class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_fishmongerer item=westerosblocks:city_profession_fishmongerer light=0 hardness=5.0 toolRequired=false opaque=false mapColor=45 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_flea_bottom_potshop class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_flea_bottom_potshop item=westerosblocks:city_profession_flea_bottom_potshop light=0 hardness=5.0 toolRequired=false opaque=false mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_fletcher class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_fletcher item=westerosblocks:city_profession_fletcher light=0 hardness=5.0 toolRequired=false opaque=false mapColor=49 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_furrier class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_furrier item=westerosblocks:city_profession_furrier light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_inn class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_inn item=westerosblocks:city_profession_inn light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_jeweller class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_jeweller item=westerosblocks:city_profession_jeweller light=0 hardness=5.0 toolRequired=false opaque=false mapColor=21 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_mason class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_mason item=westerosblocks:city_profession_mason light=0 hardness=5.0 toolRequired=false opaque=false mapColor=29 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_mercer class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_mercer item=westerosblocks:city_profession_mercer light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_net_maker class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_net_maker item=westerosblocks:city_profession_net_maker light=0 hardness=5.0 toolRequired=false opaque=false mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_potter class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_potter item=westerosblocks:city_profession_potter light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_ropemaker class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_ropemaker item=westerosblocks:city_profession_ropemaker light=0 hardness=5.0 toolRequired=false opaque=false mapColor=34 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_scribe class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_scribe item=westerosblocks:city_profession_scribe light=0 hardness=5.0 toolRequired=false opaque=false mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_spicer class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_spicer item=westerosblocks:city_profession_spicer light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_stables class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_stables item=westerosblocks:city_profession_stables light=0 hardness=5.0 toolRequired=false opaque=false mapColor=51 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_tailor class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_tailor item=westerosblocks:city_profession_tailor light=0 hardness=5.0 toolRequired=false opaque=false mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_tanner class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_tanner item=westerosblocks:city_profession_tanner light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_tavern class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_tavern item=westerosblocks:city_profession_tavern light=0 hardness=5.0 toolRequired=false opaque=false mapColor=49 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_weaponsmith class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_weaponsmith item=westerosblocks:city_profession_weaponsmith light=0 hardness=5.0 toolRequired=false opaque=false mapColor=21 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 city_profession_wine_merchant class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/city_profession_wine_merchant item=westerosblocks:city_profession_wine_merchant light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [7 states #c04dab58] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [7 states #97719ff9] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [7 states #36c6e1f2] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [7 states #4cb7caad] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #b85ee4c4] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [7 states #d1972aa1] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [7 states #33e321ef] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [7 states #c1d810c7] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 classic_grass_block class=WCCuboidBlock states=2 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/classic_grass_block item=westerosblocks:classic_grass_block light=0 hardness=5.0 toolRequired=false opaque=true opacity=1 mapColor=1 sound=grass piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 cleaver_block class=WCCuboidNSEWBlock states=8 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/cleaver_block item=westerosblocks:cleaver_block light=0 hardness=5.0 toolRequired=false opaque=false mapColor=6 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0,0..1,0.0625,1] outline=same
   [4 states #e233d17c] opacity=1
@@ -10806,10 +10806,10 @@ closed_basket_slab class=WCSlabBlock states=6 resistance=2.0 slipperiness=0.6 ve
 closed_cabinet class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/closed_cabinet item=westerosblocks:closed_cabinet light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=49 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 closed_utility_block class=WCSolidBlock states=1 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/closed_utility_block item=westerosblocks:closed_utility_block light=0 hardness=5.0 toolRequired=false opaque=true opacity=15 mapColor=50 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 clothesline class=WCCuboidNEBlock states=16 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/clothesline item=westerosblocks:clothesline light=0 hardness=5.0 toolRequired=false opaque=false mapColor=49 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [4 states #32eb6896] opacity=1 collision=[0,0,0.499..1,1,0.5]
-  [4 states #fe583fe3] opacity=0 collision=[0,0,0.499..1,1,0.5]
-  [4 states #f84b5aa7] opacity=1 collision=[0.5,0,0..0.501,1,1]
-  [4 states #a2ab7f89] opacity=0 collision=[0.5,0,0..0.501,1,1]
+  [4 states #68e2b571] opacity=1 collision=[0,0,0.499..1,1,0.5]
+  [4 states #73e3c885] opacity=0 collision=[0,0,0.499..1,1,0.5]
+  [4 states #eb201601] opacity=1 collision=[0.5,0,0..0.501,1,1]
+  [4 states #fff9b586] opacity=0 collision=[0.5,0,0..0.501,1,1]
 coal_ore class=WCSolidBlock states=1 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/coal_ore item=westerosblocks:coal_ore light=0 hardness=3.0 toolRequired=false opaque=true opacity=15 mapColor=43 sound=stone piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 coal_ore_slab class=WCSlabBlock states=6 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/coal_ore_slab item=westerosblocks:coal_ore_slab light=0 hardness=3.0 toolRequired=false opaque=true mapColor=43 sound=stone piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #97d67d87] opacity=1 collision=[0,0.5,0..1,1,1]
@@ -12014,8 +12014,8 @@ codd_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 coins class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/coins item=westerosblocks:coins light=0 hardness=5.0 toolRequired=false opaque=false mapColor=22 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.03,0..1,0.039,1] outline=same
-  [14 states #3e84c32d] opacity=1
-  [14 states #816f7597] opacity=0
+  [14 states #1af64cf4] opacity=1
+  [14 states #d49eab51] opacity=0
 coldwater_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/coldwater_banner item=westerosblocks:coldwater_banner light=0 hardness=1.0 toolRequired=false opaque=false mapColor=46 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #5c19235b] opacity=1 collision=[0.96875,0,0..1,1,1]
   [2 states #9a121c7f] opacity=0 collision=[0.96875,0,0..1,1,1]
@@ -21824,8 +21824,8 @@ fireweed class=WCPlantBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1
   [1 states #9f5ee6d4] opacity=0 outline=[0.125,0,0.125..0.875,0.8125,0.875]
 firewood class=WCLogBlock states=3 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/firewood item=westerosblocks:firewood light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 firewood_directional_slab class=WCCuboidNEBlock states=4 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/firewood_directional_slab item=westerosblocks:firewood_directional_slab light=0 hardness=2.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,0.5,1] outline=same
-  [2 states #11b39582] opacity=1
-  [2 states #f6023809] opacity=0
+  [2 states #06dd39c4] opacity=1
+  [2 states #2738e040] opacity=0
 firewood_edge_1 class=WCCuboidNSEWBlock states=8 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/firewood_edge_1 item=westerosblocks:firewood_edge_1 light=0 hardness=2.0 toolRequired=false opaque=false mapColor=13 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [1 states #6d7e7b6d] opacity=1 collision=[0,0,0..0.931,0.7,1]
   [1 states #c21e1054] opacity=0 collision=[0,0,0..0.931,0.7,1]
@@ -22137,8 +22137,8 @@ frey_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 frying_pan class=WCCuboidNEBlock states=4 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/frying_pan item=westerosblocks:frying_pan light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.03,0..1,0.039,1] outline=same
-  [2 states #11b39582] opacity=1
-  [2 states #f6023809] opacity=0
+  [2 states #06dd39c4] opacity=1
+  [2 states #2738e040] opacity=0
 full_cabinet class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/full_cabinet item=westerosblocks:full_cabinet light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=49 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 gardner_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/gardner_banner item=westerosblocks:gardner_banner light=0 hardness=1.0 toolRequired=false opaque=false mapColor=3 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #5c19235b] opacity=1 collision=[0.96875,0,0..1,1,1]
@@ -29658,8 +29658,8 @@ horpe_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 horse_shoes class=WCCuboidNEBlock states=4 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/horse_shoes item=westerosblocks:horse_shoes light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.03,0..1,0.039,1] outline=same
-  [2 states #11b39582] opacity=1
-  [2 states #f6023809] opacity=0
+  [2 states #06dd39c4] opacity=1
+  [2 states #2738e040] opacity=0
 house_count_utility_block class=WCSolidBlock states=1 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/house_count_utility_block item=westerosblocks:house_count_utility_block light=0 hardness=5.0 toolRequired=false opaque=true opacity=15 mapColor=34 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 hunt_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/hunt_banner item=westerosblocks:hunt_banner light=0 hardness=1.0 toolRequired=false opaque=false mapColor=3 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #5c19235b] opacity=1 collision=[0.96875,0,0..1,1,1]
@@ -34520,9 +34520,9 @@ jungle_bark_fence class=WCFenceBlock states=64 resistance=2.0 slipperiness=0.6 v
 jungle_beam_brace class=WCMountedSlabBlock states=8 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/jungle_beam_brace item=westerosblocks:jungle_beam_brace light=0 hardness=3.0 toolRequired=false opaque=false opacity=0 mapColor=13 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [4 states #95078edc] collision=[0,0.75,0..1,1,1]
   [4 states #c4d24180] collision=[0,0,0..1,0.25,1]
-jungle_bench class=WCBenchBlock states=48 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/jungle_bench item=westerosblocks:jungle_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
-  [24 states #677c0e69] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
-  [24 states #8d5eecbc] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
+jungle_bench class=WCBenchBlock states=192 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/jungle_bench item=westerosblocks:jungle_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
+  [96 states #112b25f7] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
+  [96 states #1d951f6d] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
 jungle_carpet class=WCCuboidBlock states=4 resistance=4.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/jungle_carpet item=westerosblocks:jungle_carpet light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0,0..1,0.0625,1] outline=same
   [2 states #dd9543ef] opacity=1
   [2 states #0268ef3d] opacity=0
@@ -44318,9 +44318,9 @@ northern_bed class=WCBedBlock states=16 resistance=0.0 slipperiness=0.6 velocity
   [4 states #cde11223] collision=[0,0,0.8125..0.1875,0.5625,1 0.8125,0,0.8125..1,0.5625,1 0,0.1875,0..1,0.5625,0.8125 0.1875,0.1875,0.8125..0.8125,0.5625,1]
   [4 states #8900a836] collision=[0,0,0..0.1875,0.5625,0.1875 0,0,0.8125..0.1875,0.5625,1 0,0.1875,0.1875..1,0.5625,0.8125 0.1875,0.1875,0..1,0.5625,0.1875 0.1875,0.1875,0.8125..1,0.5625,1]
   [4 states #75c85633] collision=[0.8125,0,0..1,0.5625,0.1875 0.8125,0,0.8125..1,0.5625,1 0,0.1875,0..0.8125,0.5625,1 0.8125,0.1875,0.1875..1,0.5625,0.8125]
-northern_bench class=WCBenchBlock states=48 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/northern_bench item=westerosblocks:northern_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
-  [24 states #677c0e69] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
-  [24 states #8d5eecbc] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
+northern_bench class=WCBenchBlock states=192 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/northern_bench item=westerosblocks:northern_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
+  [96 states #112b25f7] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
+  [96 states #1d951f6d] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
 northern_carvings class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/northern_carvings item=westerosblocks:northern_carvings light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=51 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 northern_cobble class=WCSolidBlock states=1 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/northern_cobble item=westerosblocks:northern_cobble light=0 hardness=1.5 toolRequired=false opaque=true opacity=15 mapColor=21 sound=stone piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 northern_cobble_fence class=WCFenceBlock states=64 resistance=10.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/northern_cobble_fence item=westerosblocks:northern_cobble_fence light=0 hardness=1.5 toolRequired=false opaque=true mapColor=21 sound=stone piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true
@@ -44679,9 +44679,9 @@ oak_bark_fence class=WCFenceBlock states=64 resistance=2.0 slipperiness=0.6 velo
 oak_beam_brace class=WCMountedSlabBlock states=8 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/oak_beam_brace item=westerosblocks:oak_beam_brace light=0 hardness=3.0 toolRequired=false opaque=false opacity=0 mapColor=13 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [4 states #95078edc] collision=[0,0.75,0..1,1,1]
   [4 states #c4d24180] collision=[0,0,0..1,0.25,1]
-oak_bench class=WCBenchBlock states=48 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/oak_bench item=westerosblocks:oak_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
-  [24 states #677c0e69] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
-  [24 states #8d5eecbc] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
+oak_bench class=WCBenchBlock states=192 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/oak_bench item=westerosblocks:oak_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
+  [96 states #112b25f7] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
+  [96 states #1d951f6d] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
 oak_birch_carpet class=WCCuboidBlock states=4 resistance=4.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/oak_birch_carpet item=westerosblocks:oak_birch_carpet light=0 hardness=5.0 toolRequired=false opaque=false mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0,0..1,0.0625,1] outline=same
   [2 states #dd9543ef] opacity=1
   [2 states #0268ef3d] opacity=0
@@ -67337,9 +67337,9 @@ spruce_bark_fence class=WCFenceBlock states=64 resistance=2.0 slipperiness=0.6 v
 spruce_beam_brace class=WCMountedSlabBlock states=8 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/spruce_beam_brace item=westerosblocks:spruce_beam_brace light=0 hardness=3.0 toolRequired=false opaque=false opacity=0 mapColor=13 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [4 states #95078edc] collision=[0,0.75,0..1,1,1]
   [4 states #c4d24180] collision=[0,0,0..1,0.25,1]
-spruce_bench class=WCBenchBlock states=48 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/spruce_bench item=westerosblocks:spruce_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
-  [24 states #677c0e69] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
-  [24 states #8d5eecbc] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
+spruce_bench class=WCBenchBlock states=192 resistance=3.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/spruce_bench item=westerosblocks:spruce_bench light=0 hardness=2.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false outline=same
+  [96 states #112b25f7] collision=[0.0625,0.375,0.1875..0.9375,0.5,0.8125]
+  [96 states #1d951f6d] collision=[0.1875,0.375,0.0625..0.8125,0.5,0.9375]
 spruce_carpet class=WCCuboidBlock states=4 resistance=4.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/spruce_carpet item=westerosblocks:spruce_carpet light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0,0..1,0.0625,1] outline=same
   [2 states #dd9543ef] opacity=1
   [2 states #0268ef3d] opacity=0
@@ -70863,10 +70863,10 @@ swann_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 sword_rack class=WCCuboidNEBlock states=4 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/sword_rack item=westerosblocks:sword_rack light=0 hardness=5.0 toolRequired=false opaque=false mapColor=43 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
-  [1 states #8073db41] opacity=1 collision=[0,0,0.45..1,1,0.55]
-  [1 states #65ea12b2] opacity=0 collision=[0,0,0.45..1,1,0.55]
-  [1 states #6d7e7b6d] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
-  [1 states #c21e1054] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [1 states #b729d97e] opacity=1 collision=[0,0,0.45..1,1,0.55]
+  [1 states #406c4e46] opacity=0 collision=[0,0,0.45..1,1,0.55]
+  [1 states #96ba164d] opacity=1 collision=[0.44999999999999996,0,0..0.55,1,1]
+  [1 states #37d3dc56] opacity=0 collision=[0.44999999999999996,0,0..0.55,1,1]
 swyft_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/swyft_banner item=westerosblocks:swyft_banner light=0 hardness=1.0 toolRequired=false opaque=false mapColor=13 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #5c19235b] opacity=1 collision=[0.96875,0,0..1,1,1]
   [2 states #9a121c7f] opacity=0 collision=[0.96875,0,0..1,1,1]
@@ -70886,13 +70886,13 @@ swygert_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperines
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 table class=WCCuboidBlock states=2 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table item=westerosblocks:table light=0 hardness=5.0 toolRequired=false opaque=false opacity=1 mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-table_birch class=WCTableBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_birch item=westerosblocks:table_birch light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
+table_birch class=WCTableBlock states=64 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_birch item=westerosblocks:table_birch light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
 table_books class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_books item=westerosblocks:table_books light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 table_drawers class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_drawers item=westerosblocks:table_drawers light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
-table_jungle class=WCTableBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_jungle item=westerosblocks:table_jungle light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
-table_northern class=WCTableBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_northern item=westerosblocks:table_northern light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
-table_oak class=WCTableBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_oak item=westerosblocks:table_oak light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
-table_spruce class=WCTableBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_spruce item=westerosblocks:table_spruce light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
+table_jungle class=WCTableBlock states=64 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_jungle item=westerosblocks:table_jungle light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
+table_northern class=WCTableBlock states=64 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_northern item=westerosblocks:table_northern light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
+table_oak class=WCTableBlock states=64 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_oak item=westerosblocks:table_oak light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=26 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
+table_spruce class=WCTableBlock states=64 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_spruce item=westerosblocks:table_spruce light=0 hardness=0.0 toolRequired=false opaque=true opacity=0 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.9375,0..1,1,1] outline=same
 table_widgets class=WCSolidBlock states=1 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/table_widgets item=westerosblocks:table_widgets light=0 hardness=2.0 toolRequired=false opaque=true opacity=15 mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 tall_door class=WCTallDoorBlock states=96 resistance=2.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/tall_door item=westerosblocks:tall_door light=0 hardness=2.0 toolRequired=false opaque=false opacity=0 mapColor=48 sound=wood piston=BLOCK replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [24 states #904ef8ca] collision=[0,0,0..0.1875,1,1]
@@ -85500,8 +85500,8 @@ westeroscraft_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipp
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
 westerosi_coins class=WCCuboidNEBlock states=28 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/westerosi_coins item=westerosblocks:westerosi_coins light=0 hardness=5.0 toolRequired=false opaque=false mapColor=6 sound=metal/1.0/1.5 piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0.03,0..1,0.039,1] outline=same
-  [14 states #7bbe7ab3] opacity=1
-  [14 states #242dc806] opacity=0
+  [14 states #ebb51cdf] opacity=1
+  [14 states #8bb0f3cc] opacity=0
 wet_sand class=WCSolidBlock states=1 resistance=1.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/wet_sand item=westerosblocks:wet_sand light=0 hardness=0.5 toolRequired=false opaque=true opacity=15 mapColor=59 sound=sand piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true collision=[0,0,0..1,1,1] outline=same
 wet_sand_layer class=WCLayerBlock states=16 resistance=1.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/wet_sand_layer item=westerosblocks:wet_sand_layer light=0 hardness=0.5 toolRequired=false opaque=true mapColor=59 sound=sand piston=NORMAL replaceable=false randomTicks=false
   [1 states #684a9d7d] opacity=1 solid=false blocksMovement=false collision=[] outline=[0,0,0..1,0.125,1]
