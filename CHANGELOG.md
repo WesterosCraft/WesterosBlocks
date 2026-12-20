@@ -8,7 +8,7 @@
 
 ### Behind the scenes
 
-- WesterosBlocks now needs the BlockStateConverter mod on the server and the client. It converts blocks saved by older versions (rules in `data/BlockStateRules.java`).
+- The WesterosBlocks jar now carries the BlockStateConverter library inside it, so there is nothing extra to install. It converts blocks saved by older versions (rules in `data/BlockStateRules.java`).
 - `gradlew runGametest` checks every state of every block against the last release.
 
 ## December 2026 (2.8.0+mc1.21.1)

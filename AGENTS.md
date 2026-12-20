@@ -91,8 +91,8 @@ Jacob's okay and a migration.
   `definitions/known_blocks_changes.json` with the value placed blocks load as,
   which must equal the new default. Clear the list when the baseline is refreshed.
 - A change to existing blocks' states (Jacob's okay) needs rules in
-  `data/BlockStateRules.java`. The BlockStateConverter mod (a required dependency,
-  built from `Modding/BlockStateConverter`) applies them when the game reads saved
+  `data/BlockStateRules.java`. The BlockStateConverter mod (bundled inside the WesterosBlocks
+  jar, built from `Modding/BlockStateConverter`) applies them when the game reads saved
   blocks. The startup check accepts a changed block only when `verify` proves that
   every old state of it converts to a valid new state. Rules are append only: old
   worlds and schematics need them forever. `gradlew runGametest` loads every old

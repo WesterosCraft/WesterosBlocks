@@ -50,6 +50,8 @@ repositories {
         url = "https://maven.azuredoom.com/mods"
     }
     maven {url = 'https://jitpack.io'}
+    // BlockStateConverter, until it has a published build
+    flatDir { dirs '../BlockStateConverter/build/libs' }
     maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
@@ -79,8 +81,9 @@ dependencies {
     modImplementation "maven.modrinth:shield-api:${project.shield_api_version}"
 
     // BlockStateConverter converts block states saved by older versions (see data/BlockStateRules).
+    // It ships inside this jar (include), so players and servers install nothing extra.
     // It has no published build yet: build it in the sibling folder first (gradlew build on Java 21).
-    modImplementation files("../BlockStateConverter/build/libs/blockstateconverter-${project.blockstateconverter_version}.jar")
+    include modImplementation("westeroscraft:blockstateconverter:${project.blockstateconverter_version}")
     gametestImplementation sourceSets.main.output
 }
 
