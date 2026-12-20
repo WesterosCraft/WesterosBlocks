@@ -84,7 +84,11 @@ public class AllStatesGameTest implements FabricGameTest {
         ctx.complete();
     }
 
-    /** 2. Every state every block could have been saved with before this change loads as expected. */
+    /**
+     * 2. Every state every block could have been saved with before this change loads as expected.
+     * Uses its own frozen copy of the 2.8.0 baseline, so it keeps testing the old forms after
+     * definitions/known_blocks.json is refreshed at a release.
+     */
     @GameTest(templateName = EMPTY_STRUCTURE)
     public void everyOldStateLoadsAsExpected(TestContext ctx) throws Exception {
         fail.clear();
@@ -94,7 +98,7 @@ public class AllStatesGameTest implements FabricGameTest {
             for (String line; (line = r.readLine()) != null; ) expected.put(line.split("\t")[0], line.split("\t")[1]);
         }
         WorldIdManifest baseline;
-        try (var in = new InputStreamReader(AllStatesGameTest.class.getResourceAsStream("/definitions/known_blocks.json"), StandardCharsets.UTF_8)) {
+        try (var in = new InputStreamReader(AllStatesGameTest.class.getResourceAsStream("/migration-test/known_blocks-2.8.0.json"), StandardCharsets.UTF_8)) {
             baseline = new Gson().fromJson(in, WorldIdManifest.class);
         }
         int blocks = 0, unchanged = 0, changed = 0;
