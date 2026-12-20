@@ -8409,7 +8409,6 @@
       "label": "Algood Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -8469,7 +8468,6 @@
       "label": "Allyrion Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -8529,7 +8527,6 @@
       "label": "Ambrose Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -8589,7 +8586,6 @@
       "label": "Appleton Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -8648,7 +8644,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Arryn Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -8709,7 +8704,6 @@
       "label": "Ashford Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -8768,7 +8762,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Baelish Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -8829,7 +8822,6 @@
       "label": "Ball Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -8888,7 +8880,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Banefort Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -8948,7 +8939,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Bar Emmon Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9008,7 +8998,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Baratheon Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9068,7 +9057,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Beesbury Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9128,7 +9116,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Belmore Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9189,7 +9176,6 @@
       "label": "Bettley Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -9248,7 +9234,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Black Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9308,7 +9293,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Black Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9368,7 +9352,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blackbar Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9428,7 +9411,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blackfyre Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9488,7 +9470,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blackfyre Old Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9548,7 +9529,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blackmont Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9608,7 +9588,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blacktyde Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9668,7 +9647,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blackwood Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9728,7 +9706,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blanetree Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9788,7 +9765,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blount Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9848,7 +9824,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Blue Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9908,7 +9883,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Blue Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -9968,7 +9942,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Bolling Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10028,7 +10001,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Bolton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10089,7 +10061,6 @@
       "label": "Borrell Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -10148,7 +10119,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Botley Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10208,7 +10178,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Bracken Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10268,7 +10237,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Bracken Damaged Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10328,7 +10296,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Brax Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10389,7 +10356,6 @@
       "label": "Breakstone Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -10449,7 +10415,6 @@
       "label": "Bridges Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -10508,7 +10473,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Broom Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10568,7 +10532,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Brown Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10628,7 +10591,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Brown Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10688,7 +10650,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Brune Of Brownhollow Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10749,7 +10710,6 @@
       "label": "Buckler Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -10808,7 +10768,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Buckwell Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10868,7 +10827,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Bulwer Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10928,7 +10886,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Burley Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -10989,7 +10946,6 @@
       "label": "Bushy Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -11048,7 +11004,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Butterwell Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11108,7 +11063,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Byrch Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11168,7 +11122,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Bywater Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11229,7 +11182,6 @@
       "label": "Cafferen Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -11288,7 +11240,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Caron Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11348,7 +11299,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Cassel Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11408,7 +11358,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Caswell Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11468,7 +11417,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Celtigar Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11528,7 +11476,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Cerwyn Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11588,7 +11535,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Charlton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11648,7 +11594,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Chelsted Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11709,7 +11654,6 @@
       "label": "Chester Of Greenshield Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -11768,7 +11712,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Chyttering Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11828,7 +11771,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Citadel Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11888,7 +11830,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Clegane Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -11949,7 +11890,6 @@
       "label": "Cockshaw Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -12008,7 +11948,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Codd Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12068,7 +12007,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Coldwater Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12129,7 +12067,6 @@
       "label": "Cole Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -12188,7 +12125,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Condon Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12248,7 +12184,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Connington Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12308,7 +12243,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Corbray Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12369,7 +12303,6 @@
       "label": "Cordwayner Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -12428,7 +12361,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Costayne Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12488,7 +12420,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Crakehall Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12548,7 +12479,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Crane Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12608,7 +12538,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Cream Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12668,7 +12597,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Cressey Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12728,7 +12656,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Crowl Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12788,7 +12715,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Cuy Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12848,7 +12774,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Cyan Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12908,7 +12833,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Cyan Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -12968,7 +12892,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Dalt Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13028,7 +12951,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Darry Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13088,7 +13010,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Dayne Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13148,7 +13069,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Dirty White Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13209,7 +13129,6 @@
       "label": "Doggett Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -13268,7 +13187,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Dondarrion Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13329,7 +13247,6 @@
       "label": "Donniger Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -13389,7 +13306,6 @@
       "label": "Drox Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -13448,7 +13364,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Drumm Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13509,7 +13424,6 @@
       "label": "Dunn Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -13568,7 +13482,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Dustin Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13628,7 +13541,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Edgerton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13688,7 +13600,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Egen Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13749,7 +13660,6 @@
       "label": "Elesham Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -13808,7 +13718,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Erenford Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13868,7 +13777,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Errol Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13928,7 +13836,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Estermont Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -13989,7 +13896,6 @@
       "label": "Estren Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -14049,7 +13955,6 @@
       "label": "Falwell Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -14108,7 +14013,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Farman Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14168,7 +14072,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Farring Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14228,7 +14131,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Farwynd Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14289,7 +14191,6 @@
       "label": "Fell Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -14348,7 +14249,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Fenn Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14409,7 +14309,6 @@
       "label": "Ferren Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -14468,7 +14367,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Flint of Widow's Watch Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14528,7 +14426,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Flint Of Flints Finger Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14588,7 +14485,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Florent Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14648,7 +14544,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Follard Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14709,7 +14604,6 @@
       "label": "Foote Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -14769,7 +14663,6 @@
       "label": "Footly Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -14828,7 +14721,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Fossoway of New Barrel Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14888,7 +14780,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Fossoway of Cider Hall Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -14948,7 +14839,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Fowler Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15008,7 +14898,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Frey Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15068,7 +14957,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Gardner Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15128,7 +15016,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Gardner Old Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15188,7 +15075,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Gargalen Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15249,7 +15135,6 @@
       "label": "Garner Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -15308,7 +15193,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Gaunt Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15368,7 +15252,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Glover Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15428,7 +15311,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Goodbrook Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15488,7 +15370,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Goodbrother Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15549,7 +15430,6 @@
       "label": "Gower Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -15609,7 +15489,6 @@
       "label": "Graceford Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -15668,7 +15547,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Grafton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15729,7 +15607,6 @@
       "label": "Grandison Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -15789,7 +15666,6 @@
       "label": "Graves Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -15848,7 +15724,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Green Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15908,7 +15783,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Green Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -15969,7 +15843,6 @@
       "label": "Greenfield Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -16028,7 +15901,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Grell Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16088,7 +15960,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Grey Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16148,7 +16019,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Grey Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16208,7 +16078,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Greyjoy Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16274,7 +16143,6 @@
       "label": "Grimm Of Greyshield Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -16333,7 +16201,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Haigh Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16394,7 +16261,6 @@
       "label": "Hamell Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -16453,7 +16319,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Harclay Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16514,7 +16379,6 @@
       "label": "Hardyng Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -16573,7 +16437,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Harlaw Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16633,7 +16496,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Harlaw Of Grey Garden Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16693,7 +16555,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Harlaw Of Harlaw Hall Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16753,7 +16614,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Harlaw Of Harridan Hill Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16813,7 +16673,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Harlaw Of The Tower Of Glimmering Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16873,7 +16732,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Harte Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -16934,7 +16792,6 @@
       "label": "Hastwyck Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -16994,7 +16851,6 @@
       "label": "Hasty Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -17053,7 +16909,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hawick Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17114,7 +16969,6 @@
       "label": "Hawthorne Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -17173,7 +17027,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hayford Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17234,7 +17087,6 @@
       "label": "Herston Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -17293,7 +17145,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hersy Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17354,7 +17205,6 @@
       "label": "Hetherspoon Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -17413,7 +17263,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hewett Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17473,7 +17322,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hightower Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17533,7 +17381,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hoare Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17593,7 +17440,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hoare Old Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17653,7 +17499,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hornwood Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17714,7 +17559,6 @@
       "label": "Horpe Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -17774,7 +17618,6 @@
       "label": "Hunt Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -17833,7 +17676,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Hunter Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -17894,7 +17736,6 @@
       "label": "Hutcheson Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -17954,7 +17795,6 @@
       "label": "Inchfield Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -18013,7 +17853,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Ironsmith Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18074,7 +17913,6 @@
       "label": "Jast Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -18133,7 +17971,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Jordayne Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18193,7 +18030,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Karstark Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18253,7 +18089,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Keath Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18314,7 +18149,6 @@
       "label": "Kellington Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -18374,7 +18208,6 @@
       "label": "Kenning Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -18433,7 +18266,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Kenning Of Harlaw Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18493,7 +18325,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Kettleblack Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18554,7 +18385,6 @@
       "label": "Kidwell Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -18613,7 +18443,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Knott Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18673,7 +18502,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lake Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18733,7 +18561,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Langward Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18793,7 +18620,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lannister Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18859,7 +18685,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lannister Damaged Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18919,7 +18744,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lefford Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -18980,7 +18804,6 @@
       "label": "Leygood Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -19039,7 +18862,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Liddle Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19099,7 +18921,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Light Blue Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19159,7 +18980,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Light Brown Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19219,7 +19039,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Light Grey Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19279,7 +19098,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lightfoot Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19340,7 +19158,6 @@
       "label": "Lipps Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -19399,7 +19216,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Locke Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19459,7 +19275,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lolliston Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19520,7 +19335,6 @@
       "label": "Lonmouth Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -19580,7 +19394,6 @@
       "label": "Lorch Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -19639,7 +19452,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lord Of Light Rhllor Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19699,7 +19511,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lothston Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19760,7 +19571,6 @@
       "label": "Lowther Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -19820,7 +19630,6 @@
       "label": "Lyberr Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -19879,7 +19688,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lychester Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -19939,7 +19747,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Lydden Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20000,7 +19807,6 @@
       "label": "Lynderly Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -20059,7 +19865,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Magnar Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20119,7 +19924,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mallery Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20179,7 +19983,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mallister Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20239,7 +20042,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Manderly Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20299,7 +20101,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Manning Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20359,7 +20160,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Manwoody Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20419,7 +20219,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Marbrand Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20479,7 +20278,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Marsh Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20539,7 +20337,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Martell Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20599,7 +20396,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Massey Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20660,7 +20456,6 @@
       "label": "Meadows Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -20719,7 +20514,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Melcolm Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20779,7 +20573,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Merlyn Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20839,7 +20632,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Merryweather Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20899,7 +20691,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mertyns Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -20960,7 +20751,6 @@
       "label": "Middlebury Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -21019,7 +20809,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mollen Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21080,7 +20869,6 @@
       "label": "Moore Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -21139,7 +20927,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mooton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21200,7 +20987,6 @@
       "label": "Moreland Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -21259,7 +21045,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mormont Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21320,7 +21105,6 @@
       "label": "Morrigen Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -21379,7 +21163,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Moss Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21439,7 +21222,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mudd Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21499,7 +21281,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Mullendore Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21559,7 +21340,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Musgood Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21620,7 +21400,6 @@
       "label": "Myatt Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -21679,7 +21458,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Myre Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21739,7 +21517,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Nights Watch Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21800,7 +21577,6 @@
       "label": "Norcross Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -21859,7 +21635,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Norrey Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -21920,7 +21695,6 @@
       "label": "Norridge Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -21979,7 +21753,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Oakheart Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22040,7 +21813,6 @@
       "label": "Oldflowers Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -22099,7 +21871,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Orange Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22159,7 +21930,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Orange Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22219,7 +21989,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Orkwood Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22280,7 +22049,6 @@
       "label": "Orme Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -22340,7 +22108,6 @@
       "label": "Osgrey Of Standfast Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -22399,7 +22166,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Overton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22459,7 +22225,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Paege Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22519,7 +22284,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Payne Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22579,7 +22343,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Peake Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22640,7 +22403,6 @@
       "label": "Peasebury Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -22700,7 +22462,6 @@
       "label": "Peckledon Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -22759,7 +22520,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Penrose Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22819,7 +22579,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Pink Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22879,7 +22638,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Pink Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22939,7 +22697,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Piper Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -22999,7 +22756,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Piper Damaged Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23059,7 +22815,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Plumm Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23120,7 +22875,6 @@
       "label": "Pommingham Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -23179,7 +22933,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Poole Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23239,7 +22992,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Prester Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23300,7 +23052,6 @@
       "label": "Pryor Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -23359,7 +23110,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Purple Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23419,7 +23169,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Purple Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23479,7 +23228,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Pyle Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23539,7 +23287,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Qorgyle Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23599,7 +23346,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Rambton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23659,7 +23405,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Red Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23719,7 +23464,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Red Keep Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23779,7 +23523,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Red Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23840,7 +23583,6 @@
       "label": "Redding Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -23899,7 +23641,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Redfort Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -23959,7 +23700,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Redwyne Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24019,7 +23759,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Reed Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24079,7 +23818,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Renly Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24139,7 +23877,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Reyne Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24200,7 +23937,6 @@
       "label": "Rhysling Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -24260,7 +23996,6 @@
       "label": "Risley Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -24320,7 +24055,6 @@
       "label": "Rogers Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -24379,7 +24113,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Rollingford Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24439,7 +24172,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Roote Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24499,7 +24231,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Rosby Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24559,7 +24290,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Rowan Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24620,7 +24350,6 @@
       "label": "Roxton Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -24679,7 +24408,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Royce Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24740,7 +24468,6 @@
       "label": "Royce Of The Moongate Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -24800,7 +24527,6 @@
       "label": "Ruthermont Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -24860,7 +24586,6 @@
       "label": "Ruttiger Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -24919,7 +24644,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Ryger Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -24979,7 +24703,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Rykker Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25039,7 +24762,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Ryswell Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25099,7 +24821,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Saltcliffe Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25159,7 +24880,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Santagar Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25220,7 +24940,6 @@
       "label": "Sarsfield Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -25280,7 +24999,6 @@
       "label": "Seaworth Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -25339,7 +25057,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Selmy Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25399,7 +25116,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Serrett Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25460,7 +25176,6 @@
       "label": "Serry Of Southshield Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -25519,7 +25234,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Shawney Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25580,7 +25294,6 @@
       "label": "Shermer Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -25640,7 +25353,6 @@
       "label": "Shett Of Gull Tower Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -25700,7 +25412,6 @@
       "label": "Shett Of Gulltown Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -25759,7 +25470,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Slate Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25820,7 +25530,6 @@
       "label": "Sloane Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -25879,7 +25588,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Smallwood Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -25939,7 +25647,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Sparr Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26000,7 +25707,6 @@
       "label": "Spicer Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -26060,7 +25766,6 @@
       "label": "Stackspear Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -26120,7 +25825,6 @@
       "label": "Staedmon Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -26179,7 +25883,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stane Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26239,7 +25942,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stannis Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26299,7 +26001,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stark Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26364,7 +26065,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stark Damaged Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26429,7 +26129,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Staunton Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26489,7 +26188,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stokeworth Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26549,7 +26247,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stonehouse Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26609,7 +26306,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stonetree Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26669,7 +26365,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Stout Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26729,7 +26424,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Sunderland Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26789,7 +26483,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Sunderly Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26849,7 +26542,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Sunglass Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26909,7 +26601,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Swann Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -26969,7 +26660,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Swyft Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27030,7 +26720,6 @@
       "label": "Swygert Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -27089,7 +26778,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tallhart Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27149,7 +26837,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tarbeck Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27209,7 +26896,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Targaryen Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27269,7 +26955,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Targaryen Greens Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27329,7 +27014,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Targaryen Old Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27389,7 +27073,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tarly Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27449,7 +27132,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tarth Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27509,7 +27191,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tawney Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27570,7 +27251,6 @@
       "label": "Templeton Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -27629,7 +27309,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Terrick Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27689,7 +27368,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "The Faith Of The Seven Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27749,7 +27427,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Thenn Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27809,7 +27486,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Thorne Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27869,7 +27545,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Toland Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -27930,7 +27605,6 @@
       "label": "Tollett Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -27989,7 +27663,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Trant Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28050,7 +27723,6 @@
       "label": "Tudbury Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -28109,7 +27781,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tully Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28169,7 +27840,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tully Damaged Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28230,7 +27900,6 @@
       "label": "Turnberry Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -28289,7 +27958,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Tyrell Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28350,7 +28018,6 @@
       "label": "Tyrell Of Brightwater Keep Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -28410,7 +28077,6 @@
       "label": "Uffering Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -28469,7 +28135,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Uller Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28529,7 +28194,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Umber Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28590,7 +28254,6 @@
       "label": "Upcliff Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -28649,7 +28312,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Vaith Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28709,7 +28371,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Vance of Atranta Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28769,7 +28430,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Vance of Wayfarer's Rest Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28830,7 +28490,6 @@
       "label": "Varner Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -28889,7 +28548,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Velaryon Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -28950,7 +28608,6 @@
       "label": "Vikary Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -29009,7 +28666,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Volmark Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29069,7 +28725,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Vypren Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29129,7 +28784,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Vyrwel Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29190,7 +28844,6 @@
       "label": "Wagstaff Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -29249,7 +28902,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Waterman Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29309,7 +28961,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Waxley Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29369,7 +29020,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wayn Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29429,7 +29079,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Waynwood Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29490,7 +29139,6 @@
       "label": "Webber Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -29549,7 +29197,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wells Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29609,7 +29256,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wendwater Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29670,7 +29316,6 @@
       "label": "Wensington Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -29730,7 +29375,6 @@
       "label": "Westbrook Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -29789,7 +29433,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Westerling Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29849,7 +29492,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Westeroscraft Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29909,7 +29551,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Whent Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -29969,7 +29610,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "White Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30029,7 +29669,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Whitehill Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30090,7 +29729,6 @@
       "label": "Willum Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -30149,7 +29787,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wode Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30209,7 +29846,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Woodwright Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30269,7 +29905,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Woolfield Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30329,7 +29964,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wull Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30390,7 +30024,6 @@
       "label": "Wydman Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -30449,7 +30082,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wyl Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30509,7 +30141,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wylde Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30569,7 +30200,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Wynch Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30630,7 +30260,6 @@
       "label": "Wythers Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -30690,7 +30319,6 @@
       "label": "Yarwyck Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -30749,7 +30377,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Embroidered Yellow Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30809,7 +30436,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Yellow Wool Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -30870,7 +30496,6 @@
       "label": "Yelshire Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -30930,7 +30555,6 @@
       "label": "Yew Banner",
       "renderLayer": "cutout",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "stack": [
@@ -30989,7 +30613,6 @@
       "creativeTab": "westeros_banners_tab",
       "label": "Yronwood Banner",
       "options": {
-        "noBreakUnder": true,
         "allowHalfBreak": true
       },
       "renderLayer": "cutout",
@@ -34266,25 +33889,6 @@
         "yMax": 1,
         "zMin": 0,
         "zMax": 1
-      },
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
       }
     },
     {
@@ -37165,25 +36769,7 @@
           "text": "A deadly green flame",
           "format": "GREEN"
         }
-      ],
-      "particle": "wildfire",
-      "gui": {
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          0.625,
-          0.625,
-          0.625
-        ],
-        "translation": [
-          0,
-          0,
-          0
-        ]
-      }
+      ]
     },
     {
       "blockName": "potted_blue_bells",
@@ -42827,26 +42413,7 @@
         "bark/weirwood/face_0",
         "bark/weirwood/face_0",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_1",
@@ -42865,26 +42432,7 @@
         "bark/weirwood/face_1",
         "bark/weirwood/face_1",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_2",
@@ -42903,26 +42451,7 @@
         "bark/weirwood/face_2",
         "bark/weirwood/face_2",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_3",
@@ -42941,26 +42470,7 @@
         "bark/weirwood/face_3",
         "bark/weirwood/face_3",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_4",
@@ -42979,26 +42489,7 @@
         "bark/weirwood/face_4",
         "bark/weirwood/face_4",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_5",
@@ -43017,26 +42508,7 @@
         "bark/weirwood/face_5",
         "bark/weirwood/face_5",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_6",
@@ -43055,26 +42527,7 @@
         "bark/weirwood/face_6",
         "bark/weirwood/face_6",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_7",
@@ -43093,26 +42546,7 @@
         "bark/weirwood/face_7",
         "bark/weirwood/face_7",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_face_8",
@@ -43131,26 +42565,7 @@
         "bark/weirwood/face_8",
         "bark/weirwood/face_8",
         "bark/weirwood/face_side"
-      ],
-      "display": {
-        "gui": {
-          "rotation": [
-            -70,
-            0,
-            150
-          ],
-          "translation": [
-            0,
-            0,
-            0
-          ],
-          "scale": [
-            0.625,
-            0.625,
-            0.625
-          ]
-        }
-      }
+      ]
     },
     {
       "blockName": "weirwood_scars",

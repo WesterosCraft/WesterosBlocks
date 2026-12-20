@@ -264,6 +264,20 @@ known exceptions live in `scripts/check_textures_allow.txt` with a reason.
   old versions. Texture paths are client-only, so moving one never touches
   blockstates, but it can break CTM, Polytone or an outside resource pack.
 
+## Strict loading
+
+The definitions load strictly, and every problem stops startup and datagen:
+
+- A key no field reads (a typo, or a key whose code was removed) is an error
+  (`data/DefinitionKeyChecker.java`).
+- A type-specific key on a type that doesn't read it, such as `stack` on a
+  solid block or any `options` key, is an error
+  (`data/DefinitionTypeChecker.java`). Each type lists the keys it reads with
+  `.reads(...)` in `block/BlockTypes.java`; when a type starts reading a key,
+  add it there.
+- Keys that do nothing today but wait on a decision are listed in each
+  checker's `AWAITING_DECISION`. Remove an entry once it is wired up or deleted.
+
 ## Common tasks
 
 **Add or change a block.** Edit `definitions/WesterosBlocks.json`, keeping it
@@ -272,7 +286,7 @@ valid against `schemas/westerosblocks.schema.json`. Textures go under
 in `runClient`. Mind the hard rule above for existing blocks.
 
 **Add a block type.** Add one entry in `block/BlockTypes.java` (id, factory,
-tags, traits), a `WC*Block` class with a `Factory` in `block/custom/`, an
+tags, traits, and with `.reads(...)` the type-specific keys it reads), a `WC*Block` class with a `Factory` in `block/custom/`, an
 exporter in `datagen/custom/` registered in `ModModelProvider`'s `EXPORTERS`
 map (datagen fails if it is missing), and the type in
 `schemas/block-definition.schema.json`.

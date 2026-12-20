@@ -44,6 +44,7 @@ public final class BlockType {
     private final UnaryOperator<String> companionName;
     private final List<TagRule> tagRules;
     private final Set<Trait> traits;
+    private final Set<String> reads;
 
     private BlockType(Builder builder) {
         this.id = builder.id;
@@ -53,6 +54,7 @@ public final class BlockType {
         this.traits = builder.traits.isEmpty()
                 ? Collections.emptySet()
                 : Collections.unmodifiableSet(EnumSet.copyOf(builder.traits));
+        this.reads = Set.copyOf(builder.reads);
     }
 
     static Builder builder(String id, BlockFactory factory) {
@@ -85,6 +87,16 @@ public final class BlockType {
         return traits.contains(trait);
     }
 
+    /**
+     * Whether this type reads a type-specific definition key, such as {@code "stack"} or
+     * {@code "options.unconnect"}. Keys every type reads are not listed here; see
+     * {@code DefinitionTypeChecker}, which stops the load when a block sets a key its type
+     * doesn't read.
+     */
+    public boolean reads(String key) {
+        return reads.contains(key);
+    }
+
     @Override
     public String toString() {
         return id;
@@ -96,6 +108,7 @@ public final class BlockType {
         private UnaryOperator<String> companionName;
         private final List<TagRule> tagRules = new ArrayList<>();
         private final Set<Trait> traits = EnumSet.noneOf(Trait.class);
+        private final Set<String> reads = new java.util.HashSet<>();
 
         private Builder(String id, BlockFactory factory) {
             this.id = id;
@@ -126,6 +139,12 @@ public final class BlockType {
 
         Builder traits(Trait... traits) {
             this.traits.addAll(List.of(traits));
+            return this;
+        }
+
+        /** Type-specific definition keys this type reads; see {@link BlockType#reads}. */
+        Builder reads(String... keys) {
+            this.reads.addAll(List.of(keys));
             return this;
         }
 

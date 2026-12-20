@@ -110,7 +110,15 @@ public class ConsolidatedDefinitionLoader {
             }
             try {
                 String content = Files.readString(filePath);
-                parsed = GSON.fromJson(content, ConsolidatedDefinitions.class);
+                JsonElement tree = JsonParser.parseString(content);
+                parsed = GSON.fromJson(tree, ConsolidatedDefinitions.class);
+                if (parsed != null && tree.isJsonObject()) {
+                    // Gson drops keys it has no field for; report each one instead.
+                    DefinitionKeyChecker.checkSection(tree.getAsJsonObject(), "blocks", BlockDefinition.class,
+                        "blockName", errors);
+                    DefinitionKeyChecker.checkSection(tree.getAsJsonObject(), "blockSets", BlockSetDefinition.class,
+                        "baseBlockName", errors);
+                }
                 if (parsed == null) {
                     WesterosBlocks.LOGGER.error("Consolidated definitions file is empty: {}", filePath);
                     return false;

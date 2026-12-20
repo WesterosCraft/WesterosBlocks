@@ -90,6 +90,9 @@ public class BlockDefinitionRegistry {
             WesterosBlocks.LOGGER.warn("No block set definitions were loaded!");
         }
 
+        // Keys a block's type never reads do nothing in the game; report each one.
+        DefinitionTypeChecker.check(definitions.values(), errors);
+
         // Loader errors first (they come from earlier in the file), then block set errors.
         errors.addAll(0, loader.getErrors());
         if (!errors.isEmpty()) {

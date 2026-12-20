@@ -39,7 +39,6 @@ public class OptionsProperties {
         this.layerSensitive = other.layerSensitive;
         this.softLayer = other.softLayer;
         this.symmetrical = other.symmetrical;
-        this.noBreakUnder = other.noBreakUnder;
         this.allowHalfBreak = other.allowHalfBreak;
         this.hasClimb = other.hasClimb;
         this.hasDown = other.hasDown;
@@ -122,9 +121,6 @@ public class OptionsProperties {
     private Boolean symmetrical;
 
     // Stack block properties (cuboid-nsew-stack)
-    @SerializedName("noBreakUnder")
-    private Boolean noBreakUnder;
-
     @SerializedName("allowHalfBreak")
     private Boolean allowHalfBreak;
 
@@ -229,10 +225,6 @@ public class OptionsProperties {
 
     public Boolean getSymmetrical() {
         return symmetrical;
-    }
-
-    public Boolean getNoBreakUnder() {
-        return noBreakUnder;
     }
 
     public Boolean getAllowHalfBreak() {
@@ -342,10 +334,6 @@ public class OptionsProperties {
 
     public void setSymmetrical(Boolean symmetrical) {
         this.symmetrical = symmetrical;
-    }
-
-    public void setNoBreakUnder(Boolean noBreakUnder) {
-        this.noBreakUnder = noBreakUnder;
     }
 
     public void setAllowHalfBreak(Boolean allowHalfBreak) {

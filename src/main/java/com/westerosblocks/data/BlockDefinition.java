@@ -502,10 +502,6 @@ public class BlockDefinition {
         return options != null && Boolean.TRUE.equals(options.getAllowHalfBreak());
     }
 
-    public boolean isNoBreakUnder() {
-        return options != null && Boolean.TRUE.equals(options.getNoBreakUnder());
-    }
-
     public String getColorMult() {
         return colorMult;
     }

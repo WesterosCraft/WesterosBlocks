@@ -306,10 +306,6 @@
           "type": "integer",
           "description": "Which texture index to use for item rendering"
         },
-        "display": {
-          "$ref": "#/$defs/DisplaySettings",
-          "description": "GUI transformation settings for item display"
-        },
         "tooltips": {
           "type": "array",
           "description": "Tooltip text lines shown when hovering over the block",
@@ -1455,10 +1451,6 @@
       "type": "object",
       "description": "Type properties for cuboid-nsew-stack blocks",
       "properties": {
-        "noBreakUnder": {
-          "type": "boolean",
-          "description": "Cannot be broken if another stack is above"
-        },
         "allowHalfBreak": {
           "type": "boolean",
           "description": "Allow breaking individual stack halves"
@@ -1827,43 +1819,6 @@
         }
       },
       "required": ["text"]
-    },
-    "DisplaySettings": {
-      "type": "object",
-      "description": "GUI transformation settings",
-      "properties": {
-        "gui": {
-          "$ref": "#/$defs/GuiTransform",
-          "description": "Transform for inventory GUI display"
-        }
-      }
-    },
-    "GuiTransform": {
-      "type": "object",
-      "description": "Transformation for GUI rendering",
-      "properties": {
-        "rotation": {
-          "type": "array",
-          "items": { "type": "number" },
-          "minItems": 3,
-          "maxItems": 3,
-          "description": "Rotation [x, y, z] in degrees"
-        },
-        "translation": {
-          "type": "array",
-          "items": { "type": "number" },
-          "minItems": 3,
-          "maxItems": 3,
-          "description": "Translation [x, y, z]"
-        },
-        "scale": {
-          "type": "array",
-          "items": { "type": "number" },
-          "minItems": 3,
-          "maxItems": 3,
-          "description": "Scale [x, y, z]"
-        }
-      }
     }
   }
 }

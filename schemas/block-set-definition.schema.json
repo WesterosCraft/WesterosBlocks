@@ -488,10 +488,6 @@
           "type": "boolean",
           "description": "Use symmetrical texture mapping"
         },
-        "noBreakUnder": {
-          "type": "boolean",
-          "description": "Stack blocks: prevent breaking blocks underneath"
-        },
         "allowHalfBreak": {
           "type": "boolean",
           "description": "Stack blocks: allow breaking top half independently"
