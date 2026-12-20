@@ -233,10 +233,18 @@ known exceptions live in `scripts/check_textures_allow.txt` with a reason.
   `assets/westerosblocks/optifine/ctm/<path>.properties`, with tiles in
   `optifine/ctm/<path>/`. Renaming a texture means renaming and editing its
   `.properties` (`matchTiles`) too, or it silently stops connecting.
-- `assets/minecraft/textures/` holds only files that replace a vanilla file of
-  the same name. Textures made for vanilla blocks (random grass, ores, vines,
-  ...) go under `westerosblocks/textures/block/vanilla/<block>/`; a model in
-  `assets/minecraft/models/` can name a `westerosblocks:` texture.
+- Everything that changes how vanilla looks (the whole `minecraft` namespace:
+  blockstates, models, textures, particles, CTM, the water modifier) lives in
+  the built-in resource pack `src/main/resources/resourcepacks/vanilla_overrides/`,
+  not in `assets/`. `WesterosBlocksClient` registers it as on by default;
+  players can turn it off. The mod's own blocks must keep working with it
+  off, so never put a file there that a `westerosblocks` block or item needs.
+- In that pack, `assets/minecraft/textures/` holds only files that replace a
+  vanilla file of the same name. Textures made for vanilla blocks (ores,
+  vines, ...) go under its `assets/westerosblocks/textures/block/vanilla/<block>/`;
+  a model in its `assets/minecraft/models/` can name a `westerosblocks:`
+  texture. `block/vanilla/grass` and `block/vanilla/fern` stay in the mod's
+  `assets/` because mod blocks use them too.
 - Polytone colormaps are named by id: `"colorMult": "westerosblocks:<name>"`
   for `assets/westerosblocks/polytone/colormaps/<name>.png`.
 - Item icons for blocks with `customItemTexture: true` are found by name:

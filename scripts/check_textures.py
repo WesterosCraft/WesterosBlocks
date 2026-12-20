@@ -41,6 +41,11 @@ import sys
 from collections import defaultdict
 
 ASSETS = 'src/main/resources/assets'
+# The built-in resource pack that holds the vanilla overrides (assets/minecraft and
+# westerosblocks:block/vanilla textures only vanilla blocks use). It is checked the
+# same way as the mod's own assets.
+PACK_ASSETS = 'src/main/resources/resourcepacks/vanilla_overrides/assets'
+ASSET_ROOTS = [ASSETS, PACK_ASSETS]
 GENERATED = 'src/main/generated/assets'
 DEFINITIONS = 'src/main/resources/definitions'
 JAVA = 'src/main/java'
@@ -263,6 +268,7 @@ def load_allow():
 
 
 def main():
+    global ASSETS
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--unused', action='store_true', help='also list textures and CTM tiles nothing references')
     args = parser.parse_args()
@@ -274,17 +280,27 @@ def main():
     problems = []
 
     scan_definitions(refs, colormap_refs)
-    scan_models(refs, ASSETS, 'hand-made')
+    for root in ASSET_ROOTS:
+        scan_models(refs, root, 'hand-made')
     if os.path.isdir(GENERATED):
         scan_models(refs, GENERATED, 'generated')
     else:
         print('warning: src/main/generated is missing; run ./gradlew runDatagen first. '
               'Textures used only by generated models will look unused.')
-    scan_particles(refs)
     scan_java(refs)
-    used_tiles = scan_ctm(refs, problems)
-    check_mcmeta(problems)
-    sprites, ctm_tiles, colormaps = inventory()
+    used_tiles, sprites, ctm_tiles, colormaps = set(), {}, set(), set()
+    for root in ASSET_ROOTS:
+        if not os.path.isdir(root):
+            continue
+        ASSETS = root
+        scan_particles(refs)
+        used_tiles |= scan_ctm(refs, problems)
+        check_mcmeta(problems)
+        root_sprites, root_tiles, root_colormaps = inventory()
+        sprites.update(root_sprites)
+        ctm_tiles |= root_tiles
+        colormaps |= root_colormaps
+    ASSETS = ASSET_ROOTS[0]
 
     for sprite, sources in sorted(refs.sources.items()):
         if sprite not in sprites and not sprite.startswith('minecraft:'):
@@ -321,7 +337,7 @@ def main():
         unused_tiles = sorted(ctm_tiles - used_tiles)
         print(f'\n{len(unused_tiles)} CTM tile PNGs no .properties file names:')
         for tile in unused_tiles:
-            print(f'  unused-ctm-tile {os.path.relpath(tile, ASSETS)}')
+            print(f'  unused-ctm-tile {tile}')
         unused_maps = sorted(colormaps - set(colormap_refs))
         print(f'\n{len(unused_maps)} Polytone colormaps no colorMult names:')
         for name in unused_maps:

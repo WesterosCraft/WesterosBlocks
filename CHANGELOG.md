@@ -25,6 +25,10 @@ From Tobi (working names, may change before release):
 - Organ jars: `organ_jar_eye`, `organ_jar_brain`, `organ_jar_heart`, `organ_jar_fetus`
 - Firewood edges: `firewood_edge_1` to `firewood_edge_3`
 
+### Resource pack
+
+- The WesterosCraft look for vanilla blocks, items, mobs and menus now ships inside the mod as a built-in resource pack, "WesterosCraft Vanilla Overrides". It is on by default and looks the same as before; players can turn it off in the resource pack screen.
+
 ### Updated Blocks
 
 - Vanilla powder snow has a new texture and bucket icon (P00lsClosed).

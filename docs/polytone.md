@@ -30,7 +30,7 @@ dependency (only `suggests` in `fabric.mod.json`), so nothing here runs in the
 | `assets/westerosblocks/polytone/block_modifiers/*_particle_emitter.json` | `particle_emitters` for the 5 emitter blocks | hand-made |
 | `assets/westerosblocks/polytone/custom_particles/*.json` | 6 custom particle types | hand-made |
 | `assets/westerosblocks/particles/*.json` | sprite lists for those particles (vanilla format) | hand-made |
-| `assets/minecraft/polytone/fluid_modifiers/water.json` | water tint and fog use `westerosblocks:water` | hand-made |
+| `resourcepacks/vanilla_overrides/assets/minecraft/polytone/fluid_modifiers/water.json` | water tint and fog use `westerosblocks:water` | hand-made |
 | `assets/westerosblocks/dynmap/blockstateoverrides.json` | Dynmap tint list: block -> `westerosblocks:colormap/<id>` | `ModDynmapProvider` (datagen) |
 | `assets/westerosblocks/textures/colormap/*.png` | copies of the colormaps that list uses | `ModDynmapProvider` (datagen) |
 

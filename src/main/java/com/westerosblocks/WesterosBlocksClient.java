@@ -22,6 +22,10 @@ import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.text.Text;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.render.RenderLayer;
@@ -32,6 +36,15 @@ public class WesterosBlocksClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         applyRenderLayersFromDefinitions();
+
+        // The WesterosCraft look for vanilla blocks, items, mobs and menus ships as a
+        // built-in resource pack (resourcepacks/vanilla_overrides). On by default;
+        // players can turn it off in the resource pack screen.
+        FabricLoader.getInstance().getModContainer(WesterosBlocks.MOD_ID).ifPresent(container ->
+                ResourceManagerHelper.registerBuiltinResourcePack(
+                        WesterosBlocks.id("vanilla_overrides"), container,
+                        Text.literal("WesterosCraft Vanilla Overrides"),
+                        ResourcePackActivationType.DEFAULT_ENABLED));
 
         // Chair Blocks
         EntityRendererRegistry.register(ModEntities.CHAIR, ChairRenderer::new);

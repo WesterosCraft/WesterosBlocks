@@ -200,7 +200,8 @@ Details from the code:
   `westerosblocks:block/<path>` and keeps its tiles in the folder
   `<path>/` next to it (`<path>/0.png`, `<path>/1.png`, ...). Tiles are
   referenced as `<name>/<n>`, relative to the file.
-- `assets/minecraft/optifine/ctm/` changes **vanilla** blocks too: wool,
+- `resourcepacks/vanilla_overrides/assets/minecraft/optifine/ctm/` (the built-in
+  vanilla overrides pack) changes **vanilla** blocks too: wool,
   oak/birch/spruce/jungle planks, glass, iron block, snow, dirt, farmland,
   sandstone, red sandstone, bookshelf and vine. Some match textures the mod adds
   for those vanilla blocks under `westerosblocks:block/vanilla/` (for example
