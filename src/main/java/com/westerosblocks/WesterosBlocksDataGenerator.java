@@ -1,5 +1,7 @@
 package com.westerosblocks;
 
+import com.westerosblocks.datagen.providers.ModBlockDefinitionsReportProvider;
+import com.westerosblocks.datagen.providers.ModBlockSettingsReportProvider;
 import com.westerosblocks.datagen.providers.ModLanguageProvider;
 import com.westerosblocks.datagen.providers.ModModelProvider;
 import com.westerosblocks.datagen.providers.ModBlockTagProvider;
@@ -22,5 +24,7 @@ public class WesterosBlocksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModPolytoneProvider::new);
 		pack.addProvider(ModDynmapProvider::new);
 		pack.addProvider(ModKnownBlocksProvider::new);
+		pack.addProvider(ModBlockDefinitionsReportProvider::new);
+		pack.addProvider(ModBlockSettingsReportProvider::new);
 	}
 }

@@ -93,6 +93,12 @@ Jacob's okay and a migration.
 - `runDatagen` writes the same manifest to
   `src/main/generated/reports/westerosblocks/known_blocks.json` (one line per
   block, not in the jar). Its diff shows every state change in a PR.
+- `runDatagen` also writes two review reports next to it, also not in the jar:
+  `block_definitions.json` (every definition after block sets expand, one line
+  per block) and `block_settings.txt` (hardness, resistance, light, map color,
+  sound, opacity, shapes and drops per block, states grouped by what differs).
+  A refactor must leave both byte-identical. Outside new blocks, a diff in
+  them shows which existing blocks changed, which falls under the hard rule.
 - **At each release**, after `runDatagen` on the release commit, run
   `./gradlew updateKnownBlocks` and commit the refreshed baseline.
 
