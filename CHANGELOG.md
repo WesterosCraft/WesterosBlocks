@@ -2,14 +2,32 @@
 
 ## December 2026 (2.8.1+mc1.21.1)
 
+### New Blocks
+
+- 20 fallen leaves blocks that lie flat on the ground, on slabs and on layer blocks: oak, birch and jungle (plain, dead and autumn; scattered and `_dense`), and weirwood (`fallen_weirwood_leaves_scattered`, `fallen_weirwood_leaves_dense`)
+- 6 3D wattle fences: `wattle_fence_3d`, `light_wattle_fence_3d`, `dark_wattle_fence_3d` and their `_short` versions
+
 ### Updated Blocks
 
 - Chairs (`chair_oak`, `chair_spruce`), tables, benches and the 42 sign-like blocks that face north or east (profession signs, `bones`, `coins`, `sword_rack` and others) now save their direction in the way Minecraft and WorldEdit expect, so rotating and flipping them works. Chairs can be waterlogged. Blocks already placed keep their look: they are converted when the game loads them.
+- Snow and muddy snow block sets use `ambientOcclusion: false` again, as in 1.18.2: their slab and stair models are drawn without ambient occlusion, and full snow blocks let light through (light opacity 15 to 1). Lighting and shading under placed snow can change. Block states are unchanged.
+- Blocks now mine at normal speed with the tool their `harvestLevel` names (pickaxe, axe, shovel, hoe or sword). `6sided_birch` drops itself in survival again.
+
+### Fixes
+
+- Alyssa's Tears mist connected textures work again (the `mist2` to `mist4` rules were missing).
+- Large grassy sand and muddy sand walls and floors show their varied centre pattern instead of one repeated tile (`matchTiles=./26` rules now apply).
+
+### Resource pack
+
+- The WesterosCraft look for vanilla blocks, items, mobs and menus now ships inside the mod as a built-in resource pack, "WesterosCraft Vanilla Overrides". It is on by default and looks the same as before; players can turn it off in the resource pack screen.
 
 ### Behind the scenes
 
 - The WesterosBlocks jar now carries the BlockStateConverter library inside it, so there is nothing extra to install. It converts blocks saved by older versions (rules in `data/BlockStateRules.java`).
 - `gradlew runGametest` checks every state of every block against the last release.
+- Removed about 5,600 texture files nothing used: dead vanilla-name textures, unused and duplicate connected-texture tiles, the unwired connected wood and plank textures, orphaned roofing and pillar rules, and placeholder textures. Nothing changes in game; the jar is about 11 MB smaller.
+- Block definitions load strictly: unknown keys are errors, and keys nothing read are gone.
 
 ## December 2026 (2.8.0+mc1.21.1)
 
@@ -36,12 +54,9 @@ From Tobi (working names, may change before release):
 - Organ jars: `organ_jar_eye`, `organ_jar_brain`, `organ_jar_heart`, `organ_jar_fetus`
 - Firewood edges: `firewood_edge_1` to `firewood_edge_3`
 
-### Resource pack
-
-- The WesterosCraft look for vanilla blocks, items, mobs and menus now ships inside the mod as a built-in resource pack, "WesterosCraft Vanilla Overrides". It is on by default and looks the same as before; players can turn it off in the resource pack screen.
-
 ### Updated Blocks
 
+- Cabbages, purple cabbages, hemp and bushy grass can sit on snow and other layer blocks (new `layers` state on 11 blocks). Cabbages sink one layer into snow. Blocks already placed load unchanged.
 - Vanilla powder snow has a new texture and bucket icon (P00lsClosed).
 - Reinforced oak fence, and the oak, birch, jungle and spruce fences with vines and with grapes, use the current plank textures again (P00lsClosed).
 - `bookshelf_library`: fixed one of its connected textures (P00lsClosed).
