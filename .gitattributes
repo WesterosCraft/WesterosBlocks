@@ -10,3 +10,6 @@
 
 # Datagen output is committed exactly as runDatagen writes it (LF)
 /src/main/generated/**/*.json  text eol=lf
+
+# Must stay byte-identical to the servers' custom_height datapack
+/src/main/resources/resourcepacks/world_height/data/minecraft/dimension_type/overworld.json  -text

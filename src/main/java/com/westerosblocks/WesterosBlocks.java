@@ -13,7 +13,11 @@ import com.westerosblocks.entity.ModEntities;
 import com.westerosblocks.item.ModItems;
 import com.westerosblocks.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
 
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,6 +40,7 @@ public class WesterosBlocks implements ModInitializer {
         ModSounds.registerSounds();
         ModBlockEntities.registerModBlockEntities();
         ModEntities.registerModEntities();
+        registerWorldHeightPack();
 
         // World-save compatibility guard: everything existing worlds rely on (block ids, every
         // property value and default, items, block entities, entities) must match the committed
@@ -58,6 +63,20 @@ public class WesterosBlocks implements ModInitializer {
         }
 
         LOGGER.info("WesterosBlocks mod initialization complete!");
+    }
+
+    /**
+     * The WesterosCraft world height (Y 0 to 639) ships as a built-in data pack
+     * (resourcepacks/world_height). It is listed under Create World, Data Packs but off by default.
+     * Never make it DEFAULT_ENABLED or ALWAYS_ENABLED: it would switch on in existing worlds and
+     * delete every block below Y 0.
+     */
+    private static void registerWorldHeightPack() {
+        FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container ->
+                ResourceManagerHelper.registerBuiltinResourcePack(
+                        id("world_height"), container,
+                        Text.literal("WesterosCraft world height"),
+                        ResourcePackActivationType.NORMAL));
     }
 
     private void initializeBlockDefinitions() {

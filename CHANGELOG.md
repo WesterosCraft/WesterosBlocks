@@ -22,6 +22,10 @@
 
 - The WesterosCraft look for vanilla blocks, items, mobs and menus now ships inside the mod as a built-in resource pack, "WesterosCraft Vanilla Overrides". It is on by default and looks the same as before; players can turn it off in the resource pack screen.
 
+### Data pack
+
+- The WesterosCraft world height (Y 0 to 639) now ships inside the mod as a built-in data pack, "WesterosCraft world height". It is off by default: turn it on under Create World > Data Packs when making a new world. Existing worlds are not changed.
+
 ### Behind the scenes
 
 - The WesterosBlocks jar now carries the BlockStateConverter library inside it, so there is nothing extra to install. It converts blocks saved by older versions (rules in `data/BlockStateRules.java`).

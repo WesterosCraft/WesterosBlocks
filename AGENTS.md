@@ -258,7 +258,11 @@ known exceptions live in `scripts/check_textures_allow.txt` with a reason.
   not in `assets/`. `WesterosBlocksClient` registers it as on by default;
   players can turn it off. The mod's own blocks must keep working with it
   off, so never put a file there that a `westerosblocks` block or item needs.
-- In that pack, `assets/minecraft/textures/` holds only files that replace a
+- `resourcepacks/world_height/` is a built-in data pack (Y 0 to 639), registered
+  in `WesterosBlocks` as listed but off by default. Never enable it by default:
+  it would switch on in existing worlds and delete every block below Y 0. Its
+  `overworld.json` stays byte-identical to the servers' `custom_height` datapack.
+- In the `vanilla_overrides` pack, `assets/minecraft/textures/` holds only files that replace a
   vanilla file of the same name. Textures made for vanilla blocks (ores,
   vines, ...) go under its `assets/westerosblocks/textures/block/vanilla/<block>/`;
   a model in its `assets/minecraft/models/` can name a `westerosblocks:`
