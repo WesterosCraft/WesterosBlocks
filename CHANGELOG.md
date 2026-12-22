@@ -6,6 +6,7 @@
 
 - 20 fallen leaves blocks that lie flat on the ground, on slabs and on layer blocks: oak, birch and jungle (plain, dead and autumn; scattered and `_dense`), and weirwood (`fallen_weirwood_leaves_scattered`, `fallen_weirwood_leaves_dense`)
 - 6 3D wattle fences: `wattle_fence_3d`, `light_wattle_fence_3d`, `dark_wattle_fence_3d` and their `_short` versions
+- 9 pink sandstone fieldstones, `pink_sandstone_1` (mostly plaster) to `pink_sandstone_9` (dark, no mortar), each with stairs, slab, wall, fence, hopper and tip, in the Fieldstone tab. Their stonework runs across 3x3 blocks. They were dev-only test blocks named `red_sandstone_1` to `red_sandstone_9` before, never in a released game.
 
 ### Updated Blocks
 

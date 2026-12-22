@@ -79574,249 +79574,6 @@
       }
     },
     {
-      "baseBlockName": "red_sandstone_1",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 1",
-      "textures": {
-        "all": "sandstone/red_sandstone_1"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_2",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 2",
-      "textures": {
-        "all": "sandstone/red_sandstone_2"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_3",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 3",
-      "textures": {
-        "all": "sandstone/red_sandstone_3"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_4",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 4",
-      "textures": {
-        "all": "sandstone/red_sandstone_4"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_5",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 5",
-      "textures": {
-        "all": "sandstone/red_sandstone_5"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_6",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 6",
-      "textures": {
-        "all": "sandstone/red_sandstone_6"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_7",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 7",
-      "textures": {
-        "all": "sandstone/red_sandstone_7"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_8",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 8",
-      "textures": {
-        "all": "sandstone/red_sandstone_8"
-      }
-    },
-    {
-      "baseBlockName": "red_sandstone_9",
-      "variants": [
-        "solid",
-        "stairs",
-        "slab",
-        "wall",
-        "fence",
-        "hopper",
-        "tip"
-      ],
-      "hardness": 1.5,
-      "soundGroup": "stone",
-      "mapColor": "TERRACOTTA_RED",
-      "resistance": 10,
-      "harvestLevel": [
-        {
-          "tool": "pickaxe",
-          "level": 1
-        }
-      ],
-      "creativeTab": "westeros_test_tab",
-      "baseLabel": "Red Sandstone 9",
-      "textures": {
-        "all": "sandstone/red_sandstone_9"
-      }
-    },
-    {
       "baseBlockName": "red_sandstone_polished",
       "variants": [
         "solid",
@@ -80426,6 +80183,249 @@
         "arrow-slit": "fieldstone/sandy_pink/arrow_slit",
         "arrow-slit-window": "fieldstone/sandy_pink/arrow_slit_window",
         "arrow-slit-ornate": "fieldstone/sandy_pink/arrow_slit_ornate"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_1",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 1",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_1/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_2",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 2",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_2/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_3",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 3",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_3/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_4",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 4",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_4/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_5",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 5",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_5/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_6",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 6",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_6/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_7",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 7",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_7/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_8",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 8",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_8/all"
+      }
+    },
+    {
+      "baseBlockName": "pink_sandstone_9",
+      "variants": [
+        "solid",
+        "stairs",
+        "slab",
+        "wall",
+        "fence",
+        "hopper",
+        "tip"
+      ],
+      "hardness": 1.5,
+      "soundGroup": "stone",
+      "mapColor": "TERRACOTTA_RED",
+      "resistance": 10,
+      "harvestLevel": [
+        {
+          "tool": "pickaxe",
+          "level": 1
+        }
+      ],
+      "creativeTab": "westeros_fieldstone_tab",
+      "baseLabel": "Fieldstone Pink Sandstone 9",
+      "textures": {
+        "all": "fieldstone/pink_sandstone_9/all"
       }
     },
     {

@@ -1,0 +1,12 @@
+{
+  "parent": "westerosblocks:block/untinted/slab_top",
+  "textures": {
+    "down": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "east": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "north": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "particle": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "south": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "up": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "west": "westerosblocks:block/fieldstone/pink_sandstone_5/all"
+  }
+}
