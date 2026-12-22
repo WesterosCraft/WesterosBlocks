@@ -2,9 +2,9 @@
   "format_version": "1.21.11",
   "credit": "Made with Blockbench by Thamus_Knoward",
   "textures": {
-    "0": "westerosblocks:block/wattle_fence_3d/posts",
+    "0": "westerosblocks:block/wattle_fence_3d/posts_dark",
     "1": "westerosblocks:block/wattle_fence_3d/weave_dark",
-    "particle": "westerosblocks:block/wattle_fence_3d/posts"
+    "particle": "westerosblocks:block/wattle_fence_3d/posts_dark"
   },
   "elements": [
     {
