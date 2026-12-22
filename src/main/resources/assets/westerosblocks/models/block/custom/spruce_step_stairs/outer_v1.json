@@ -3,9 +3,9 @@
 	"credit": "Made with Blockbench",
 	"parent": "minecraft:block/outer_stairs",
 	"textures": {
-		"0": "westerosblocks:block/wood/birch/all_lines",
-		"1": "westerosblocks:block/bark/birch/horizontal_stripped",
-		"particle": "westerosblocks:block/wood/birch/all_lines"
+		"0": "westerosblocks:block/wood/spruce/all_lines",
+		"1": "westerosblocks:block/bark/spruce/horizontal_stripped",
+		"particle": "westerosblocks:block/wood/spruce/all_lines"
 	},
 	"elements": [
 		{

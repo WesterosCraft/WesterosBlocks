@@ -18,6 +18,7 @@
 
 - Alyssa's Tears mist connected textures work again (the `mist2` to `mist4` rules were missing).
 - Large grassy sand and muddy sand walls and floors show their varied centre pattern instead of one repeated tile (`matchTiles=./26` rules now apply).
+- Corners of `spruce_step_stairs`, `northern_step_stairs` and `jungle_step_stairs` use their own wood instead of birch or oak.
 
 ### Resource pack
 

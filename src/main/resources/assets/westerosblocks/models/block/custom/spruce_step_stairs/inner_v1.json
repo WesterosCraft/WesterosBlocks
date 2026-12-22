@@ -3,9 +3,9 @@
 	"credit": "Made with Blockbench",
 	"parent": "minecraft:block/inner_stairs",
 	"textures": {
-		"1": "westerosblocks:block/wood/birch/all_lines",
-		"2": "westerosblocks:block/bark/birch/horizontal_stripped",
-		"particle": "westerosblocks:block/bark/birch/horizontal_stripped"
+		"1": "westerosblocks:block/wood/spruce/all_lines",
+		"2": "westerosblocks:block/bark/spruce/horizontal_stripped",
+		"particle": "westerosblocks:block/bark/spruce/horizontal_stripped"
 	},
 	"elements": [
 		{
