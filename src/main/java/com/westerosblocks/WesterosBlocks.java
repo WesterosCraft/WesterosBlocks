@@ -70,8 +70,14 @@ public class WesterosBlocks implements ModInitializer {
      * (resourcepacks/world_height). It is listed under Create World, Data Packs but off by default.
      * Never make it DEFAULT_ENABLED or ALWAYS_ENABLED: it would switch on in existing worlds and
      * delete every block below Y 0.
+     *
+     * <p>Skipped on the game test server (gradlew runGametest): it enables every listed pack, and its
+     * tests are placed at Y -59, below this pack's world.
      */
     private static void registerWorldHeightPack() {
+        // Fabric's game test server runs when this property is present, even if it is empty
+        if (System.getProperty("fabric-api.gametest") != null) return;
+
         FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container ->
                 ResourceManagerHelper.registerBuiltinResourcePack(
                         id("world_height"), container,
