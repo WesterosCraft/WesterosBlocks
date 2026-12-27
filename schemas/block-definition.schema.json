@@ -875,7 +875,7 @@
               "options": {
                 "oneOf": [
                   { "type": "string" },
-                  { "$ref": "#/$defs/ToggleOnUseOnlyOptionsProperties" }
+                  { "$ref": "#/$defs/CuboidNSEWOptionsProperties" }
                 ]
               }
             }
@@ -1540,6 +1540,25 @@
           "type": "string",
           "enum": ["top", "bottom"],
           "description": "Which HALF a default/legacy-loaded block uses when no 'half' is stored (default: bottom)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CuboidNSEWOptionsProperties": {
+      "type": "object",
+      "description": "Type properties for cuboid-nsew blocks",
+      "properties": {
+        "toggleOnUse": {
+          "type": "boolean",
+          "description": "Allow creative players to toggle states"
+        },
+        "layerSensitive": {
+          "type": "boolean",
+          "description": "Block can stack with LAYERS property"
+        },
+        "trapdoor": {
+          "type": "boolean",
+          "description": "Block is placed, opened and closed like a trapdoor (adds the 'half' and 'open' properties, default bottom and closed; not moved by redstone)"
         }
       },
       "additionalProperties": false

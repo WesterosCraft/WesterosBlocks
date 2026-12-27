@@ -1,4 +1,197 @@
 {
   "_comment": "Properties added to existing blocks with Jacob's okay. Placed blocks have no value for a new property and load with its default, which must equal existingBlocksLoadAs. Clear this list when known_blocks.json is refreshed at a release.",
-  "addedProperties": []
+  "addedProperties": [
+    {
+      "block": "birch_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "birch_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "dorne_red_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "dorne_red_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "green_lannisport_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "green_lannisport_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "grey_wood_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "grey_wood_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "jungle_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "jungle_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "northern_wood_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "northern_wood_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "oak_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "oak_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "reach_blue_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "reach_blue_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "spruce_window_shutters_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "spruce_window_shutters_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "birch_window_shutters_2_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "birch_window_shutters_2_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "white_wood_window_shutters_2_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "white_wood_window_shutters_2_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "grey_wood_window_shutters_2_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "grey_wood_window_shutters_2_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "oak_window_shutters_2_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "oak_window_shutters_2_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "spruce_window_shutters_2_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "spruce_window_shutters_2_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "northern_window_shutters_2_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "northern_window_shutters_2_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "jungle_window_shutters_2_flat",
+      "property": "half",
+      "existingBlocksLoadAs": "bottom",
+      "reason": "Flat shutters work like trapdoors; placed ones stay on the floor"
+    },
+    {
+      "block": "jungle_window_shutters_2_flat",
+      "property": "open",
+      "existingBlocksLoadAs": "false",
+      "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    }
+  ]
 }

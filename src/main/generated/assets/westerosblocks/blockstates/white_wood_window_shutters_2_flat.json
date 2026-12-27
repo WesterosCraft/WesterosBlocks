@@ -1,18 +1,63 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,half=bottom,open=false": {
       "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_v1"
     },
-    "facing=north": {
+    "facing=east,half=bottom,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_open_v1"
+    },
+    "facing=east,half=top,open=false": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_v1"
+    },
+    "facing=east,half=top,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_open_v1"
+    },
+    "facing=north,half=bottom,open=false": {
       "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_v1",
       "y": 270
     },
-    "facing=south": {
+    "facing=north,half=bottom,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_open_v1",
+      "y": 270
+    },
+    "facing=north,half=top,open=false": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_v1",
+      "y": 270
+    },
+    "facing=north,half=top,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_open_v1",
+      "y": 270
+    },
+    "facing=south,half=bottom,open=false": {
       "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_v1",
       "y": 90
     },
-    "facing=west": {
+    "facing=south,half=bottom,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_open_v1",
+      "y": 90
+    },
+    "facing=south,half=top,open=false": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_v1",
+      "y": 90
+    },
+    "facing=south,half=top,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_open_v1",
+      "y": 90
+    },
+    "facing=west,half=bottom,open=false": {
       "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_v1",
+      "y": 180
+    },
+    "facing=west,half=bottom,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_open_v1",
+      "y": 180
+    },
+    "facing=west,half=top,open=false": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_v1",
+      "y": 180
+    },
+    "facing=west,half=top,open=true": {
+      "model": "westerosblocks:block/white_wood_window_shutters_2_flat/base_top_open_v1",
       "y": 180
     }
   }

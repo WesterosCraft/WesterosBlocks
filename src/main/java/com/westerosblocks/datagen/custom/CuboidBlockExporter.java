@@ -70,6 +70,11 @@ public class CuboidBlockExporter extends BaseBlockExporter {
         return null;
     }
 
+    /** Added to every model name, for exporters that make a second set of models for a block. */
+    protected String modelNameSuffix() {
+        return "";
+    }
+
     /**
      * Generates model files for every state × texture-set combination and returns
      * them keyed by state ID. Single-state blocks use {@code "base"} as the model
@@ -88,7 +93,7 @@ public class CuboidBlockExporter extends BaseBlockExporter {
             String modelNamePrefix = hasMultipleStates ? stateId : "base";
 
             List<TextureSetVariants.Choice> choices = TextureSetVariants.choices(state, (setIdx, set) -> {
-                String variantName = getModelName(modelNamePrefix, setIdx);
+                String variantName = getModelName(modelNamePrefix + modelNameSuffix(), setIdx);
 
                 if (state.isCustomModel()) {
                     return createCustomModelId(block, variantName);

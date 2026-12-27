@@ -9,12 +9,14 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.Waterloggable;
+import net.minecraft.block.enums.BlockHalf;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
@@ -39,6 +41,9 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
      * property existed load as 8 and look unchanged.
      */
     public IntProperty LAYERS;
+    /** These two are set when a {@code cuboid-nsew} definition has {@code options.trapdoor}; see {@link WCCuboidNSEWBlock}. */
+    protected EnumProperty<BlockHalf> HALF;
+    protected BooleanProperty OPEN;
     protected boolean toggleOnUse = false;
     /** Outline for each definition state, in state order, by facing. */
     protected final List<FacingShapes> shapesByState;
@@ -86,6 +91,8 @@ public class WCCuboidBlock extends Block implements Waterloggable, WCBlockDef {
         StagedProperties staged = StagedProperties.appendTo(builder);
         STATE = staged.state();
         LAYERS = staged.has(Properties.LAYERS) ? Properties.LAYERS : null;
+        HALF = staged.has(Properties.BLOCK_HALF) ? Properties.BLOCK_HALF : null;
+        OPEN = staged.has(Properties.OPEN) ? Properties.OPEN : null;
     }
 
     /** See {@link LayerSupport#applyOffset}. */

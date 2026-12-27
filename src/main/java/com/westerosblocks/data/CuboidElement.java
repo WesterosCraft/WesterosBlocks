@@ -136,6 +136,22 @@ public class CuboidElement {
         return result;
     }
 
+    /** The same cuboid moved up so its top sits at the top of the block, like {@code Box.atTop}. */
+    public CuboidElement atTop() {
+        CuboidElement result = new CuboidElement();
+        result.xMin = xMin;
+        result.xMax = xMax;
+        result.yMin = 1.0 - (yMax - yMin);
+        result.yMax = 1.0;
+        result.zMin = zMin;
+        result.zMax = zMax;
+        result.sideTextures = sideTextures;
+        result.sideRotations = sideRotations;
+        result.noTint = noTint;
+        result.shape = shape;
+        return result;
+    }
+
     public double getXMin() {
         return xMin;
     }

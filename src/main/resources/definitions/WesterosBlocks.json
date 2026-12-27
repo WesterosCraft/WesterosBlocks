@@ -39767,6 +39767,9 @@
         "wood/birch/shutters"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -39799,6 +39802,9 @@
         "shutter_block/shutters_dorne"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -39831,6 +39837,9 @@
         "shutter_block/shutters_lannisport"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -39863,6 +39872,9 @@
         "wood/grey/shutters"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -39895,6 +39907,9 @@
         "wood/jungle/shutters"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -39927,6 +39942,9 @@
         "wood/northern/shutters"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -39959,6 +39977,9 @@
         "wood/oak/shutters"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -39991,6 +40012,9 @@
         "shutter_block/shutters_reach"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -40023,6 +40047,9 @@
         "wood/spruce/shutters"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -40055,6 +40082,9 @@
         "wood/birch/shutters_alt"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -40087,6 +40117,9 @@
         "wood/white/shutters_alt"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -40119,6 +40152,9 @@
         "wood/grey/shutters_alt"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -40151,6 +40187,9 @@
         "wood/oak/shutters_alt"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -40183,6 +40222,9 @@
         "wood/spruce/shutters_alt"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {
@@ -40215,6 +40257,9 @@
         "wood/northern/shutters_alt"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout",
       "cuboids": [
         {
@@ -40247,6 +40292,9 @@
         "wood/jungle/shutters_alt"
       ],
       "nonOpaque": true,
+      "options": {
+        "trapdoor": true
+      },
       "renderLayer": "cutout_mipped",
       "cuboids": [
         {

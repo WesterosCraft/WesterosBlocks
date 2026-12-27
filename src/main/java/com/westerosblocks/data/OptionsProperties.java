@@ -36,6 +36,7 @@ public class OptionsProperties {
         this.toggleOnUse = other.toggleOnUse;
         this.layerSensitive = other.layerSensitive;
         this.softLayer = other.softLayer;
+        this.trapdoor = other.trapdoor;
         this.symmetrical = other.symmetrical;
         this.allowHalfBreak = other.allowHalfBreak;
         this.hasClimb = other.hasClimb;
@@ -110,6 +111,10 @@ public class OptionsProperties {
     // Layer block: plants/snow placed on top sink into the layer (soft surface)
     @SerializedName("softLayer")
     private Boolean softLayer;
+
+    // Flat cuboid that is placed, opened and closed like a trapdoor (adds the "half" and "open" properties)
+    @SerializedName("trapdoor")
+    private Boolean trapdoor;
 
     @SerializedName("symmetrical")
     private Boolean symmetrical;
@@ -211,6 +216,10 @@ public class OptionsProperties {
 
     public Boolean getSoftLayer() {
         return softLayer;
+    }
+
+    public Boolean getTrapdoor() {
+        return trapdoor;
     }
 
     public Boolean getSymmetrical() {
@@ -316,6 +325,10 @@ public class OptionsProperties {
 
     public void setSoftLayer(Boolean softLayer) {
         this.softLayer = softLayer;
+    }
+
+    public void setTrapdoor(Boolean trapdoor) {
+        this.trapdoor = trapdoor;
     }
 
     public void setSymmetrical(Boolean symmetrical) {

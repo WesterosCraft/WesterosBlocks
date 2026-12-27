@@ -109,7 +109,7 @@ public final class BlockTypes {
     public static final BlockType CUBOID = register(BlockType.builder("cuboid", new WCCuboidBlock.Factory())
             .reads("options.layerSensitive", "options.rotateRandom"));
     public static final BlockType CUBOID_NSEW = register(BlockType.builder("cuboid-nsew", new WCCuboidNSEWBlock.Factory())
-            .reads("options.layerSensitive"));
+            .reads("options.layerSensitive", "options.trapdoor"));
     public static final BlockType CUBOID_NSEW_STACK = register(BlockType.builder("cuboid-nsew-stack", new WCCuboidNSEWStackBlock.Factory())
             .reads("options.layerSensitive", "options.allowHalfBreak", "stack"));
     public static final BlockType CUBOID_NE = register(BlockType.builder("cuboid-ne", new WCCuboidNEBlock.Factory())

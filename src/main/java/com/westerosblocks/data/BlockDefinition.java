@@ -324,6 +324,10 @@ public class BlockDefinition {
         return options != null && Boolean.TRUE.equals(options.getLayerSensitive());
     }
 
+    public boolean isTrapdoorLike() {
+        return options != null && Boolean.TRUE.equals(options.getTrapdoor());
+    }
+
     public boolean isSoftLayer() {
         return options != null && Boolean.TRUE.equals(options.getSoftLayer());
     }

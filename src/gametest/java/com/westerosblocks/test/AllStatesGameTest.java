@@ -2,19 +2,32 @@ package com.westerosblocks.test;
 
 import com.google.gson.Gson;
 import com.westerosblocks.WesterosBlocks;
+import com.westerosblocks.block.custom.WCCuboidNSEWBlock;
 import com.westerosblocks.data.WorldIdManifest;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.enums.BlockHalf;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtHelper;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.state.property.Properties;
 import net.minecraft.state.property.Property;
 import net.minecraft.test.GameTest;
 import net.minecraft.test.TestContext;
+import net.minecraft.util.Hand;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.GameMode;
 import westeroscraft.blockstateconverter.minecraft.ConverterHooks;
 
 import java.io.BufferedReader;
@@ -164,7 +177,53 @@ public class AllStatesGameTest implements FabricGameTest {
         }
         WesterosBlocks.LOGGER.info("MIGTEST map states={} loadedExactly={} loadedWithDefaultForNewProperty={} converted={} blockFromModNotInstalledHere={} failures={}", total, exact, defaulted, converted, otherMods, fail.size());
         fail.forEach(f -> WesterosBlocks.LOGGER.error("MIGTEST FAIL {}", f));
-        ctx.assertTrue(fail.isEmpty() && converted == 754, fail.size() + " failures, converted " + converted);
+        ctx.assertTrue(fail.isEmpty() && converted == 801, fail.size() + " failures, converted " + converted);
         ctx.complete();
+    }
+
+    /** 4. Blocks with options.trapdoor are placed, opened and closed like trapdoors. */
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void trapdoorLikeBlocksWorkLikeTrapdoors(TestContext ctx) {
+        BlockPos pos = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        PlayerEntity player = ctx.createMockPlayer(GameMode.CREATIVE);
+        int blocks = 0;
+        for (Block block : Registries.BLOCK) {
+            if (!(block instanceof WCCuboidNSEWBlock shutter) || !shutter.getDefinition().isTrapdoorLike()) continue;
+            blocks++;
+            ctx.assertTrue(half(shutter, player, pos, Direction.UP, 0) == BlockHalf.BOTTOM, block + " on a floor");
+            ctx.assertTrue(half(shutter, player, pos, Direction.DOWN, 1) == BlockHalf.TOP, block + " under a block");
+            ctx.assertTrue(half(shutter, player, pos, Direction.NORTH, 0.25) == BlockHalf.BOTTOM, block + " low on a side");
+            ctx.assertTrue(half(shutter, player, pos, Direction.NORTH, 0.75) == BlockHalf.TOP, block + " high on a side");
+            BlockState bottom = shutter.getDefaultState(), top = bottom.with(Properties.BLOCK_HALF, BlockHalf.TOP);
+            ctx.assertTrue(bottom.getOutlineShape(ctx.getWorld(), pos).getMax(Direction.Axis.Y) == 0.1875, block + " bottom shape");
+            ctx.assertTrue(top.getCollisionShape(ctx.getWorld(), pos).getMin(Direction.Axis.Y) == 0.8125, block + " top shape");
+            // Open, the panel must be where the vanilla oak trapdoor's is, for every facing and half.
+            for (Direction facing : Direction.Type.HORIZONTAL) for (BlockHalf h : BlockHalf.values()) for (boolean open : new boolean[]{false, true}) {
+                BlockState ours = bottom.with(Properties.HORIZONTAL_FACING, facing).with(Properties.BLOCK_HALF, h).with(Properties.OPEN, open);
+                BlockState oak = Blocks.OAK_TRAPDOOR.getDefaultState().with(Properties.HORIZONTAL_FACING, facing).with(Properties.BLOCK_HALF, h).with(Properties.OPEN, open);
+                ctx.assertTrue(ours.getOutlineShape(ctx.getWorld(), pos).getBoundingBox().equals(oak.getOutlineShape(ctx.getWorld(), pos).getBoundingBox()), "shape of " + ours);
+            }
+            // Using it opens it, using it again closes it, and nothing else changes. Redstone leaves it alone.
+            ctx.setBlockState(BlockPos.ORIGIN, bottom);
+            BlockHitResult click = new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false);
+            ctx.getBlockState(BlockPos.ORIGIN).onUse(ctx.getWorld(), player, click);
+            ctx.assertTrue(ctx.getBlockState(BlockPos.ORIGIN) == bottom.with(Properties.OPEN, true), block + " did not open");
+            ctx.getBlockState(BlockPos.ORIGIN).onUse(ctx.getWorld(), player, click);
+            ctx.assertTrue(ctx.getBlockState(BlockPos.ORIGIN) == bottom, block + " did not close");
+            ctx.setBlockState(BlockPos.ORIGIN.east(), Blocks.REDSTONE_BLOCK);
+            ctx.assertTrue(ctx.getBlockState(BlockPos.ORIGIN) == bottom, block + " moved by redstone");
+            ctx.setBlockState(BlockPos.ORIGIN.east(), Blocks.AIR);
+        }
+        ctx.assertTrue(blocks == 16, "expected 16 blocks with options.trapdoor, saw " + blocks);
+        ctx.complete();
+    }
+
+    private static BlockHalf half(Block block, PlayerEntity player, BlockPos pos, Direction side, double hitY) {
+        // The clicked block is next to pos, so the new block goes at pos.
+        BlockHitResult hit = new BlockHitResult(new Vec3d(pos.getX() + 0.5, pos.getY() + hitY, pos.getZ() + 0.5), side, pos.offset(side.getOpposite()), false);
+        ItemPlacementContext placement = new ItemPlacementContext(player, Hand.MAIN_HAND, new ItemStack(block), hit) {
+            @Override public BlockPos getBlockPos() { return pos; }
+        };
+        return block.getPlacementState(placement).get(Properties.BLOCK_HALF);
     }
 }

@@ -13,6 +13,7 @@
 - Chairs (`chair_oak`, `chair_spruce`), tables, benches and the 42 sign-like blocks that face north or east (profession signs, `bones`, `coins`, `sword_rack` and others) now save their direction in the way Minecraft and WorldEdit expect, so rotating and flipping them works. Chairs can be waterlogged. Blocks already placed keep their look: they are converted when the game loads them.
 - Snow and muddy snow block sets use `ambientOcclusion: false` again, as in 1.18.2: their slab and stair models are drawn without ambient occlusion, and full snow blocks let light through (light opacity 15 to 1). Lighting and shading under placed snow can change. Block states are unchanged.
 - Blocks now mine at normal speed with the tool their `harvestLevel` names (pickaxe, axe, shovel, hoe or sword). `6sided_birch` drops itself in survival again.
+- The 16 flat window shutters (`*_window_shutters_flat`, `*_window_shutters_2_flat`) work like Minecraft trapdoors (new `half` and `open` states): right-click to open or close one, and place it under a block or on the upper half of a side to hang it from the top. Redstone does not move them. Shutters already placed stay flat and closed and look the same.
 
 ### Fixes
 
