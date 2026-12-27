@@ -24,6 +24,13 @@ public class BlockSetExporter {
     private static class BlockSetFileDef {
         public String id = "";
         public String variant = "";
+
+        BlockSetFileDef() {}
+
+        BlockSetFileDef(String id, String variant) {
+            this.id = id;
+            this.variant = variant;
+        }
     }
 
     private static class BlockSetFileSetDef {
@@ -34,6 +41,30 @@ public class BlockSetExporter {
 
     private static class BlockSetFile {
         public List<BlockSetFileSetDef> blocksets = new ArrayList<>();
+    }
+
+    /**
+     * Sets made of blocks that are defined one by one instead of as a block set. They exist only in
+     * this export, so the blocks themselves do not change.
+     *
+     * <p>The grass slab and stairs go with two full blocks, and WesterosTools allows one block per
+     * shape in a set, so each full block has its own set. When a block is in several sets, picking it
+     * selects the last one: keep classic_grass_block last, because the slab and stairs use its texture.
+     */
+    private static List<BlockSetFileSetDef> looseBlockSets() {
+        return List.of(
+                grassSet("minecraft:grass_block", "grass_block"),
+                grassSet(WesterosBlocks.MOD_ID + ":classic_grass_block", "classic_grass_block"));
+    }
+
+    private static BlockSetFileSetDef grassSet(String fullBlockId, String altname) {
+        BlockSetFileSetDef set = new BlockSetFileSetDef();
+        set.id = fullBlockId;
+        set.altname = altname;
+        set.blocks.add(new BlockSetFileDef(fullBlockId, "solid"));
+        set.blocks.add(new BlockSetFileDef(WesterosBlocks.MOD_ID + ":grass_stairs", "stairs"));
+        set.blocks.add(new BlockSetFileDef(WesterosBlocks.MOD_ID + ":grass_slab", "slab"));
+        return set;
     }
 
     public static void export() {
@@ -82,6 +113,7 @@ public class BlockSetExporter {
 
             bsf.blocksets.add(bsfSet);
         }
+        bsf.blocksets.addAll(looseBlockSets());
 
         try (FileWriter writer = new FileWriter(outputFile)) {
             Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
