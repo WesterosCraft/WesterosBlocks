@@ -140,4 +140,91 @@ public class RopeGameTest implements FabricGameTest {
         rope.discard();
         ctx.complete();
     }
+
+    /** Editors turn the position, yaw and pitch of what they paste; the ends must turn with them. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 60)
+    public void turnedAndFlippedRopes(TestContext ctx) {
+        RopeEntity rope = spawn(ctx, new BlockPos(1, 5, 2), new BlockPos(6, 6, 3), new Vec3d(0.25, 1, 0.75), 3);
+        Vec3d pivot = Vec3d.ofCenter(ctx.getAbsolutePos(new BlockPos(3, 4, 3)));
+        int[][] turns = {{0, -1, 1, 0, 1}, {-1, 0, 0, -1, 1}, {0, 1, -1, 0, 1}, {-1, 0, 0, 1, 1}, {1, 0, 0, -1, 1}, {1, 0, 0, 1, -1}};
+        ctx.waitAndRun(2, () -> {
+            java.util.List<Runnable> checks = new java.util.ArrayList<>();
+            for (int[] m : turns) {
+                java.util.function.UnaryOperator<Vec3d> turn = v -> new Vec3d(m[0] * v.x + m[1] * v.z, m[4] * v.y, m[2] * v.x + m[3] * v.z);
+                RopeEntity copy = (RopeEntity) copy(ctx, rope, true);
+                Vec3d pos = turn.apply(rope.getPos().subtract(pivot)).add(pivot);
+                Vec3d dir = turn.apply(rope.getRotationVector());
+                copy.refreshPositionAndAngles(pos.x, pos.y, pos.z, (float) Math.toDegrees(Math.atan2(-dir.x, dir.z)), (float) Math.toDegrees(-Math.asin(dir.y)));
+                checks.add(() -> {
+                    String name = java.util.Arrays.toString(m);
+                    Vec3d start = turn.apply(rope.getStartWorldPoint().subtract(pivot)).add(pivot);
+                    Vec3d end = turn.apply(rope.getEndWorldPoint().subtract(pivot)).add(pivot);
+                    BlockPos block = BlockPos.ofFloored(turn.apply(Vec3d.ofCenter(rope.getStart()).subtract(pivot)).add(pivot));
+                    ctx.assertTrue(copy.getStartWorldPoint().distanceTo(start) < 1e-3 && copy.getEndWorldPoint().distanceTo(end) < 1e-3,
+                            name + ": " + copy.getStartWorldPoint() + " to " + copy.getEndWorldPoint() + ", want " + start + " to " + end);
+                    ctx.assertTrue(copy.getStart().equals(block), name + ": tied to " + copy.getStart() + ", want " + block);
+                });
+            }
+            ctx.waitAndRun(25, () -> {
+                checks.forEach(Runnable::run);
+                ctx.complete();
+            });
+        });
+    }
+
+    /** Aiming at a rope hangs the plant there; blocks that are in the way are never replaced. */
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void clickingARopeHangsAPlant(TestContext ctx) {
+        ItemStack dill = new ItemStack(Registries.BLOCK.get(com.westerosblocks.WesterosBlocks.id("hanging_dill")));
+        RopeEntity rope = spawn(ctx, new BlockPos(0, 3, 4), new BlockPos(6, 3, 4), MIDDLE, 6);
+        PlayerEntity player = ctx.createMockPlayer(GameMode.CREATIVE);
+        player.setStackInHand(Hand.MAIN_HAND, dill);
+        Vec3d feet = Vec3d.ofBottomCenter(ctx.getAbsolutePos(new BlockPos(2, 2, 1)));
+        player.refreshPositionAndAngles(feet.x, feet.y, feet.z, 0, 0);
+        BlockPos spot = new BlockPos(2, 3, 4);
+
+        aim(ctx, player, spot, 1.5);
+        dill.use(ctx.getWorld(), player, Hand.MAIN_HAND);
+        ctx.expectBlock(Blocks.AIR, spot);
+        ctx.expectBlock(Blocks.AIR, spot.up());
+
+        aim(ctx, player, spot, 0.5);
+        for (Block inTheWay : new Block[]{Blocks.STONE, Blocks.SHORT_GRASS, Blocks.WATER}) {
+            ctx.setBlockState(spot, inTheWay);
+            dill.use(ctx.getWorld(), player, Hand.MAIN_HAND);
+            ctx.expectBlock(inTheWay, spot);
+        }
+        ctx.setBlockState(spot, Blocks.AIR);
+        player.setSneaking(true);
+        dill.use(ctx.getWorld(), player, Hand.MAIN_HAND);
+        ctx.expectBlock(Blocks.AIR, spot);
+        player.setSneaking(false);
+
+        // A wall right behind the rope is what the game reports as clicked
+        ctx.setBlockState(spot.south(), Blocks.STONE);
+        BlockPos wall = ctx.getAbsolutePos(spot.south());
+        dill.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, new BlockHitResult(Vec3d.ofCenter(wall).add(0, 0, -0.5), Direction.NORTH, wall, false)));
+        BlockState hung = ctx.getBlockState(spot);
+        ctx.assertTrue(hung.contains(ModProperties.LAYER) && hung.get(ModProperties.LAYER) == 4, "hung " + hung);
+
+        // With a plant there already, a second click changes nothing
+        dill.use(ctx.getWorld(), player, Hand.MAIN_HAND);
+        ctx.assertTrue(ctx.getBlockState(spot) == hung && rope.isAlive(), "second click changed the rope or plant");
+
+        // Away from the rope, a click on a block places as always
+        BlockPos floor = new BlockPos(5, 1, 1);
+        ctx.setBlockState(floor, Blocks.STONE);
+        player.setPitch(80);
+        BlockPos at = ctx.getAbsolutePos(floor);
+        dill.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, new BlockHitResult(Vec3d.ofCenter(at).add(0, 0.5, 0), Direction.UP, at, false)));
+        ctx.assertTrue(ctx.getBlockState(floor.up()).contains(ModProperties.LAYER) && ctx.getBlockState(floor.up()).get(ModProperties.LAYER) == 0, "normal placing");
+        rope.discard();
+        ctx.complete();
+    }
+
+    private static void aim(TestContext ctx, PlayerEntity player, BlockPos at, double height) {
+        Vec3d d = Vec3d.ofBottomCenter(ctx.getAbsolutePos(at)).add(0, height, 0).subtract(player.getEyePos());
+        player.setYaw((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+        player.setPitch((float) Math.toDegrees(-Math.atan2(d.y, d.horizontalLength())));
+    }
 }

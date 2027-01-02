@@ -7,7 +7,9 @@ import com.westerosblocks.data.BlockDefinition;
 import com.westerosblocks.data.BlockDefinitionRegistry;
 
 import net.fabricmc.loader.api.FabricLoader;
+import com.westerosblocks.item.custom.HangingPlantItem;
 import com.westerosblocks.item.custom.WCBlockItem;
+import com.westerosblocks.utils.ModProperties;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -176,7 +178,9 @@ public class ModBlocks {
 
     private static void registerBlockItem(String name, Block block) {
         Registry.register(Registries.ITEM, Identifier.of(WesterosBlocks.MOD_ID, name),
-                new WCBlockItem(block, new Item.Settings()));
+                block.getDefaultState().contains(ModProperties.LAYER)
+                        ? new HangingPlantItem(block, new Item.Settings())
+                        : new WCBlockItem(block, new Item.Settings()));
     }
 
     /**

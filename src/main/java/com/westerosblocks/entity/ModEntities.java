@@ -23,7 +23,9 @@ public class ModEntities {
 
     public static final EntityType<RopeEntity> ROPE_ENTITY = Registry.register(Registries.ENTITY_TYPE,
             Identifier.of(WesterosBlocks.MOD_ID, "rope_entity"),
-            EntityType.Builder.<RopeEntity>create(RopeEntity::new,SpawnGroup.MISC).dimensions(0.5f, 0.5f).build());
+            EntityType.Builder.<RopeEntity>create(RopeEntity::new,SpawnGroup.MISC).dimensions(0.5f, 0.5f)
+                    // Seen from 12 chunks (the default is 5); ropes stand still, so update them rarely
+                    .maxTrackingRange(12).trackingTickInterval(20).build());
 
     public static void registerModEntities() {
         WesterosBlocks.LOGGER.info("Registering Mod Block Entities for " + WesterosBlocks.MOD_ID);
