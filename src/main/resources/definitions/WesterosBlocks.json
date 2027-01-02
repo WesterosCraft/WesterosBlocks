@@ -64752,7 +64752,8 @@
       "textures": [
         "web_block/food_herbs"
       ],
-      "renderLayer": "cutout"
+      "renderLayer": "cutout",
+      "isCustomModel": true
     },
     {
       "blockName": "bushel_of_sourleaf",
@@ -64767,7 +64768,8 @@
       "textures": [
         "web_block/food_sourleaf"
       ],
-      "renderLayer": "cutout"
+      "renderLayer": "cutout",
+      "isCustomModel": true
     },
     {
       "blockName": "hanging_dill",
@@ -65184,7 +65186,8 @@
       "textures": [
         "web_block/food_chili_ristra"
       ],
-      "renderLayer": "cutout"
+      "renderLayer": "cutout",
+      "isCustomModel": true
     },
     {
       "blockName": "cobweb",
@@ -65544,7 +65547,8 @@
       "textures": [
         "web_block/food_garlic_strand"
       ],
-      "renderLayer": "cutout"
+      "renderLayer": "cutout",
+      "isCustomModel": true
     },
     {
       "blockName": "icicle",

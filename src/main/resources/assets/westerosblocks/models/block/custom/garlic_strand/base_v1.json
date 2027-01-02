@@ -1,0 +1,63 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench by Thamus_Knoward",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "westerosblocks:block/web_block/food_garlic_strand",
+		"particle": "westerosblocks:block/web_block/food_garlic_strand"
+	},
+	"elements": [
+		{
+			"from": [7.65393, 0, 0.23785],
+			"to": [7.65393, 16, 16.23785],
+			"rotation": {"angle": 45, "axis": "y", "origin": [7.69113, 5.39402, 7.91504]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"from": [-0.19487, 0, 7.99799],
+			"to": [15.80513, 16, 7.99799],
+			"rotation": {"angle": 45, "axis": "y", "origin": [7.69113, 5.39402, 7.91504]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7.80447, 0, 0.04433],
+			"to": [7.80447, 16, 16.04433],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.69113, 5.39402, 7.91504]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"from": [-0.04433, 0, 7.80447],
+			"to": [15.95567, 16, 7.80447],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.69113, 5.39402, 7.91504]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "Center",
+			"origin": [13, 8, 5],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		},
+		{
+			"name": "Center",
+			"origin": [13, 8, 5],
+			"scope": 0,
+			"color": 0,
+			"children": [2, 3]
+		}
+	]
+}
