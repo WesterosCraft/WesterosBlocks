@@ -59,14 +59,15 @@ public final class WesterosBlocks {
      */
     public static void afterRegistration() {
         Map<String, WorldContract.BlockEntry> blocks = RegisteredContent.blocks();
-        List<String> problems = contract.check(blocks, RegisteredContent.items(), contract.blockEntities(),
-                Set.copyOf(contract.entities()));
+        List<String> problems = contract.check(blocks, RegisteredContent.items(),
+                RegisteredContent.blockEntities(), RegisteredContent.entities());
         Map<String, Integer> unwritten = ModBlocks.unwrittenTypes();
         if (!unwritten.isEmpty()) {
             // While block types are still being written, hold only the blocks that exist to the contract.
             int all = problems.size();
             problems = problems.stream()
-                    .filter(problem -> blocks.keySet().stream().anyMatch(name -> problem.startsWith("Block '" + name + "' ")))
+                    .filter(problem -> blocks.keySet().stream().anyMatch(name -> problem.startsWith("Block '" + name + "' ")
+                            || problem.startsWith("Block entity '" + name + "' ")))
                     .toList();
             LOG.warn("Block types not written yet: {}. {} contract entries wait on them.", unwritten, all - problems.size());
         }

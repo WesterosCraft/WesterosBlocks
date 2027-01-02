@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "westerosblocks:block/custom/dun_brick_furnace/base_v1"
+  }
+}

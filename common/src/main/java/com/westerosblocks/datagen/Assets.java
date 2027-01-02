@@ -152,10 +152,15 @@ public final class Assets {
      *                 string for every state, to the models shown for it
      */
     public void blockstate(BlockDefinition block, Map<String, List<Variant>> variants) {
+        blockstate(block.name(), variants);
+    }
+
+    /** The same for a block named otherwise than its definition, such as a wall-mounted partner. */
+    public void blockstate(String blockName, Map<String, List<Variant>> variants) {
         JsonObject map = new JsonObject();
         new TreeMap<>(variants).forEach((key, list) -> {
             if (list.isEmpty()) {
-                throw new IllegalStateException("Block '" + block.name() + "' has no model for state '" + key + "'");
+                throw new IllegalStateException("Block '" + blockName + "' has no model for state '" + key + "'");
             }
             JsonElement value;
             if (list.size() == 1) {
@@ -169,7 +174,7 @@ public final class Assets {
         });
         JsonObject json = new JsonObject();
         json.add("variants", map);
-        output.put("assets/" + NAMESPACE + "/blockstates/" + block.name() + ".json", json);
+        output.put("assets/" + NAMESPACE + "/blockstates/" + blockName + ".json", json);
     }
 
     /** A model given as finished JSON, for models that carry their own elements. */

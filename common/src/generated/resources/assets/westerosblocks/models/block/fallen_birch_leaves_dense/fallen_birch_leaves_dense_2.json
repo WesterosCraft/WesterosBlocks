@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/untinted/flat_flowerbed_2",
+  "textures": {
+    "flowerbed": "westerosblocks:block/fallen_leaves/birch_dense",
+    "particle": "westerosblocks:block/fallen_leaves/birch_dense"
+  }
+}

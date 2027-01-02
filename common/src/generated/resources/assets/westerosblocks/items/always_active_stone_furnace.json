@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "westerosblocks:block/custom/always_active_stone_furnace/base_v1"
+  }
+}

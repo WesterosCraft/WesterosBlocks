@@ -5,6 +5,7 @@ import com.westerosblocks.contract.WorldContract.BlockEntry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
@@ -45,6 +46,36 @@ public final class RegisteredContent {
     public static Set<String> items() {
         Set<String> out = new TreeSet<>();
         for (Identifier id : BuiltInRegistries.ITEM.keySet()) {
+            if (id.getNamespace().equals(WesterosBlocks.MOD_ID)) {
+                out.add(id.getPath());
+            }
+        }
+        return out;
+    }
+
+    /** Each of the mod's block entity types with the names of the blocks it belongs to. */
+    public static Map<String, List<String>> blockEntities() {
+        Map<String, List<String>> out = new TreeMap<>();
+        for (BlockEntityType<?> type : BuiltInRegistries.BLOCK_ENTITY_TYPE) {
+            Identifier id = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type);
+            if (!id.getNamespace().equals(WesterosBlocks.MOD_ID)) {
+                continue;
+            }
+            List<String> blocks = new ArrayList<>();
+            for (Block block : BuiltInRegistries.BLOCK) {
+                if (type.isValid(block.defaultBlockState())) {
+                    blocks.add(BuiltInRegistries.BLOCK.getKey(block).getPath());
+                }
+            }
+            blocks.sort(null);
+            out.put(id.getPath(), blocks);
+        }
+        return out;
+    }
+
+    public static Set<String> entities() {
+        Set<String> out = new TreeSet<>();
+        for (Identifier id : BuiltInRegistries.ENTITY_TYPE.keySet()) {
             if (id.getNamespace().equals(WesterosBlocks.MOD_ID)) {
                 out.add(id.getPath());
             }

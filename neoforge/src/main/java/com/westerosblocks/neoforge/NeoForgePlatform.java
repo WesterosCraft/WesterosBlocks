@@ -13,6 +13,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -21,6 +23,8 @@ public final class NeoForgePlatform implements Platform {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(WesterosBlocks.MOD_ID);
     static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, WesterosBlocks.MOD_ID);
+    static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, WesterosBlocks.MOD_ID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(WesterosBlocks.MOD_ID);
 
     @Override
@@ -40,6 +44,12 @@ public final class NeoForgePlatform implements Platform {
             Item.Properties properties) {
         return ITEMS.register(name,
                 id -> factory.apply(properties.setId(ResourceKey.create(Registries.ITEM, id))));
+    }
+
+    @Override
+    public <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String name,
+            BlockEntityFactory<T> factory, Supplier<? extends Block> block) {
+        return BLOCK_ENTITIES.register(name, () -> new BlockEntityType<T>(factory::create, block.get()));
     }
 
     @Override

@@ -15,7 +15,10 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Fabric registers straight into the built-in registries during mod initialisation. */
@@ -39,6 +42,14 @@ public final class FabricPlatform implements Platform {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, WesterosBlocks.id(name));
         T item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
         return () -> item;
+    }
+
+    @Override
+    public <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String name,
+            BlockEntityFactory<T> factory, Supplier<? extends Block> block) {
+        BlockEntityType<T> type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, WesterosBlocks.id(name),
+                FabricBlockEntityTypeBuilder.<T>create(factory::create, block.get()).build());
+        return () -> type;
     }
 
     @Override

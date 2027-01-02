@@ -1,6 +1,14 @@
 package com.westerosblocks.block;
 
+import com.westerosblocks.block.entity.WbFurnaceBlockEntity;
 import com.westerosblocks.block.type.WbBeaconBlock;
+import com.westerosblocks.block.type.WbBuntingBlock;
+import com.westerosblocks.block.type.WbCeilingBuntingBlock;
+import com.westerosblocks.block.type.WbFlowerbedBlock;
+import com.westerosblocks.block.type.WbFurnaceBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import com.westerosblocks.block.type.WbCuboidBlock;
 import com.westerosblocks.block.type.WbCuboidNeBlock;
 import com.westerosblocks.block.type.WbCuboidNsewBlock;
@@ -48,7 +56,17 @@ public final class BlockTypes {
         void apply(BlockDefinition definition, BlockBehaviour.Properties properties);
     }
 
-    public record Type(String id, Factory factory, Settings settings) {
+    /** Makes the block entity of a block of this type. */
+    @FunctionalInterface
+    public interface BlockEntityMaker {
+        BlockEntity create(BlockDefinition definition, BlockPos pos, BlockState state);
+    }
+
+    /**
+     * @param companion   makes the type's second block (see {@code Companions}), or null
+     * @param blockEntity makes the block entity every block of the type has, or null
+     */
+    public record Type(String id, Factory factory, Settings settings, Factory companion, BlockEntityMaker blockEntity) {
     }
 
     private static final Map<String, Type> TYPES = new LinkedHashMap<>();
@@ -58,7 +76,17 @@ public final class BlockTypes {
     }
 
     private static void add(String id, Factory factory, Settings settings) {
-        TYPES.put(id, new Type(id, factory, settings));
+        TYPES.put(id, new Type(id, factory, settings, null, null));
+    }
+
+    private static void companion(String id, Factory companion) {
+        Type type = TYPES.get(id);
+        TYPES.put(id, new Type(id, type.factory(), type.settings(), companion, type.blockEntity()));
+    }
+
+    private static void blockEntity(String id, BlockEntityMaker maker) {
+        Type type = TYPES.get(id);
+        TYPES.put(id, new Type(id, type.factory(), type.settings(), type.companion(), maker));
     }
 
     static {
@@ -86,6 +114,11 @@ public final class BlockTypes {
         add("door", WbDoorBlock::new);
         add("halfdoor", WbHalfDoorBlock::new);
         add("trapdoor", WbTrapDoorBlock::new);
+        add("furnace", WbFurnaceBlock::new, WbFurnaceBlock::settings);
+        blockEntity("furnace", WbFurnaceBlockEntity::new);
+        add("flowerbed", WbFlowerbedBlock::new, WbFlowerbedBlock::settings);
+        add("bunting", WbBuntingBlock::new);
+        companion("bunting", WbCeilingBuntingBlock::new);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 

@@ -7,7 +7,11 @@ import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /**
@@ -31,6 +35,16 @@ public interface Platform {
     /** Registers an item. The platform sets the item's id on {@code properties} first. */
     <T extends Item> Supplier<T> registerItem(String name, Function<Item.Properties, T> factory,
             Item.Properties properties);
+
+    /** Makes a block entity at a position. */
+    @FunctionalInterface
+    interface BlockEntityFactory<T extends BlockEntity> {
+        T create(BlockPos pos, BlockState state);
+    }
+
+    /** Registers a block entity type that belongs to one block. */
+    <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String name, BlockEntityFactory<T> factory,
+            Supplier<? extends Block> block);
 
     /** Registers a creative tab. {@code items} is asked each time the game fills the tab. */
     void registerCreativeTab(String name, Component title, Supplier<ItemStack> icon,
