@@ -42,6 +42,8 @@ public final class Main {
                 generator.generate(block, assets);
             }
         }
+        TagGenerator.generate(definitions, GENERATORS.keySet(), output);
+        LangGenerator.generate(definitions, output);
         return output;
     }
 

@@ -9,7 +9,8 @@ For every block that has a blockstate file in the new output it compares:
   - the item: 1.21.1 wrote models/item/<block>.json with a parent; Minecraft 26.1 wants
     items/<block>.json naming a model. The two must name the same model; when the item has
     a model of its own (models/item/<block>.json), that file must be identical.
-Blocks with no blockstate in the new output are counted, not listed, so the tool is useful
+It also compares the block tags (cut down to the blocks generated so far) and the English
+names. Blocks with no blockstate in the new output are counted, not listed, so the tool is useful
 while generators are still being written. Exit code 1 on any difference.
 """
 import json
@@ -80,6 +81,27 @@ def main():
                 note(block, f"item shows {load(new_item)['model'].get('model')}, reference {parent}")
             elif parent is None:
                 note(block, "reference item is not a parented model; compare by hand")
+
+    # Tags list only blocks that are generated so far; the reference, cut to those, must match.
+    made = {"westerosblocks:" + b for b in blocks}
+    for folder, _, files in os.walk(os.path.join(old, "data")):
+        for name in files:
+            if "/tags/block" not in folder.replace(os.sep, "/"):
+                continue
+            rel = os.path.relpath(os.path.join(folder, name), old)
+            want = [v for v in load(os.path.join(old, rel))["values"] if isinstance(v, dict) or v in made]
+            path = os.path.join(new, rel)
+            have = load(path)["values"] if os.path.exists(path) else []
+            if want != have:
+                note(rel, f"tag differs ({len(want)} entries in the reference, {len(have)} here)")
+    for folder, _, files in os.walk(os.path.join(new, "data")):
+        for name in files:
+            rel = os.path.relpath(os.path.join(folder, name), new)
+            if not os.path.exists(os.path.join(old, rel)):
+                note(rel, "tag is not in the reference")
+    lang = "assets/westerosblocks/lang/en_us.json"
+    if os.path.exists(os.path.join(new, lang)) and load(os.path.join(old, lang)) != load(os.path.join(new, lang)):
+        note(lang, "names differ")
 
     print(f"{len(blocks)} blocks generated, {len(problems)} differ from the reference, "
           f"{len(old_blocks - set(blocks))} not generated yet")

@@ -2,13 +2,19 @@ package com.westerosblocks.fabric;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.platform.Platform;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -33,5 +39,21 @@ public final class FabricPlatform implements Platform {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, WesterosBlocks.id(name));
         T item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
         return () -> item;
+    }
+
+    @Override
+    public void registerCreativeTab(String name, Component title, Supplier<ItemStack> icon,
+            Supplier<List<Item>> items) {
+        CreativeModeTab tab = FabricCreativeModeTab.builder()
+                .title(title)
+                .icon(icon)
+                .displayItems((parameters, output) -> items.get().forEach(output::accept))
+                .build();
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WesterosBlocks.id(name), tab);
+    }
+
+    @Override
+    public boolean isDevelopment() {
+        return FabricLoader.getInstance().isDevelopmentEnvironment();
     }
 }

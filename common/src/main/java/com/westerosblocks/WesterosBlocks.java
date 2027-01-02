@@ -47,6 +47,7 @@ public final class WesterosBlocks {
         definitions = Definitions.load();
         contract = WorldContract.load();
         ModBlocks.register(definitions);
+        CreativeTabs.register(definitions);
         LOG.info("WesterosBlocks on {}: {} definitions, {} blocks registered", Platform.INSTANCE.name(),
                 definitions.size(), ModBlocks.all().size());
     }

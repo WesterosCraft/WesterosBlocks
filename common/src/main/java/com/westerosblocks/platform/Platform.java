@@ -1,9 +1,12 @@
 package com.westerosblocks.platform;
 
 import java.util.ServiceLoader;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -28,4 +31,11 @@ public interface Platform {
     /** Registers an item. The platform sets the item's id on {@code properties} first. */
     <T extends Item> Supplier<T> registerItem(String name, Function<Item.Properties, T> factory,
             Item.Properties properties);
+
+    /** Registers a creative tab. {@code items} is asked each time the game fills the tab. */
+    void registerCreativeTab(String name, Component title, Supplier<ItemStack> icon,
+            Supplier<List<Item>> items);
+
+    /** True in a development run, false in a game a player starts. */
+    boolean isDevelopment();
 }

@@ -2,11 +2,16 @@ package com.westerosblocks.neoforge;
 
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.platform.Platform;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -14,6 +19,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** NeoForge queues registrations and runs them when it opens each registry. */
 public final class NeoForgePlatform implements Platform {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(WesterosBlocks.MOD_ID);
+    static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, WesterosBlocks.MOD_ID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(WesterosBlocks.MOD_ID);
 
     @Override
@@ -33,5 +40,20 @@ public final class NeoForgePlatform implements Platform {
             Item.Properties properties) {
         return ITEMS.register(name,
                 id -> factory.apply(properties.setId(ResourceKey.create(Registries.ITEM, id))));
+    }
+
+    @Override
+    public void registerCreativeTab(String name, Component title, Supplier<ItemStack> icon,
+            Supplier<List<Item>> items) {
+        TABS.register(name, () -> CreativeModeTab.builder()
+                .title(title)
+                .icon(icon)
+                .displayItems((parameters, output) -> items.get().forEach(output::accept))
+                .build());
+    }
+
+    @Override
+    public boolean isDevelopment() {
+        return !FMLEnvironment.isProduction();
     }
 }
