@@ -1,0 +1,31 @@
+package com.westerosblocks.platform;
+
+import java.util.ServiceLoader;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+/**
+ * Everything that differs between Fabric and NeoForge. Each loader project has one implementation,
+ * found through {@code META-INF/services}.
+ */
+public interface Platform {
+    Platform INSTANCE = ServiceLoader.load(Platform.class, Platform.class.getClassLoader())
+            .findFirst()
+            .orElseThrow(() -> new IllegalStateException("No WesterosBlocks platform implementation found"));
+
+    String name();
+
+    /**
+     * Registers a block. The platform sets the block's id on {@code properties} before calling
+     * {@code factory}, as Minecraft requires since 1.21.2.
+     */
+    <T extends Block> Supplier<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> factory,
+            BlockBehaviour.Properties properties);
+
+    /** Registers an item. The platform sets the item's id on {@code properties} first. */
+    <T extends Item> Supplier<T> registerItem(String name, Function<Item.Properties, T> factory,
+            Item.Properties properties);
+}

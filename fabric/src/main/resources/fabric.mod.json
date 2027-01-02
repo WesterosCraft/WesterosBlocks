@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": ["geeberry", "Emoticone11", "mikeprimm"],
+    "contact": {
+        "homepage": "https://www.westeroscraft.com",
+        "sources": "https://github.com/WesterosCraft/WesterosBlocks"
+    },
+    "license": "${license}",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["com.westerosblocks.fabric.WesterosBlocksFabric"]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "minecraft": "~${minecraft_version}",
+        "java": ">=${java_version}"
+    }
+}
