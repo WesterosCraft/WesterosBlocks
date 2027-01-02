@@ -3,6 +3,8 @@
   "targets": [
     "minecraft:sand",
     "westerosblocks:desert_sand",
-    "westerosblocks:sand_stones"
+    "westerosblocks:desert_sand_layer",
+    "westerosblocks:sand_stones",
+    "westerosblocks:sand_stones_layer"
   ]
 }

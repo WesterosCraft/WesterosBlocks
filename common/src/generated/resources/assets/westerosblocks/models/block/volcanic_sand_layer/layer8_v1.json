@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "textures": {
+    "txt0": "westerosblocks:block/sand_block/sand_volcanic",
+    "txt1": "westerosblocks:block/sand_block/sand_volcanic",
+    "txt2": "westerosblocks:block/sand_block/sand_volcanic",
+    "txt3": "westerosblocks:block/sand_block/sand_volcanic",
+    "txt4": "westerosblocks:block/sand_block/sand_volcanic",
+    "txt5": "westerosblocks:block/sand_block/sand_volcanic",
+    "particle": "westerosblocks:block/sand_block/sand_volcanic"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16.0,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt1",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt2",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt3",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt4",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt5",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

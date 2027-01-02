@@ -1,6 +1,7 @@
 {
   "colormap": "westerosblocks:reed",
   "targets": [
-    "minecraft:sugar_cane"
+    "minecraft:sugar_cane",
+    "westerosblocks:cattails"
   ]
 }

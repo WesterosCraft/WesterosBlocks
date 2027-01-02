@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/tinted/cross_layer4",
+  "textures": {
+    "cross": "westerosblocks:block/vanilla/grass/grass3",
+    "particle": "westerosblocks:block/vanilla/grass/grass3"
+  }
+}

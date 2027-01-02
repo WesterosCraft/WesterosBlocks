@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/tinted/cross_layer2",
+  "textures": {
+    "cross": "westerosblocks:block/vanilla/fern/fern6",
+    "particle": "westerosblocks:block/vanilla/fern/fern6"
+  }
+}

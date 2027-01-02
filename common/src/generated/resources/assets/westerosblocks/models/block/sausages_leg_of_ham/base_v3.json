@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/untinted/cross",
+  "textures": {
+    "cross": "westerosblocks:block/sausages_leg_of_ham/side3",
+    "particle": "westerosblocks:block/sausages_leg_of_ham/side3"
+  }
+}

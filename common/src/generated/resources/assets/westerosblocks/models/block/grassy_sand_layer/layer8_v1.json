@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "textures": {
+    "txt0": "westerosblocks:block/grassy_sand/side",
+    "txt1": "westerosblocks:block/grassy_sand/side",
+    "txt2": "westerosblocks:block/grassy_sand/side",
+    "txt3": "westerosblocks:block/grassy_sand/side",
+    "txt4": "westerosblocks:block/grassy_sand/side",
+    "txt5": "westerosblocks:block/grassy_sand/side",
+    "particle": "westerosblocks:block/grassy_sand/side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16.0,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt1",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt2",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt3",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt4",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt5",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}
