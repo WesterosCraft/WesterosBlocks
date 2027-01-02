@@ -30,6 +30,11 @@ neoForge {
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
+        // ./gradlew :neoforge:runGameTestServer runs the game tests and stops
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = this.mkdir(this.file('runs/gametest'))
+        }
         server {
             server()
             this.file('runs/server').createParentDirectories()
@@ -66,4 +71,9 @@ sourceSets.configureEach {
             }
         }
     }
+}
+
+// `gradlew build` runs the game tests on NeoForge too, as Fabric's build does
+tasks.named('check') {
+    dependsOn 'runGameTestServer'
 }

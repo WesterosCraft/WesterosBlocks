@@ -55,6 +55,13 @@ public final class BlockTests {
         ALL.put("rope_item_strings_a_rope", BlockTests::ropeItem);
     }
 
+    /** The helper's player has the game mode but not its abilities, which placing on NeoForge reads. */
+    private static Player creativePlayer(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        GameType.CREATIVE.updatePlayerAbilities(player.getAbilities());
+        return player;
+    }
+
     private static Block block(String name) {
         return BuiltInRegistries.BLOCK.getValue(WesterosBlocks.id(name));
     }
@@ -119,9 +126,12 @@ public final class BlockTests {
 
     private static void bigDoor(GameTestHelper helper) {
         Block door = block("big_door");
-        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        Player player = creativePlayer(helper);
         helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
-        helper.placeAt(player, new ItemStack(door), new BlockPos(3, 0, 3), Direction.UP);
+        // NeoForge places the item the player holds, so the door has to be in the hand.
+        ItemStack doorItem = new ItemStack(door);
+        player.setItemInHand(InteractionHand.MAIN_HAND, doorItem);
+        helper.placeAt(player, doorItem, new BlockPos(3, 0, 3), Direction.UP);
         int parts = 0;
         BlockPos anyPart = null;
         for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 7, 7, 7)) {
@@ -166,7 +176,7 @@ public final class BlockTests {
     private static void itemFrame(GameTestHelper helper) {
         BlockPos pos = new BlockPos(2, 1, 2);
         helper.setBlock(pos, block("invisible_item_frame"));
-        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        Player player = creativePlayer(helper);
         ItemStack diamond = new ItemStack(Items.DIAMOND);
         player.setItemInHand(InteractionHand.MAIN_HAND, diamond);
         // The helper's own "use" is an empty-handed click, so the click with an item is made here.
@@ -184,7 +194,7 @@ public final class BlockTests {
     private static void ropeItem(GameTestHelper helper) {
         helper.setBlock(1, 1, 1, Blocks.STONE);
         helper.setBlock(5, 1, 1, Blocks.STONE);
-        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        Player player = creativePlayer(helper);
         ItemStack rope = new ItemStack(ModItems.ROPE.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, rope);
         helper.placeAt(player, rope, new BlockPos(1, 1, 1), Direction.UP);
