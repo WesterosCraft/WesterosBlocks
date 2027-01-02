@@ -10,5 +10,7 @@ public final class WbProperties {
 
     /** Set by builders to pick which connected texture a block shows. */
     public static final IntegerProperty CONNECTSTATE = IntegerProperty.create("connectstate", 0, 3);
+    /** Set by builders to stop a stair, wall or fence from reshaping itself to its neighbours. */
+    public static final BooleanProperty UNCONNECT = BooleanProperty.create("unconnect");
     public static final BooleanProperty SYMMETRICAL = BooleanProperty.create("symmetrical");
 }

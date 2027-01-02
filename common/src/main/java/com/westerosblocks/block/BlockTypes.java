@@ -1,6 +1,10 @@
 package com.westerosblocks.block;
 
-import com.westerosblocks.block.type.SolidBlock;
+import com.westerosblocks.block.type.WbFenceBlock;
+import com.westerosblocks.block.type.WbSlabBlock;
+import com.westerosblocks.block.type.WbSolidBlock;
+import com.westerosblocks.block.type.WbStairBlock;
+import com.westerosblocks.block.type.WbWallBlock;
 import com.westerosblocks.definition.BlockDefinition;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -22,7 +26,11 @@ public final class BlockTypes {
     private static final Map<String, Factory> FACTORIES = new LinkedHashMap<>();
 
     static {
-        FACTORIES.put("solid", SolidBlock::new);
+        FACTORIES.put("solid", WbSolidBlock::new);
+        FACTORIES.put("slab", WbSlabBlock::new);
+        FACTORIES.put("stair", WbStairBlock::new);
+        FACTORIES.put("wall", WbWallBlock::new);
+        FACTORIES.put("fence", WbFenceBlock::new);
     }
 
     /** The factory for a {@code blockType}, or {@code null} while that type is not written yet. */

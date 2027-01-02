@@ -2,8 +2,7 @@ package com.westerosblocks.block.type;
 
 import com.westerosblocks.block.BlockSettings;
 import com.westerosblocks.block.CreativeToggle;
-import com.westerosblocks.block.StateProperty;
-import com.westerosblocks.block.WbProperties;
+import com.westerosblocks.block.Traits;
 import com.westerosblocks.definition.BlockDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,29 +23,19 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * a {@code connectstate} counter and a {@code symmetrical} flag, and can mark it non-opaque
  * (windows, arrow slits) so that light and sight pass through.
  */
-public class SolidBlock extends Block {
+public class WbSolidBlock extends Block {
     private final BlockDefinition definition;
-    private final StateProperty stateProperty;
+    private final Traits traits;
     private final VoxelShape shape;
 
-    public SolidBlock(BlockDefinition definition, Properties properties) {
+    public WbSolidBlock(BlockDefinition definition, Properties properties) {
         // Set before super(): the Block constructor builds the state definition from these.
         this.definition = definition;
-        this.stateProperty = definition.stateIds().isEmpty() ? null : new StateProperty(definition.stateIds());
+        this.traits = Traits.of(definition).connectstate().symmetrical().state().build();
         this.shape = BlockSettings.collisionShape(definition);
         super(properties);
 
-        BlockState state = defaultBlockState();
-        if (definition.options().connectstate()) {
-            state = state.setValue(WbProperties.CONNECTSTATE, 0);
-        }
-        if (definition.options().symmetrical()) {
-            state = state.setValue(WbProperties.SYMMETRICAL, true);
-        }
-        if (stateProperty != null) {
-            state = state.setValue(stateProperty, stateProperty.defaultValue());
-        }
-        registerDefaultState(state);
+        registerDefaultState(traits.defaults(defaultBlockState()));
     }
 
     public BlockDefinition definition() {
@@ -55,23 +44,13 @@ public class SolidBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        if (definition.options().connectstate()) {
-            builder.add(WbProperties.CONNECTSTATE);
-        }
-        if (definition.options().symmetrical()) {
-            builder.add(WbProperties.SYMMETRICAL);
-        }
-        if (stateProperty != null) {
-            builder.add(stateProperty);
-        }
+        traits.addTo(builder);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
-        return definition.options().toggleOnUse()
-                ? CreativeToggle.cycle(state, level, pos, player, stateProperty)
-                : InteractionResult.PASS;
+        return traits.use(state, level, pos, player);
     }
 
     @Override
