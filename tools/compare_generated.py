@@ -4,7 +4,8 @@
 usage: compare_generated.py <1.21.1 src/main/generated> <this repo's common/src/generated/resources>
 
 For every block that has a blockstate file in the new output it compares:
-  - the blockstate file (variant keys are compared with their parts sorted),
+  - the blockstate file (variant keys are compared with their parts sorted; a turn of 0
+    written out, such as "y": 0, counts the same as leaving it out),
   - every model under models/block/<block>/,
   - the item: 1.21.1 wrote models/item/<block>.json with a parent; Minecraft 26.1 wants
     items/<block>.json naming a model. The two must name the same model; when the item has
@@ -25,10 +26,19 @@ def load(path):
         return json.load(f)
 
 
+def no_zero_turns(value):
+    if isinstance(value, list):
+        return [no_zero_turns(v) for v in value]
+    if isinstance(value, dict):
+        return {k: no_zero_turns(v) for k, v in value.items() if not (k in ("x", "y") and v == 0)}
+    return value
+
+
 def blockstate(path):
     data = load(path)
     if "variants" in data:
-        data["variants"] = {",".join(sorted(k.split(","))): v for k, v in data["variants"].items()}
+        data["variants"] = {",".join(sorted(k.split(","))): no_zero_turns(v)
+                            for k, v in data["variants"].items()}
     return data
 
 
