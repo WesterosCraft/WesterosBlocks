@@ -106,7 +106,9 @@ public class RopeRenderer extends EntityRenderer<RopeEntity, RopeRenderer.State>
         float firstV = Math.abs(along.x) + Math.abs(along.z) > Math.abs(along.y) ? 1.0F : 0.0F;
         float crossShift = state.chain ? 0.5F : 0.0F;
 
-        collector.submitCustomGeometry(pose, RenderTypes.entityCutout(state.chain ? CHAIN : ROPE), (at, buffer) -> {
+        // The game lights the back of a two-sided face from the other side, which made the rope dark
+        // from below. So each stretch is drawn once for each side, with faces seen from behind left out.
+        collector.submitCustomGeometry(pose, RenderTypes.entityCutoutCull(state.chain ? CHAIN : ROPE), (at, buffer) -> {
             Vec3 previous = point(state, 0.0F, sag);
             int previousLight = light[0];
             float v = firstV;
@@ -212,6 +214,11 @@ public class RopeRenderer extends EntityRenderer<RopeEntity, RopeRenderer.State>
         vertex(buffer, at, from.subtract(half), U_RIGHT, v, across, light);
         vertex(buffer, at, to.subtract(half), U_RIGHT, nextV, across, nextLight);
         vertex(buffer, at, to.add(half), U_LEFT, nextV, across, nextLight);
+        // The same stretch seen from its other side, lit the same way
+        vertex(buffer, at, to.add(half), U_LEFT, nextV, across, nextLight);
+        vertex(buffer, at, to.subtract(half), U_RIGHT, nextV, across, nextLight);
+        vertex(buffer, at, from.subtract(half), U_RIGHT, v, across, light);
+        vertex(buffer, at, from.add(half), U_LEFT, v, across, light);
     }
 
     private static void vertex(VertexConsumer buffer, PoseStack.Pose at, Vec3 where, float u, float v, Vec3 normal,
