@@ -9,6 +9,8 @@ import com.westerosblocks.datagen.type.CuboidTurnGenerator;
 import com.westerosblocks.datagen.type.FenceGateGenerator;
 import com.westerosblocks.datagen.type.FlowerPotGenerator;
 import com.westerosblocks.datagen.type.LayerGenerator;
+import com.westerosblocks.datagen.type.LeavesGenerator;
+import com.westerosblocks.datagen.type.LogGenerator;
 import com.westerosblocks.datagen.type.CuboidNsewStackGenerator;
 import com.westerosblocks.datagen.type.SlabGenerator;
 import com.westerosblocks.datagen.type.SolidGenerator;
@@ -47,6 +49,8 @@ public final class Main {
         GENERATORS.put("cuboid-nsewud", CuboidFacingGenerator.sixWay());
         GENERATORS.put("cuboid-16way", CuboidTurnGenerator.sixteenWay());
         GENERATORS.put("cuboid-8way", CuboidTurnGenerator.eightWay());
+        GENERATORS.put("log", new LogGenerator());
+        GENERATORS.put("leaves", new LeavesGenerator());
         GENERATORS.put("stair", new StairGenerator());
         GENERATORS.put("wall", new ConnectorGenerator(true));
         GENERATORS.put("fence", new ConnectorGenerator(false));

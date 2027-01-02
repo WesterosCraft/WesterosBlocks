@@ -10,6 +10,8 @@ import com.westerosblocks.block.type.WbCuboidNsewStackBlock;
 import com.westerosblocks.block.type.WbFenceGateBlock;
 import com.westerosblocks.block.type.WbFlowerPotBlock;
 import com.westerosblocks.block.type.WbLayerBlock;
+import com.westerosblocks.block.type.WbLeavesBlock;
+import com.westerosblocks.block.type.WbLogBlock;
 import com.westerosblocks.block.type.WbSandBlock;
 import com.westerosblocks.block.type.WbSoulSandBlock;
 import com.westerosblocks.block.type.WbPlantBlock;
@@ -76,6 +78,8 @@ public final class BlockTypes {
         add("cuboid-nsewud", WbCuboidNsewudBlock::new, WbCuboidBlock::settings);
         add("cuboid-16way", WbCuboidTurnBlock::sixteenWay, WbCuboidBlock::settings);
         add("cuboid-8way", WbCuboidTurnBlock::eightWay, WbCuboidBlock::settings);
+        add("log", WbLogBlock::new);
+        add("leaves", WbLeavesBlock::new, WbLeavesBlock::settings);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 
