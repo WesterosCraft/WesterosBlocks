@@ -42,6 +42,13 @@ public class CrossBlockExporter extends BaseBlockExporter {
             // All states are custom models - use first custom model as item parent
             for (StateVariant state : states) {
                 if (state.isCustomModel()) {
+                    // A custom model that also names a texture gets that texture as a flat icon
+                    RandomTextureVariant set = state.getRandomTextureSet(0);
+                    String icon = set == null ? null : set.getTextureByIndex(0);
+                    if (icon != null) {
+                        registerSimpleItemModel(generator, block, createBlockIdentifier(icon));
+                        break;
+                    }
                     String stateID = getStateIdOrBase(state.getStateID());
                     Identifier customModelId = createCustomModelId(block, getModelName(stateID, 0));
                     registerParentedItemModel(generator, block, customModelId);

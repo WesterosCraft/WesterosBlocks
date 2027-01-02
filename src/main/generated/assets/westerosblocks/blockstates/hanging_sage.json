@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "westerosblocks:block/custom/hanging_sage/base_v1"
+    }
+  }
+}
