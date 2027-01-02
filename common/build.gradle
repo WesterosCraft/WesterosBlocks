@@ -67,3 +67,14 @@ sourceSets.configureEach {
 test {
     useJUnitPlatform()
 }
+
+// Generated blockstates, models and item definitions. They are committed, like source.
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+tasks.register('generateAssets', JavaExec) {
+    group = 'westerosblocks'
+    description = 'Writes blockstates, models and item definitions from the block definitions.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.westerosblocks.datagen.Main'
+    args file('src/generated/resources').absolutePath
+}

@@ -1,0 +1,52 @@
+package com.westerosblocks.datagen;
+
+import com.westerosblocks.datagen.type.SolidGenerator;
+import com.westerosblocks.definition.BlockDefinition;
+import com.westerosblocks.definition.Definitions;
+
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Generates the blockstates, models and item definitions from the block definitions.
+ * It needs no running game: run it with {@code gradlew :common:generateAssets}. The files
+ * go to {@code common/src/generated/resources} and are committed.
+ */
+public final class Main {
+    private static final Map<String, BlockGenerator> GENERATORS = new LinkedHashMap<>();
+
+    static {
+        GENERATORS.put("solid", new SolidGenerator());
+    }
+
+    private Main() {
+    }
+
+    public static Output generate(Definitions definitions) {
+        Output output = new Output();
+        Assets assets = new Assets(output);
+        for (BlockDefinition block : definitions.all()) {
+            BlockGenerator generator = GENERATORS.get(block.type());
+            if (generator != null) {
+                generator.generate(block, assets);
+            }
+        }
+        return output;
+    }
+
+    public static void main(String[] args) {
+        Path root = Path.of(args[0]);
+        Definitions definitions = Definitions.load();
+        Output output = generate(definitions);
+        int written = output.writeTo(root);
+        Map<String, Integer> waiting = new TreeMap<>();
+        definitions.all().stream().filter(block -> !GENERATORS.containsKey(block.type()))
+                .forEach(block -> waiting.merge(block.type(), 1, Integer::sum));
+        System.out.println(output.files().size() + " files generated, " + written + " changed on disk");
+        if (!waiting.isEmpty()) {
+            System.out.println("Block types with no generator yet: " + waiting);
+        }
+    }
+}
