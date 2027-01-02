@@ -1,6 +1,8 @@
 package com.westerosblocks;
 
 import com.westerosblocks.block.ModBlocks;
+import com.westerosblocks.contract.WorldContract;
+import com.westerosblocks.definition.Definitions;
 import com.westerosblocks.platform.Platform;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -18,8 +20,24 @@ public final class WesterosBlocks {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
+    private static Definitions definitions;
+    private static WorldContract contract;
+
+    /** Every block definition. Available once {@link #init()} has run. */
+    public static Definitions definitions() {
+        return definitions;
+    }
+
+    /** The ids and states saved worlds depend on. Available once {@link #init()} has run. */
+    public static WorldContract contract() {
+        return contract;
+    }
+
     public static void init() {
+        definitions = Definitions.load();
+        contract = WorldContract.load();
         ModBlocks.register();
-        LOG.info("WesterosBlocks loaded on {}", Platform.INSTANCE.name());
+        LOG.info("WesterosBlocks loaded on {}: {} block definitions, {} blocks in the world contract",
+                Platform.INSTANCE.name(), definitions.size(), contract.blocks().size());
     }
 }

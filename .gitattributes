@@ -1,4 +1,4 @@
-* text eol=lf
+* text=auto eol=lf
 *.bat text eol=crlf
 *.patch text eol=lf
 *.java text eol=lf
@@ -14,3 +14,4 @@
 *.cfg text eol=lf
 *.jks binary
 *.ogg binary
+*.gz binary
