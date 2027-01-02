@@ -11,6 +11,9 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class WesterosBlocksNeoForgeClient {
     public WesterosBlocksNeoForgeClient(IEventBus modBus) {
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class,
-                event -> ModRenderers.entities(event::registerEntityRenderer));
+                event -> {
+                    ModRenderers.entities(event::registerEntityRenderer);
+                    ModRenderers.blockEntities(event::registerBlockEntityRenderer);
+                });
     }
 }
