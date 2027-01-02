@@ -12,6 +12,8 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Hand;
+import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.math.*;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.World;
@@ -21,6 +23,7 @@ import java.util.List;
 public class RopeItem extends Item {
 
     private static final String NBT_START_POS = "RopeStartPos";
+    private static final String NBT_START_WORLD = "RopeWorld";
     private static final String NBT_START_OFFSET_X = "RopeSOx";
     private static final String NBT_START_OFFSET_Y = "RopeSOy";
     private static final String NBT_START_OFFSET_Z = "RopeSOz";
@@ -33,7 +36,7 @@ public class RopeItem extends Item {
     public ActionResult useOnBlock(ItemUsageContext context) {
         World world = context.getWorld();
         if (world.isClient) {
-            return ActionResult.PASS;
+            return ActionResult.SUCCESS;
         }
         ItemStack stack = context.getStack();
         NbtCompound nbt = stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT).copyNbt();
@@ -41,23 +44,12 @@ public class RopeItem extends Item {
         PlayerEntity player = context.getPlayer();
         Direction side = context.getSide();
         Vec3d hitPos = context.getHitPos();
-        if (player != null && player.isUsingItem() && player.getActiveItem().isOf(net.minecraft.item.Items.SHEARS)) {
-            RopeEntity rope = findRopeConnectedTo(world, clickedPos);
-            if (rope != null) {
-                rope.cycleVariant();
-                player.sendMessage(Text.literal("Rope style toggled."), true);
-                return ActionResult.SUCCESS;
-            } else {
-                player.sendMessage(Text.literal("No rope found on this anchor."), true);
-                return ActionResult.FAIL;
-            }
-        }
         BlockPos.Mutable mutable = new BlockPos.Mutable();
         mutable.set(clickedPos);
         Vec3d attachWorld = projectToOutline(world, mutable, world.getBlockState(mutable), hitPos, side);
         Vec3d attachOffset = attachWorld.subtract(Vec3d.of(mutable));
         if (player != null && player.isSneaking()) {
-            RopeEntity rope = findRopeConnectedTo(world, clickedPos);
+            RopeEntity rope = findRopeConnectedTo(world, clickedPos, hitPos);
             if (rope != null) {
                 rope.cycleTensionLevel();
                 player.sendMessage(Text.literal("Rope tension: " + rope.getTensionName()), true);
@@ -67,7 +59,14 @@ public class RopeItem extends Item {
                 return ActionResult.FAIL;
             }
         }
-        if (!nbt.contains(NBT_START_POS)) {
+        String worldId = world.getRegistryKey().getValue().toString();
+        // A start point from another world, or whose block is gone, is replaced by this one
+        boolean startUsable = nbt.contains(NBT_START_POS)
+                && (!nbt.contains(NBT_START_WORLD) || nbt.getString(NBT_START_WORLD).equals(worldId))
+                && (RopeEntity.isUnsupportedAllowed()
+                    || !world.getBlockState(BlockPos.fromLong(nbt.getLong(NBT_START_POS))).isAir());
+        if (!startUsable) {
+            nbt.putString(NBT_START_WORLD, worldId);
             nbt.putLong(NBT_START_POS, mutable.asLong());
             nbt.putFloat(NBT_START_OFFSET_X, (float) attachOffset.x);
             nbt.putFloat(NBT_START_OFFSET_Y, (float) attachOffset.y);
@@ -93,7 +92,7 @@ public class RopeItem extends Item {
         }
         RopeEntity rope = new RopeEntity(world, startPos, startOffset, mutable.toImmutable(), attachOffset);
         world.spawnEntity(rope);
-        stack.remove(DataComponentTypes.CUSTOM_DATA);
+        clearStart(stack);
 
         if (player != null) {
             player.sendMessage(Text.literal("Rope connected!"), true);
@@ -101,10 +100,27 @@ public class RopeItem extends Item {
         return ActionResult.SUCCESS;
     }
 
+    /** Sneak and right-click the air to forget the first point. */
+    @Override
+    public TypedActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
+        ItemStack stack = player.getStackInHand(hand);
+        NbtComponent data = stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT);
+        if (!player.isSneaking() || !data.contains(NBT_START_POS)) {
+            return TypedActionResult.pass(stack);
+        }
+        if (!world.isClient) {
+            clearStart(stack);
+            player.sendMessage(Text.literal("Point 1 cleared."), true);
+        }
+        return TypedActionResult.success(stack, world.isClient);
+    }
+
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("Right-click rope: toggle tension").formatted(Formatting.GRAY));
+        tooltip.add(Text.literal("Right-click rope, or sneak + right-click its end: change tension").formatted(Formatting.GRAY));
         tooltip.add(Text.literal("Empty hand on rope: cycle between rope and chain").formatted(Formatting.GRAY));
+        tooltip.add(Text.literal("Sneak + right-click rope, or hit it: remove").formatted(Formatting.GRAY));
+        tooltip.add(Text.literal("Sneak + right-click air: cancel point 1").formatted(Formatting.GRAY));
     }
 
     private static Vec3d projectToOutline(World world, BlockPos pos, net.minecraft.block.BlockState state,
@@ -175,19 +191,31 @@ public class RopeItem extends Item {
                 : Vec3d.ofCenter(pos);
     }
 
-    private static RopeEntity findRopeConnectedTo(World world, BlockPos anchor) {
-        Box searchBox = new Box(anchor).expand(6.0);
-        List<RopeEntity> ropes = world.getEntitiesByClass(RopeEntity.class, searchBox, e -> true);
-
-        for (RopeEntity rope : ropes) {
-            BlockPos start = rope.getStart();
-            BlockPos end = rope.getEnd();
-            if (anchor.equals(start) || anchor.equals(end) ||
-                    start.isWithinDistance(anchor, 1.5) ||
-                    end.isWithinDistance(anchor, 1.5)) {
-                return rope;
+    /** The rope with an end nearest to {@code hit}, among ropes that end at or beside {@code anchor}. */
+    private static RopeEntity findRopeConnectedTo(World world, BlockPos anchor, Vec3d hit) {
+        RopeEntity nearest = null;
+        double best = Double.POSITIVE_INFINITY;
+        for (RopeEntity rope : world.getEntitiesByClass(RopeEntity.class,
+                new Box(anchor).expand(RopeEntity.SEARCH_RANGE), e -> true)) {
+            if (!rope.getStart().isWithinDistance(anchor, 1.5) && !rope.getEnd().isWithinDistance(anchor, 1.5)) {
+                continue;
+            }
+            double distance = Math.min(rope.getStartWorldPoint().squaredDistanceTo(hit),
+                    rope.getEndWorldPoint().squaredDistanceTo(hit));
+            if (distance < best) {
+                best = distance;
+                nearest = rope;
             }
         }
-        return null;
+        return nearest;
+    }
+
+    private static void clearStart(ItemStack stack) {
+        NbtComponent.set(DataComponentTypes.CUSTOM_DATA, stack, nbt -> {
+            for (String key : List.of(NBT_START_POS, NBT_START_WORLD, NBT_START_OFFSET_X, NBT_START_OFFSET_Y,
+                    NBT_START_OFFSET_Z)) {
+                nbt.remove(key);
+            }
+        });
     }
 }

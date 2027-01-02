@@ -11,9 +11,11 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
 import org.joml.Matrix4f;
 
 public class RopeRenderer extends EntityRenderer<RopeEntity> {
@@ -33,7 +35,11 @@ public class RopeRenderer extends EntityRenderer<RopeEntity> {
                        VertexConsumerProvider vertexConsumers, int light) {
         Vec3d startWorld = rope.getStartWorldPoint();
         Vec3d endWorld = rope.getEndWorldPoint();
-        Vec3d entityPos = rope.getPos();
+        // The matrix stands at the position between two ticks, not at getPos()
+        Vec3d entityPos = new Vec3d(
+                MathHelper.lerp(tickDelta, rope.lastRenderX, rope.getX()),
+                MathHelper.lerp(tickDelta, rope.lastRenderY, rope.getY()),
+                MathHelper.lerp(tickDelta, rope.lastRenderZ, rope.getZ()));
         Vec3d startLocal = startWorld.subtract(entityPos);
         Vec3d endLocal = endWorld.subtract(entityPos);
         Vec3d delta = endLocal.subtract(startLocal);
@@ -53,15 +59,6 @@ public class RopeRenderer extends EntityRenderer<RopeEntity> {
         Vec3d right = direction.crossProduct(arbitraryUp).normalize();
         Vec3d up = right.crossProduct(direction).normalize();
 
-        float sagAmount = switch (rope.getTensionLevel()) {
-            case 0 -> 5.50f;
-            case 1 -> 4.00f;
-            case 2 -> 3.00f;
-            case 3 -> 2.00f;
-            case 4 -> 1.00f;
-            case 5 -> 0.50f;
-            default -> 0.0f;
-        };
         Identifier texture = getTexture(rope);
         RenderLayer layer = RenderLayer.getEntityCutoutNoCull(texture);
         VertexConsumer buffer = vertexConsumers.getBuffer(layer);
@@ -70,20 +67,26 @@ public class RopeRenderer extends EntityRenderer<RopeEntity> {
         MatrixStack.Entry entry = matrices.peek();
         Matrix4f modelMatrix = entry.getPositionMatrix();
 
-        Vec3d prevPoint = getRopePoint(startLocal, endLocal, 0.0f, sagAmount);
+        int[] lightSamples = sampleLight(rope, length, light);
+        // A rope without sag is straight, so it only needs a piece per light sample
+        int segments = rope.getSag() == 0 ? lightSamples.length - 1 : SEGMENTS;
+        Vec3d prevPoint = startLocal;
+        int prevLight = lightSamples[0];
         float vCoord = dirUvOffset;
 
-        for (int i = 1; i <= SEGMENTS; i++) {
-            float t = (float) i / SEGMENTS;
-            Vec3d currPoint = getRopePoint(startLocal, endLocal, t, sagAmount);
+        for (int i = 1; i <= segments; i++) {
+            float t = (float) i / segments;
+            Vec3d currPoint = rope.getPointAt(t).subtract(entityPos);
+            int currLight = lightAt(lightSamples, t);
             float segmentLength = (float) currPoint.subtract(prevPoint).length();
             float vNext = vCoord + segmentLength * TEXTURE_REPEAT_PER_BLOCK;
-            drawTiledRibbon(buffer, modelMatrix, entry, prevPoint, currPoint, right, HALF_WIDTH, vCoord, vNext, light);
+            drawTiledRibbon(buffer, modelMatrix, entry, prevPoint, currPoint, right, HALF_WIDTH, vCoord, vNext, prevLight, currLight);
 
             float crossPlaneOffset = rope.getVariant() == 1 ? 0.50F : 0.0F;
-            drawTiledRibbon(buffer, modelMatrix, entry, prevPoint, currPoint, up, HALF_WIDTH, vCoord + crossPlaneOffset, vNext + crossPlaneOffset, light);
+            drawTiledRibbon(buffer, modelMatrix, entry, prevPoint, currPoint, up, HALF_WIDTH, vCoord + crossPlaneOffset, vNext + crossPlaneOffset, prevLight, currLight);
 
             prevPoint = currPoint;
+            prevLight = currLight;
             vCoord = vNext;
         }
         boolean lookingAt = isLookingAtThisRope(rope);
@@ -100,37 +103,66 @@ public class RopeRenderer extends EntityRenderer<RopeEntity> {
         super.render(rope, yaw, tickDelta, matrices, vertexConsumers, light);
     }
 
-    private static Vec3d getRopePoint(Vec3d start, Vec3d end, float t, float sagStrength) {
-        double x = MathHelper.lerp(t, start.x, end.x);
-        double y = MathHelper.lerp(t, start.y, end.y);
-        double z = MathHelper.lerp(t, start.z, end.z);
-        y -= Math.sin(t * Math.PI) * sagStrength;
-        return new Vec3d(x, y, z);
+    /**
+     * Light along the rope, one value per sample, evenly spaced. Points inside a solid block, such
+     * as the wall a rope is tied to, are dark, so they take the light of the nearest open sample.
+     */
+    private static int[] sampleLight(RopeEntity rope, double length, int fallback) {
+        World world = rope.getWorld();
+        int[] light = new int[MathHelper.clamp(MathHelper.ceil(length / 2.0) + 1, 3, 17)];
+        int last = -1;
+        for (int i = 0; i < light.length; i++) {
+            BlockPos pos = BlockPos.ofFloored(rope.getPointAt((double) i / (light.length - 1)));
+            if (world.getBlockState(pos).isOpaqueFullCube(world, pos)) continue;
+            light[i] = WorldRenderer.getLightmapCoordinates(world, pos);
+            for (int j = last + 1; j < i; j++) {
+                light[j] = last < 0 || i - j <= j - last ? light[i] : light[last];
+            }
+            last = i;
+        }
+        for (int j = last + 1; j < light.length; j++) {
+            light[j] = last < 0 ? fallback : light[last];
+        }
+        return light;
+    }
+
+    private static int lightAt(int[] samples, float t) {
+        float at = t * (samples.length - 1);
+        int i = Math.min((int) at, samples.length - 2);
+        return lerpLight(at - i, samples[i], samples[i + 1]);
+    }
+
+    private static int lerpLight(float delta, int a, int b) {
+        if (a == b) return a;
+        int block = (int) MathHelper.lerp(delta, a & 0xFFFF, b & 0xFFFF);
+        int sky = (int) MathHelper.lerp(delta, a >> 16 & 0xFFFF, b >> 16 & 0xFFFF);
+        return sky << 16 | block;
     }
 
     private static void drawTiledRibbon(VertexConsumer buffer, Matrix4f mat, MatrixStack.Entry entry,
                                         Vec3d p0, Vec3d p1, Vec3d normalAxis, float halfWidth,
-                                        float v0, float v1, int light) {
+                                        float v0, float v1, int light0, int light1) {
         int tile0 = (int) Math.floor(v0);
         int tile1 = (int) Math.floor(v1);
         float frac0 = MathHelper.fractionalPart(v0);
         float frac1 = MathHelper.fractionalPart(v1);
 
         if (tile0 == tile1) {
-            drawSingleQuad(buffer, mat, entry, p0, p1, normalAxis, halfWidth, frac0, frac1, light);
+            drawSingleQuad(buffer, mat, entry, p0, p1, normalAxis, halfWidth, frac0, frac1, light0, light1);
         } else {
             float boundaryV = tile0 + 1.0f;
             float alpha = (boundaryV - v0) / (v1 - v0);
             alpha = MathHelper.clamp(alpha, 0.0f, 1.0f);
             Vec3d mid = p0.add(p1.subtract(p0).multiply(alpha));
-            drawSingleQuad(buffer, mat, entry, p0, mid, normalAxis, halfWidth, frac0, 1.0f, light);
-            drawTiledRibbon(buffer, mat, entry, mid, p1, normalAxis, halfWidth, boundaryV, v1, light);
+            int lightMid = lerpLight(alpha, light0, light1);
+            drawSingleQuad(buffer, mat, entry, p0, mid, normalAxis, halfWidth, frac0, 1.0f, light0, lightMid);
+            drawTiledRibbon(buffer, mat, entry, mid, p1, normalAxis, halfWidth, boundaryV, v1, lightMid, light1);
         }
     }
 
     private static void drawSingleQuad(VertexConsumer vc, Matrix4f mat, MatrixStack.Entry entry,
                                        Vec3d p0, Vec3d p1, Vec3d axis, float halfWidth,
-                                       float v0, float v1, int light) {
+                                       float v0, float v1, int light0, int light1) {
         Vec3d offset = axis.multiply(halfWidth);
         Vec3d a0 = p0.add(offset);
         Vec3d b0 = p0.subtract(offset);
@@ -149,54 +181,31 @@ public class RopeRenderer extends EntityRenderer<RopeEntity> {
                 .color(255, 255, 255, 255)
                 .texture(uLeft, v0)
                 .overlay(OverlayTexture.DEFAULT_UV)
-                .light(light)
+                .light(light0)
                 .normal(nx, ny, nz);
         vc.vertex(mat, (float) b0.x, (float) b0.y, (float) b0.z)
                 .color(255, 255, 255, 255)
                 .texture(uRight, v0)
                 .overlay(OverlayTexture.DEFAULT_UV)
-                .light(light)
+                .light(light0)
                 .normal(nx, ny, nz);
         vc.vertex(mat, (float) b1.x, (float) b1.y, (float) b1.z)
                 .color(255, 255, 255, 255)
                 .texture(uRight, v1)
                 .overlay(OverlayTexture.DEFAULT_UV)
-                .light(light)
+                .light(light1)
                 .normal(nx, ny, nz);
         vc.vertex(mat, (float) a1.x, (float) a1.y, (float) a1.z)
                 .color(255, 255, 255, 255)
                 .texture(uLeft, v1)
                 .overlay(OverlayTexture.DEFAULT_UV)
-                .light(light)
+                .light(light1)
                 .normal(nx, ny, nz);
     }
 
     @Override
     public Identifier getTexture(RopeEntity entity) {
         return entity.getVariant() == 1 ? CHAIN_TEXTURE : ROPE_TEXTURE;
-    }
-
-    private void renderCenterDebugMarker(RopeEntity entity,
-                                         MatrixStack matrices,
-                                         VertexConsumerProvider vertexConsumers,
-                                         Vec3d startWorld,
-                                         Vec3d endWorld) {
-
-        MinecraftClient client = MinecraftClient.getInstance();
-        HitResult hr = client.crosshairTarget;
-
-        if (!(hr instanceof EntityHitResult ehr)) return;
-        if (ehr.getEntity() != entity) return;
-        Vec3d mid = startWorld.add(endWorld).multiply(0.5);
-        double r = 0.10;
-        Vec3d cam = client.gameRenderer.getCamera().getPos();
-        double x = mid.x - cam.x;
-        double y = mid.y - cam.y;
-        double z = mid.z - cam.z;
-
-        Box box = new Box(x - r, y - r, z - r, x + r, y + r, z + r);
-        VertexConsumer vc = vertexConsumers.getBuffer(RenderLayer.getLines());
-        WorldRenderer.drawBox(matrices, vc, box, 1f, 1f, 1f, 1f);
     }
 
     private boolean shouldHighlightAllRopes() {
@@ -211,10 +220,5 @@ public class RopeRenderer extends EntityRenderer<RopeEntity> {
         HitResult hr = client.crosshairTarget;
         if (!(hr instanceof EntityHitResult ehr)) return false;
         return ehr.getEntity() == entity;
-    }
-
-    private Vec3d toRenderSpace(Vec3d world) {
-        Vec3d cam = MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
-        return world.subtract(cam);
     }
 }

@@ -19,7 +19,15 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
+import java.util.OptionalDouble;
+
 public class RopeEntity extends Entity {
+    /** Ropes are found by their middle, so this covers ropes up to twice as long. */
+    public static final double SEARCH_RANGE = 64.0;
+    private static final String SAVED_X = "SavedX";
+    private static final String SAVED_Y = "SavedY";
+    private static final String SAVED_Z = "SavedZ";
+
     private static final TrackedData<Long> START_POS;
     private static final TrackedData<Long> END_POS;
     private static final TrackedData<Float> START_OFFSET_X;
@@ -31,10 +39,12 @@ public class RopeEntity extends Entity {
     private static final TrackedData<Integer> TENSION_LEVEL;
     private static final TrackedData<Integer> VARIANT;
 
+    /** Where this rope was when it was saved; null once {@link #followMove} has used it. */
+    private Vec3d savedPos;
+    private boolean firstTickDone;
+
     public RopeEntity(EntityType<? extends RopeEntity> type, World world) {
         super(type, world);
-        this.intersectionChecked = true;
-        this.ignoreCameraFrustum = true;
     }
 
     public RopeEntity(World world, BlockPos start, Vec3d startOffset, BlockPos end, Vec3d endOffset) {
@@ -44,7 +54,7 @@ public class RopeEntity extends Entity {
         this.setStartOffset(startOffset);
         this.setEndOffset(endOffset);
         this.setTensionLevel(6);
-        this.setPosition(Vec3d.ofCenter(start));
+        this.moveToMiddle();
     }
 
     @Override
@@ -76,51 +86,119 @@ public class RopeEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        BlockPos startPos = this.getStart();
-        BlockPos endPos = this.getEnd();
-        if (!startPos.equals(BlockPos.ORIGIN) && !endPos.equals(BlockPos.ORIGIN)) {
-            if (this.age % 20 == 0) {
-                Vec3d a = this.getStartWorldPoint();
-                Vec3d b = this.getEndWorldPoint();
-                Vec3d mid = a.add(b).multiply(0.5);
-                this.setPosition(mid);
-                this.setVelocity(Vec3d.ZERO);
-                this.setBoundingBox(new Box(mid, mid).expand(0.25));
+        World world = this.getWorld();
+        if (!world.isClient) {
+            if (!this.hasBothEnds()) {
+                this.discard();
+                return;
             }
+            this.followMove();
         }
-        if (!this.getWorld().isClient) {
-            BlockPos start = this.getStart();
-            BlockPos end = this.getEnd();
-            if (this.age >= 10 || (!start.equals(BlockPos.ORIGIN) && !end.equals(BlockPos.ORIGIN))) {
-                if (!start.equals(BlockPos.ORIGIN) && !end.equals(BlockPos.ORIGIN)) {
-                    if (this.getWorld().isChunkLoaded(start) && this.getWorld().isChunkLoaded(end)) {
-                        boolean allowUnsupported = WesterosBlocks.CONFIG != null && WesterosBlocks.CONFIG.allowRopeUnsupported;
-                        if (!allowUnsupported &&
-                                (this.getWorld().getBlockState(start).isAir() ||
-                                 this.getWorld().getBlockState(end).isAir())) {
-                            this.discard();
-                        }
-                    }
-                } else {
-                    this.discard();
-                }
-            }
+        if (this.firstTickDone && this.age % 20 != 0) return;
+        this.firstTickDone = true;
+        this.moveToMiddle();
+        if (!world.isClient && !isUnsupportedAllowed()
+                && world.isChunkLoaded(this.getStart()) && world.isChunkLoaded(this.getEnd())
+                && (world.getBlockState(this.getStart()).isAir() || world.getBlockState(this.getEnd()).isAir())) {
+            this.discard();
         }
+    }
+
+    /** True when ropes may hang from blocks that are no longer there. */
+    public static boolean isUnsupportedAllowed() {
+        return WesterosBlocks.CONFIG != null && WesterosBlocks.CONFIG.allowRopeUnsupported;
+    }
+
+    private boolean hasBothEnds() {
+        return !this.getStart().equals(BlockPos.ORIGIN) && !this.getEnd().equals(BlockPos.ORIGIN);
+    }
+
+    /**
+     * The ends are saved as world positions, so a rope that is pasted or moved (WorldEdit, a plot
+     * move) still names the old place. Moves the ends by as many blocks as the rope itself moved
+     * since it was saved. Ropes saved before {@link #SAVED_X} existed are left where they are.
+     */
+    private void followMove() {
+        Vec3d saved = this.savedPos;
+        if (saved == null) return;
+        this.savedPos = null;
+        Vec3d moved = this.getPos().subtract(saved);
+        BlockPos shift = new BlockPos((int) Math.round(moved.x), (int) Math.round(moved.y), (int) Math.round(moved.z));
+        if (!shift.equals(BlockPos.ORIGIN)) {
+            this.setStart(this.getStart().add(shift));
+            this.setEnd(this.getEnd().add(shift));
+        }
+    }
+
+    /** Puts the rope's own position, and with it the box players click, on the middle of the curve. */
+    private void moveToMiddle() {
+        if (!this.hasBothEnds()) return;
+        this.setVelocity(Vec3d.ZERO);
+        this.setPosition(this.getPointAt(0.5));
+    }
+
+    @Override
+    public void onTrackedDataSet(TrackedData<?> data) {
+        super.onTrackedDataSet(data);
+        if (this.getWorld().isClient) this.moveToMiddle();
     }
 
     @Override
     protected Box calculateBoundingBox() {
-        BlockPos start = this.getStart();
-        BlockPos end = this.getEnd();
+        if (!this.hasBothEnds()) return super.calculateBoundingBox();
+        Vec3d middle = this.getPointAt(0.5);
+        return new Box(middle, middle).expand(0.25);
+    }
 
-        if (!start.equals(BlockPos.ORIGIN) && !end.equals(BlockPos.ORIGIN)) {
-            Vec3d a = this.getStartWorldPoint();
-            Vec3d b = this.getEndWorldPoint();
-            Vec3d mid = a.add(b).multiply(0.5);
-            return new Box(mid, mid).expand(0.25);
+    /** The space the whole rope takes up, so it is only drawn when some of it is on screen. */
+    @Override
+    public Box getVisibilityBoundingBox() {
+        if (!this.hasBothEnds()) return super.getVisibilityBoundingBox();
+        return new Box(this.getStartWorldPoint(), this.getEndWorldPoint()).stretch(0, -this.getSag(), 0).expand(0.1);
+    }
 
+    /** How many blocks the middle of the rope hangs below the straight line between its ends. */
+    public double getSag() {
+        return switch (this.getTensionLevel()) {
+            case 0 -> 5.5;
+            case 1 -> 4.0;
+            case 2 -> 3.0;
+            case 3 -> 2.0;
+            case 4 -> 1.0;
+            case 5 -> 0.5;
+            default -> 0.0;
+        };
+    }
+
+    /** The world position on the rope's curve at {@code t}, from 0 (start) to 1 (end). */
+    public Vec3d getPointAt(double t) {
+        return this.getStartWorldPoint().lerp(this.getEndWorldPoint(), t)
+                .subtract(0, Math.sin(t * Math.PI) * this.getSag(), 0);
+    }
+
+    /**
+     * The height at which a rope crosses the middle of the block at {@code pos}, from 0 (bottom of
+     * the block) to 1 (top), or empty when no rope does.
+     */
+    public static OptionalDouble findHeightInBlock(World world, BlockPos pos) {
+        Box search = new Box(pos).expand(SEARCH_RANGE);
+        double best = 0.5;
+        OptionalDouble height = OptionalDouble.empty();
+        for (RopeEntity rope : world.getEntitiesByClass(RopeEntity.class, search, RopeEntity::hasBothEnds)) {
+            Vec3d start = rope.getStartWorldPoint();
+            Vec3d chord = rope.getEndWorldPoint().subtract(start).multiply(1, 0, 1);
+            if (chord.lengthSquared() < 1e-4) continue; // hangs straight down
+            Vec3d centre = Vec3d.ofCenter(pos);
+            double t = MathHelper.clamp(centre.subtract(start).dotProduct(chord) / chord.lengthSquared(), 0, 1);
+            Vec3d point = rope.getPointAt(t);
+            double distance = point.subtract(centre).horizontalLength();
+            double y = point.y - pos.getY();
+            if (distance <= best && y > 0 && y <= 1) {
+                best = distance;
+                height = OptionalDouble.of(y);
+            }
         }
-        return super.calculateBoundingBox();
+        return height;
     }
 
     public void setStart(BlockPos pos) {
@@ -187,6 +265,7 @@ public class RopeEntity extends Entity {
 
     public void setTensionLevel(int level) {
         this.getDataTracker().set(TENSION_LEVEL, MathHelper.clamp(level, 0, 6));
+        this.moveToMiddle();
     }
 
     public void cycleTensionLevel() {
@@ -229,9 +308,8 @@ public class RopeEntity extends Entity {
 
     @Override
     public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (hand != Hand.MAIN_HAND) return ActionResult.PASS;
+        if (hand != Hand.MAIN_HAND || !player.isCreative()) return ActionResult.PASS;
         if (this.getWorld().isClient) return ActionResult.SUCCESS;
-        if (!player.isCreative()) return ActionResult.PASS;
         if (player.isSneaking()) {
             this.discard();
             return ActionResult.SUCCESS;
@@ -239,7 +317,7 @@ public class RopeEntity extends Entity {
         if (player.getStackInHand(hand).isEmpty()) {
             this.cycleVariant();
             player.sendMessage(
-                    Text.literal("Rope Variant: " + this.getVariant()),
+                    Text.literal("Rope style: " + (this.getVariant() == 1 ? "Chain" : "Rope")),
                     true);
             return ActionResult.SUCCESS;
         }
@@ -255,6 +333,9 @@ public class RopeEntity extends Entity {
 
     @Override
     protected void writeCustomDataToNbt(NbtCompound nbt) {
+        nbt.putDouble(SAVED_X, this.getX());
+        nbt.putDouble(SAVED_Y, this.getY());
+        nbt.putDouble(SAVED_Z, this.getZ());
         nbt.putLong("Start", this.getDataTracker().get(START_POS));
         nbt.putLong("End", this.getDataTracker().get(END_POS));
         nbt.putFloat("SOx", this.getDataTracker().get(START_OFFSET_X));
@@ -269,6 +350,9 @@ public class RopeEntity extends Entity {
 
     @Override
     protected void readCustomDataFromNbt(NbtCompound nbt) {
+        this.savedPos = nbt.contains(SAVED_X)
+                ? new Vec3d(nbt.getDouble(SAVED_X), nbt.getDouble(SAVED_Y), nbt.getDouble(SAVED_Z))
+                : null;
         if (nbt.contains("Start")) this.getDataTracker().set(START_POS, nbt.getLong("Start"));
         if (nbt.contains("End")) this.getDataTracker().set(END_POS, nbt.getLong("End"));
         if (nbt.contains("SOx")) this.getDataTracker().set(START_OFFSET_X, nbt.getFloat("SOx"));
