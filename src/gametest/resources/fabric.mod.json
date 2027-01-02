@@ -5,7 +5,7 @@
   "name": "WesterosBlocks game tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["com.westerosblocks.test.AllStatesGameTest"]
+    "fabric-gametest": ["com.westerosblocks.test.AllStatesGameTest", "com.westerosblocks.test.RopeGameTest"]
   },
   "depends": { "westerosblocks": "*", "fabric-api": "*" }
 }

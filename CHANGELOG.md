@@ -14,12 +14,14 @@
 
 - Chairs (`chair_oak`, `chair_spruce`), tables, benches and the 42 sign-like blocks that face north or east (profession signs, `bones`, `coins`, `sword_rack` and others) now save their direction in the way Minecraft and WorldEdit expect, so rotating and flipping them works. Chairs can be waterlogged. Blocks already placed keep their look: they are converted when the game loads them.
 - `bushel_of_herbs`, `bushel_of_sourleaf`, `chili_ristra` and `garlic_strand` have a fuller shape made of four crossed planes instead of two. Ones already placed change look; block states are unchanged.
+- The 16 new hanging bunches, `bushel_of_herbs`, `bushel_of_sourleaf`, `chili_ristra` and `garlic_strand` have a `layer` state from 0 to 7 that lowers them 2 pixels per step. Placed in a block a rope runs through, they hang from the rope. In creative, right-click with an empty hand to lower one step, sneak to raise. Bunches already placed load as `layer=0` and stay where they are.
 - Snow and muddy snow block sets use `ambientOcclusion: false` again, as in 1.18.2: their slab and stair models are drawn without ambient occlusion, and full snow blocks let light through (light opacity 15 to 1). Lighting and shading under placed snow can change. Block states are unchanged.
 - Blocks now mine at normal speed with the tool their `harvestLevel` names (pickaxe, axe, shovel, hoe or sword). `6sided_birch` drops itself in survival again.
 - The 16 flat window shutters (`*_window_shutters_flat`, `*_window_shutters_2_flat`) work like Minecraft trapdoors (new `half` and `open` states): right-click to open or close one, and place it under a block or on the upper half of a side to hang it from the top. Redstone does not move them. Shutters already placed stay flat and closed and look the same.
 
 ### Fixes
 
+- Rope item: the box you click follows a saggy rope; pasted or moved ropes stay where they are put (ropes saved by older versions first need to be loaded and saved once); changing tension from an end works on long ropes and picks the nearest one; point 1 can be cancelled with sneak + right-click in the air and no longer carries over to another world; ropes no longer block placing a block at their middle; each part of a rope has the light of its own place; ropes off screen are not drawn.
 - The full grass block, `grass_slab` and `grass_stairs` now count as one material for WesterosTools: `/wctool paint` keeps the shape when it paints grass, and the chisel works on grass.
 - Alyssa's Tears mist connected textures work again (the `mist2` to `mist4` rules were missing).
 - Large grassy sand and muddy sand walls and floors show their varied centre pattern instead of one repeated tile (`matchTiles=./26` rules now apply).

@@ -32,6 +32,7 @@ public class OptionsProperties {
         this.locked = other.locked;
         this.alwaysOn = other.alwaysOn;
         this.noInWeb = other.noInWeb;
+        this.hangingLayer = other.hangingLayer;
         this.noClimb = other.noClimb;
         this.toggleOnUse = other.toggleOnUse;
         this.layerSensitive = other.layerSensitive;
@@ -96,6 +97,9 @@ public class OptionsProperties {
     // Web properties
     @SerializedName("noInWeb")
     private Boolean noInWeb;
+
+    @SerializedName("hangingLayer")
+    private Boolean hangingLayer;
 
     // Vines properties
     @SerializedName("noClimb")
@@ -200,6 +204,10 @@ public class OptionsProperties {
 
     public Boolean getNoInWeb() {
         return noInWeb;
+    }
+
+    public Boolean getHangingLayer() {
+        return hangingLayer;
     }
 
     public Boolean getNoClimb() {
@@ -309,6 +317,10 @@ public class OptionsProperties {
 
     public void setNoInWeb(Boolean noInWeb) {
         this.noInWeb = noInWeb;
+    }
+
+    public void setHangingLayer(Boolean hangingLayer) {
+        this.hangingLayer = hangingLayer;
     }
 
     public void setNoClimb(Boolean noClimb) {

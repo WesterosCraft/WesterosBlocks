@@ -464,6 +464,10 @@
           "type": "boolean",
           "description": "Furnace: always show lit state"
         },
+        "hangingLayer": {
+          "type": "boolean",
+          "description": "Web: hanging plants, adds the layer property (0 to 7), which lowers the plant 2 pixels per step; needs a hand-made base model"
+        },
         "noInWeb": {
           "type": "boolean",
           "description": "Web: don't slow entities"

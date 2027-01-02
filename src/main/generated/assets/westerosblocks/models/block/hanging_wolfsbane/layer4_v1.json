@@ -1,0 +1,173 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        7.65393,
+        -8,
+        0.23785
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          -2.60598,
+          7.91504
+        ]
+      },
+      "to": [
+        7.65393,
+        8,
+        16.23785
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#0",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "from": [
+        -0.19487,
+        -8,
+        7.99799
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          -2.60598,
+          7.91504
+        ]
+      },
+      "to": [
+        15.80513,
+        8,
+        7.99799
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#1",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#1",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        7.80447,
+        -8,
+        0.04433
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          -2.60598,
+          7.91504
+        ]
+      },
+      "to": [
+        7.80447,
+        8,
+        16.04433
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#1",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#1",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        -0.04433,
+        -8,
+        7.80447
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          -2.60598,
+          7.91504
+        ]
+      },
+      "to": [
+        15.95567,
+        8,
+        7.80447
+      ]
+    }
+  ],
+  "textures": {
+    "0": "westerosblocks:block/web_block/wolfsbane",
+    "1": "westerosblocks:block/web_block/wolfsbane_2",
+    "particle": "westerosblocks:block/web_block/wolfsbane"
+  }
+}

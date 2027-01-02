@@ -1,7 +1,28 @@
 {
   "variants": {
-    "": {
+    "layer=0": {
       "model": "westerosblocks:block/custom/hanging_rapeseed/base_v1"
+    },
+    "layer=1": {
+      "model": "westerosblocks:block/hanging_rapeseed/layer1_v1"
+    },
+    "layer=2": {
+      "model": "westerosblocks:block/hanging_rapeseed/layer2_v1"
+    },
+    "layer=3": {
+      "model": "westerosblocks:block/hanging_rapeseed/layer3_v1"
+    },
+    "layer=4": {
+      "model": "westerosblocks:block/hanging_rapeseed/layer4_v1"
+    },
+    "layer=5": {
+      "model": "westerosblocks:block/hanging_rapeseed/layer5_v1"
+    },
+    "layer=6": {
+      "model": "westerosblocks:block/hanging_rapeseed/layer6_v1"
+    },
+    "layer=7": {
+      "model": "westerosblocks:block/hanging_rapeseed/layer7_v1"
     }
   }
 }

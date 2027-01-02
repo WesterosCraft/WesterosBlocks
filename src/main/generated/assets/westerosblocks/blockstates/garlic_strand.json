@@ -1,7 +1,28 @@
 {
   "variants": {
-    "": {
+    "layer=0": {
       "model": "westerosblocks:block/custom/garlic_strand/base_v1"
+    },
+    "layer=1": {
+      "model": "westerosblocks:block/garlic_strand/layer1_v1"
+    },
+    "layer=2": {
+      "model": "westerosblocks:block/garlic_strand/layer2_v1"
+    },
+    "layer=3": {
+      "model": "westerosblocks:block/garlic_strand/layer3_v1"
+    },
+    "layer=4": {
+      "model": "westerosblocks:block/garlic_strand/layer4_v1"
+    },
+    "layer=5": {
+      "model": "westerosblocks:block/garlic_strand/layer5_v1"
+    },
+    "layer=6": {
+      "model": "westerosblocks:block/garlic_strand/layer6_v1"
+    },
+    "layer=7": {
+      "model": "westerosblocks:block/garlic_strand/layer7_v1"
     }
   }
 }

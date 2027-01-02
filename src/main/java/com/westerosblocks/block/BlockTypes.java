@@ -42,7 +42,7 @@ public final class BlockTypes {
     public static final BlockType FLOWER_POT = register(BlockType.builder("flowerpot", new WCFlowerPotBlock.Factory())
             .tag(BlockTags.FLOWER_POTS));
     public static final BlockType WEB = register(BlockType.builder("web", new WCWebBlock.Factory())
-            .reads("options.layerSensitive", "options.rotateRandom", "options.noInWeb")
+            .reads("options.layerSensitive", "options.rotateRandom", "options.noInWeb", "options.hangingLayer")
             .traits(Trait.INSUBSTANTIAL));
     public static final BlockType SLAB = register(BlockType.builder("slab", new WCSlabBlock.Factory())
             .reads("options.connectstate")

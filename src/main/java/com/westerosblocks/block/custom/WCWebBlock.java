@@ -2,6 +2,7 @@ package com.westerosblocks.block.custom;
 
 import com.westerosblocks.block.BlockSettingsFactory;
 import com.westerosblocks.data.BlockDefinition;
+import com.westerosblocks.entity.custom.RopeEntity;
 import com.westerosblocks.utils.ModProperties;
 
 import net.minecraft.block.AbstractBlock;
@@ -27,17 +28,23 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 
+import java.util.OptionalDouble;
+
 public class WCWebBlock extends CobwebBlock implements WCBlockDef {
     protected BlockDefinition def;
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
 
     public IntProperty LAYERS;
+
+    /** Set on hanging plants only: 0 hangs from the top of the block, each step is 2 pixels lower. */
+    public IntProperty LAYER;
 
     public ModProperties.StateProperty STATE;
 
@@ -71,6 +78,7 @@ public class WCWebBlock extends CobwebBlock implements WCBlockDef {
 
             return StagedProperties.builder()
                     .addIf(doLayerSensitive, Properties.LAYERS)
+                    .addIf(definition.hasHangingLayer(), ModProperties.LAYER)
                     .state(stateProperty)
                     .construct(() -> new WCWebBlock(settings, definition, doToggleOnUse, doNoInWeb, doLayerSensitive));
         }
@@ -92,6 +100,10 @@ public class WCWebBlock extends CobwebBlock implements WCBlockDef {
             defaultState = defaultState.with(LAYERS, 8);
         }
 
+        if (LAYER != null) {
+            defaultState = defaultState.with(LAYER, 0);
+        }
+
         if (STATE != null) {
             defaultState = defaultState.with(STATE, STATE.defValue);
         }
@@ -104,6 +116,7 @@ public class WCWebBlock extends CobwebBlock implements WCBlockDef {
         builder.add(WATERLOGGED);
         StagedProperties staged = StagedProperties.appendTo(builder);
         LAYERS = staged.has(Properties.LAYERS) ? Properties.LAYERS : null;
+        LAYER = staged.has(ModProperties.LAYER) ? ModProperties.LAYER : null;
         STATE = staged.state();
         
         super.appendProperties(builder);
@@ -121,6 +134,15 @@ public class WCWebBlock extends CobwebBlock implements WCBlockDef {
             state = state.with(STATE, STATE.defValue);
         }
         
+        // A plant placed where a rope passes hangs from the rope
+        if (LAYER != null) {
+            OptionalDouble rope = RopeEntity.findHeightInBlock(ctx.getWorld(), ctx.getBlockPos());
+            if (rope.isPresent()) {
+                int steps = (int) Math.round((1.0 - rope.getAsDouble()) * 8.0);
+                state = state.with(LAYER, MathHelper.clamp(steps, 0, 7));
+            }
+        }
+
         // Layer sensitivity for stacking behavior
         if (layerSensitive && LAYERS != null) {
             BlockState belowState = ctx.getWorld().getBlockState(ctx.getBlockPos().offset(Direction.DOWN));
@@ -184,6 +206,10 @@ public class WCWebBlock extends CobwebBlock implements WCBlockDef {
             if (toggled != ActionResult.PASS) {
                 return toggled;
             }
+        }
+        if (LAYER != null && CreativeToggle.canToggle(player)) {
+            int step = player.isSneaking() ? 7 : 1; // sneaking goes back up
+            return CreativeToggle.apply(state.with(LAYER, (state.get(LAYER) + step) % 8), world, pos, player);
         }
         return ActionResult.PASS;
     }

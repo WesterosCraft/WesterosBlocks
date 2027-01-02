@@ -1373,6 +1373,10 @@
           "type": "boolean",
           "description": "Entities are not slowed by this web"
         },
+        "hangingLayer": {
+          "type": "boolean",
+          "description": "Hanging plants: adds the layer property (0 to 7), which lowers the plant 2 pixels per step; needs a hand-made base model"
+        },
         "toggleOnUse": {
           "type": "boolean",
           "description": "Allow creative players to toggle states"

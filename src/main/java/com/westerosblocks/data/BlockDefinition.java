@@ -562,6 +562,10 @@ public class BlockDefinition {
         return options != null && Boolean.TRUE.equals(options.getNoInWeb());
     }
 
+    public boolean hasHangingLayer() {
+        return options != null && Boolean.TRUE.equals(options.getHangingLayer());
+    }
+
     public boolean isBarsModel() {
         return options != null && Boolean.TRUE.equals(options.getBarsModel());
     }

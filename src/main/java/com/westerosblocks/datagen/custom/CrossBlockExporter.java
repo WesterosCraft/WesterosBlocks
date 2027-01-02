@@ -10,7 +10,20 @@ import net.minecraft.state.property.Properties;
 
 import net.minecraft.util.Identifier;
 import com.westerosblocks.WesterosBlocks;
+import com.westerosblocks.utils.ModProperties;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +37,11 @@ public class CrossBlockExporter extends BaseBlockExporter {
 
         List<StateVariant> states = definition.getStates();
         if (states == null || states.isEmpty()) {
+            return;
+        }
+
+        if (definition.hasHangingLayer()) {
+            generateHangingLayers(generator, block, states.get(0));
             return;
         }
 
@@ -56,6 +74,50 @@ public class CrossBlockExporter extends BaseBlockExporter {
                 }
             }
         }
+    }
+
+    /**
+     * A hanging plant: one hand-made model, drawn 2 pixels lower for each step of {@code layer}.
+     * Layer 0 is the hand-made model itself; the others are copies of it with the heights moved.
+     */
+    private static void generateHangingLayers(BlockStateModelGenerator generator, Block block, StateVariant state) {
+        Identifier handMade = createCustomModelId(block, getModelName(getStateIdOrBase(state.getStateID()), 0));
+        BlockStateVariantMap.SingleProperty<Integer> map = BlockStateVariantMap.create(ModProperties.LAYER);
+        map.register(0, TextureSetVariants.variant(handMade));
+        for (int layer = 1; layer <= 7; layer++) {
+            Identifier lowered = createNestedModelId(block, getModelName("layer" + layer, 0));
+            JsonObject model = loweredModel(handMade, 2 * layer);
+            generator.modelCollector.accept(lowered, () -> model);
+            map.register(layer, TextureSetVariants.variant(lowered));
+        }
+        generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(map));
+        registerSimpleItemModel(generator, block, createBlockIdentifier(state.getRandomTextureSet(0).getTextureByIndex(0)));
+    }
+
+    private static JsonObject loweredModel(Identifier modelId, int pixels) {
+        String path = "/assets/" + modelId.getNamespace() + "/models/" + modelId.getPath() + ".json";
+        JsonObject source;
+        try (InputStream in = CrossBlockExporter.class.getResourceAsStream(path)) {
+            if (in == null) throw new IllegalStateException("No hand-made model at " + path);
+            source = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        JsonObject model = new JsonObject();
+        for (String key : List.of("parent", "ambientocclusion", "textures", "elements")) {
+            if (source.has(key)) model.add(key, source.get(key));
+        }
+        for (JsonElement entry : model.getAsJsonArray("elements")) {
+            JsonObject element = entry.getAsJsonObject();
+            lowerY(element.getAsJsonArray("from"), pixels);
+            lowerY(element.getAsJsonArray("to"), pixels);
+            if (element.has("rotation")) lowerY(element.getAsJsonObject("rotation").getAsJsonArray("origin"), pixels);
+        }
+        return model;
+    }
+
+    private static void lowerY(JsonArray point, int pixels) {
+        point.set(1, new JsonPrimitive(point.get(1).getAsBigDecimal().subtract(BigDecimal.valueOf(pixels))));
     }
 
     private static void generateBlockState(BlockStateModelGenerator generator, Block block,

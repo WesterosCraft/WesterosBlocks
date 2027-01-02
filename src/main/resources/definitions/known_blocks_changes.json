@@ -192,6 +192,30 @@
       "property": "open",
       "existingBlocksLoadAs": "false",
       "reason": "Flat shutters work like trapdoors; placed ones stay closed"
+    },
+    {
+      "block": "bushel_of_herbs",
+      "property": "layer",
+      "existingBlocksLoadAs": "0",
+      "reason": "Hanging plants can be lowered to a rope; placed ones stay where they are"
+    },
+    {
+      "block": "bushel_of_sourleaf",
+      "property": "layer",
+      "existingBlocksLoadAs": "0",
+      "reason": "Hanging plants can be lowered to a rope; placed ones stay where they are"
+    },
+    {
+      "block": "chili_ristra",
+      "property": "layer",
+      "existingBlocksLoadAs": "0",
+      "reason": "Hanging plants can be lowered to a rope; placed ones stay where they are"
+    },
+    {
+      "block": "garlic_strand",
+      "property": "layer",
+      "existingBlocksLoadAs": "0",
+      "reason": "Hanging plants can be lowered to a rope; placed ones stay where they are"
     }
   ]
 }

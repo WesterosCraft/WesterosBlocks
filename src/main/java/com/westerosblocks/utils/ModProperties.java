@@ -12,6 +12,8 @@ import java.util.*;
 public class ModProperties {
     public static final StateProperty STATE = new StateProperty(List.of("default"));
     public static final IntProperty CONNECTSTATE = IntProperty.of("connectstate", 0, 3);
+    /** How far a hanging plant is lowered, in steps of 2 pixels. Not vanilla's "layers", which other blocks read. */
+    public static final IntProperty LAYER = IntProperty.of("layer", 0, 7);
     public static final BooleanProperty SYMMETRICAL = BooleanProperty.of("symmetrical");
 
     public static final class StateProperty extends Property<String> {

@@ -2,6 +2,7 @@ package com.westerosblocks.test;
 
 import com.google.gson.Gson;
 import com.westerosblocks.WesterosBlocks;
+import com.westerosblocks.utils.ModProperties;
 import com.westerosblocks.block.custom.WCCuboidNSEWBlock;
 import com.westerosblocks.data.WorldIdManifest;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
@@ -127,6 +128,8 @@ public class AllStatesGameTest implements FabricGameTest {
                 String old = WesterosBlocks.MOD_ID + ":" + b.getKey() + (s.isEmpty() ? "" : "[" + s + "]");
                 String want = expected.getOrDefault(old, old);
                 if (want.equals(old)) unchanged++; else changed++;
+                // Hanging plants got a layer property; placed ones must load as layer 0, which looks as before
+                if (Registries.BLOCK.get(WesterosBlocks.id(b.getKey())).getDefaultState().contains(ModProperties.LAYER)) want = old.replace("[", "[layer=0,");
                 String viaCodec = text(BlockState.CODEC.parse(NbtOps.INSTANCE, saved(old)).getOrThrow());
                 if (!viaCodec.equals(want)) bad("codec: " + old + " loaded as " + viaCodec + ", want " + want);
                 String viaNbt = text(NbtHelper.toBlockState(lookup, saved(old)));
