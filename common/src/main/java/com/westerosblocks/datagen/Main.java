@@ -1,6 +1,11 @@
 package com.westerosblocks.datagen;
 
 import com.westerosblocks.datagen.type.ConnectorGenerator;
+import com.westerosblocks.datagen.type.TallDoorGenerator;
+import com.westerosblocks.datagen.type.BalconyGenerator;
+import com.westerosblocks.datagen.type.AwningGenerator;
+import com.westerosblocks.datagen.type.ArrowSlitGenerator;
+import com.westerosblocks.datagen.type.ChairGenerator;
 import com.westerosblocks.datagen.type.RowGenerator;
 import com.westerosblocks.datagen.type.ParticleGenerator;
 import com.westerosblocks.datagen.type.TorchGenerator;
@@ -91,6 +96,11 @@ public final class Main {
         GENERATORS.put("particle", new ParticleGenerator());
         GENERATORS.put("table", RowGenerator.table());
         GENERATORS.put("bench", RowGenerator.bench());
+        GENERATORS.put("chair", new ChairGenerator());
+        GENERATORS.put("arrow-slit", new ArrowSlitGenerator());
+        GENERATORS.put("awning", new AwningGenerator());
+        GENERATORS.put("balcony", new BalconyGenerator());
+        GENERATORS.put("talldoor", new TallDoorGenerator());
         GENERATORS.put("stair", new StairGenerator());
         GENERATORS.put("wall", new ConnectorGenerator(true));
         GENERATORS.put("fence", new ConnectorGenerator(false));

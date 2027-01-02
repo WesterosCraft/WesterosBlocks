@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/talldoor/closed_r2_left",
+  "textures": {
+    "all": "westerosblocks:block/doors/talldoor",
+    "particle": "westerosblocks:block/doors/talldoor"
+  }
+}

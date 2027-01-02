@@ -1,0 +1,7 @@
+{
+  "parent": "westerosblocks:block/talldoor/open_r0_right",
+  "textures": {
+    "all": "westerosblocks:block/doors/talldoor",
+    "particle": "westerosblocks:block/doors/talldoor"
+  }
+}

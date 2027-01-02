@@ -2,6 +2,10 @@ package com.westerosblocks.block;
 
 import com.westerosblocks.block.entity.WbFurnaceBlockEntity;
 import com.westerosblocks.block.type.WbBeaconBlock;
+import com.westerosblocks.block.type.WbArrowSlitBlock;
+import com.westerosblocks.block.type.WbAwningBlock;
+import com.westerosblocks.block.type.WbBalconyBlock;
+import com.westerosblocks.block.type.WbTallDoorBlock;
 import com.westerosblocks.block.type.WbMountedBlock;
 import com.westerosblocks.block.type.WbMountedSlabBlock;
 import com.westerosblocks.block.type.WbFanBlock;
@@ -151,6 +155,10 @@ public final class BlockTypes {
         companion("torch", WbWallTorchBlock::new);
         add("particle", WbParticleBlock::new, WbParticleBlock::settings);
         add("table", WbTableBlock::new);
+        add("arrow-slit", WbArrowSlitBlock::new);
+        add("awning", WbAwningBlock::new);
+        add("balcony", WbBalconyBlock::new);
+        add("talldoor", WbTallDoorBlock::new, WbTallDoorBlock::settings);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 
