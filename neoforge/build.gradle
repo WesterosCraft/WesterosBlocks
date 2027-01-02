@@ -18,6 +18,10 @@ neoForge {
         client {
             client()
             gameDirectory = this.mkdir(this.file('runs/client'))
+            // ./gradlew :neoforge:runClient -PquickPlay=<world> opens that world straight away
+            if (project.hasProperty('quickPlay')) {
+                programArguments.addAll '--quickPlaySingleplayer', project.property('quickPlay').toString()
+            }
         }
         data {
             clientData()
