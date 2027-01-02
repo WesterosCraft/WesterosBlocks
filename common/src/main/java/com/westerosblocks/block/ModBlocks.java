@@ -1,25 +1,48 @@
 package com.westerosblocks.block;
 
+import com.westerosblocks.definition.BlockDefinition;
+import com.westerosblocks.definition.Definitions;
 import com.westerosblocks.platform.Platform;
-import java.util.function.Supplier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 
-/** Block registration. Holds one test block until the definition loader exists. */
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.Supplier;
+
+/** Registers a block and its item for every definition, in definition order. */
 public final class ModBlocks {
-    public static Supplier<Block> TEST_BLOCK;
+    private static final Map<String, Supplier<Block>> BLOCKS = new LinkedHashMap<>();
+    private static final Map<String, Integer> UNWRITTEN = new TreeMap<>();
 
     private ModBlocks() {
     }
 
-    public static void register() {
-        TEST_BLOCK = Platform.INSTANCE.registerBlock("test_block", Block::new,
-                BlockBehaviour.Properties.of().strength(1.5f, 10.0f).sound(SoundType.STONE));
-        Platform.INSTANCE.registerItem("test_block",
-                properties -> new BlockItem(TEST_BLOCK.get(), properties),
-                new Item.Properties().useBlockDescriptionPrefix());
+    public static void register(Definitions definitions) {
+        for (BlockDefinition def : definitions.all()) {
+            BlockTypes.Factory factory = BlockTypes.get(def.type());
+            if (factory == null) {
+                UNWRITTEN.merge(def.type(), 1, Integer::sum);
+                continue;
+            }
+            Supplier<Block> block = Platform.INSTANCE.registerBlock(def.name(),
+                    properties -> factory.create(def, properties), BlockSettings.properties(def));
+            Platform.INSTANCE.registerItem(def.name(),
+                    properties -> new BlockItem(block.get(), properties),
+                    new Item.Properties().useBlockDescriptionPrefix());
+            BLOCKS.put(def.name(), block);
+        }
+    }
+
+    /** Every registered block by name, in registration order. */
+    public static Map<String, Supplier<Block>> all() {
+        return BLOCKS;
+    }
+
+    /** Block types no class exists for yet, with how many definitions wait on each. */
+    public static Map<String, Integer> unwrittenTypes() {
+        return UNWRITTEN;
     }
 }
