@@ -1,0 +1,9 @@
+{
+  "colormap": {
+    "0": "westerosblocks:grass",
+    "1": "westerosblocks:pine"
+  },
+  "targets": [
+    "westerosblocks:bushy_grass_spruce"
+  ]
+}

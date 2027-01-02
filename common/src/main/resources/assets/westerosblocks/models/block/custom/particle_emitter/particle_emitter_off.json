@@ -1,0 +1,20 @@
+{
+  "textures": {
+    "all": "westerosblocks:block/particle_emitter/off",
+    "particle": "westerosblocks:block/particle_emitter/off"
+  },
+  "elements": [
+    {
+      "from": [4, 4, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "north": {"uv": [4, 4, 12, 12], "texture": "#all"},
+        "east": {"uv": [4, 4, 12, 12], "texture": "#all"},
+        "south": {"uv": [4, 4, 12, 12], "texture": "#all"},
+        "west": {"uv": [4, 4, 12, 12], "texture": "#all"},
+        "up": {"uv": [4, 4, 12, 12], "texture": "#all"},
+        "down": {"uv": [4, 4, 12, 12], "texture": "#all"}
+      }
+    }
+  ]
+}

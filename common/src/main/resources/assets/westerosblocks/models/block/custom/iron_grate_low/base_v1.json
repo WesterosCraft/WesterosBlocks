@@ -1,0 +1,125 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"1": "westerosblocks:block/iron_grate/iron_grate"
+	},
+	"elements": [
+		{
+			"name": "CrossBar",
+			"from": [11.25, 0, 7.55],
+			"to": [12.75, 7.5, 9.05],
+			"rotation": {"angle": 0, "axis": "z", "origin": [6, 7.75, 8.3]},
+			"faces": {
+				"north": {"uv": [2.5, 1.5, 10, 3], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [2.5, 3, 10, 4.5], "rotation": 90, "texture": "#1"},
+				"south": {"uv": [2.5, 1.5, 10, 3], "rotation": 270, "texture": "#1"},
+				"west": {"uv": [2.5, 0, 10, 1.5], "rotation": 90, "texture": "#1"},
+				"up": {"uv": [4, 1.5, 5.5, 3], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [11.5, 1.5, 13, 3], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "CrossBar",
+			"from": [3.25, 0, 7.55],
+			"to": [4.75, 7.5, 9.05],
+			"rotation": {"angle": 0, "axis": "z", "origin": [10, 7.75, 8.3]},
+			"faces": {
+				"north": {"uv": [2.5, 1.5, 14.5, 3], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [2.5, 3, 14.5, 4.5], "rotation": 90, "texture": "#1"},
+				"south": {"uv": [2.5, 1.5, 14.5, 3], "rotation": 270, "texture": "#1"},
+				"west": {"uv": [2.5, 0, 14.5, 1.5], "rotation": 90, "texture": "#1"},
+				"up": {"uv": [4, 1.5, 5.5, 3], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [11.5, 1.5, 13, 3], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "CrossBar",
+			"from": [0, 3.25, 7.05],
+			"to": [16, 4.75, 8.55],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7.85, 9.55]},
+			"faces": {
+				"north": {"uv": [0, 1.5, 16, 3], "texture": "#1"},
+				"east": {"uv": [4, 1.5, 5.5, 3], "texture": "#1"},
+				"south": {"uv": [0, 1.5, 16, 3], "texture": "#1"},
+				"west": {"uv": [11.5, 1.5, 13, 3], "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 1.5], "rotation": 180, "texture": "#1"},
+				"down": {"uv": [0, 3, 16, 4.5], "rotation": 180, "texture": "#1"}
+			}
+		},
+		{
+			"name": "CrossBar",
+			"from": [11.25, 7.5, 7.55],
+			"to": [12.75, 9, 16.05],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 8.5, 8.05]},
+			"faces": {
+				"north": {"uv": [11.5, 1.5, 13, 3], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [2.45, 1.5, 10.95, 3], "texture": "#1"},
+				"south": {"uv": [4, 1.5, 5.5, 3], "rotation": 270, "texture": "#1"},
+				"west": {"uv": [2.45, 1.5, 10.95, 3], "rotation": 180, "texture": "#1"},
+				"up": {"uv": [2.5, 0, 11, 1.5], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [2.45, 3, 10.95, 4.5], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "CrossBar",
+			"from": [0, 7, 11.25],
+			"to": [16, 8.5, 12.75],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 7.5, 8.05]},
+			"faces": {
+				"north": {"uv": [0, 1.5, 16, 3], "texture": "#1"},
+				"east": {"uv": [4, 1.5, 5.5, 3], "rotation": 270, "texture": "#1"},
+				"south": {"uv": [0, 1.5, 16, 3], "rotation": 180, "texture": "#1"},
+				"west": {"uv": [11.5, 1.5, 13, 3], "rotation": 90, "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 1.5], "rotation": 180, "texture": "#1"},
+				"down": {"uv": [0, 3, 16, 4.5], "texture": "#1"}
+			}
+		},
+		{
+			"name": "CrossBar",
+			"from": [3.25, 7.5, 7.55],
+			"to": [4.75, 9, 16.05],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 8.5, 8.05]},
+			"faces": {
+				"north": {"uv": [11.5, 1.5, 13, 3], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [2.5, 1.5, 11, 3], "texture": "#1"},
+				"south": {"uv": [4, 1.5, 5.5, 3], "rotation": 270, "texture": "#1"},
+				"west": {"uv": [2.5, 1.5, 11, 3], "rotation": 180, "texture": "#1"},
+				"up": {"uv": [2.5, 0, 11, 1.5], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [2.5, 3, 11, 4.5], "rotation": 270, "texture": "#1"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "Horizontal",
+			"origin": [8, 11.35, 9.75],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				{
+					"name": "group",
+					"origin": [8, 7.85, 9.75],
+					"scope": 0,
+					"color": 0,
+					"children": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"name": "Horizontal",
+			"origin": [8, 11.35, 9.75],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				{
+					"name": "group",
+					"origin": [8, 7.85, 9.75],
+					"scope": 0,
+					"color": 0,
+					"children": [3, 4, 5]
+				}
+			]
+		}
+	]
+}

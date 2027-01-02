@@ -1,0 +1,8 @@
+{
+  "colormap": "westerosblocks:sand",
+  "targets": [
+    "minecraft:sand",
+    "westerosblocks:desert_sand",
+    "westerosblocks:sand_stones"
+  ]
+}

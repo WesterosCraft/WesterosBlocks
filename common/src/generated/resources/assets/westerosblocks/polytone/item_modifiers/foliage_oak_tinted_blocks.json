@@ -1,0 +1,7 @@
+{
+  "colormap": "westerosblocks:foliage_oak",
+  "targets": [
+    "minecraft:oak_leaves",
+    "westerosblocks:oak_hedge"
+  ]
+}

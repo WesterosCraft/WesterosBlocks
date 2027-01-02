@@ -1,0 +1,77 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made by Thamus_Knoward with Blockbench, a free, modern block model editor by JannisX11",
+	"textures": {
+		"1": "westerosblocks:block/organ_jar/jar",
+		"4": "westerosblocks:block/organ_jar/fetus",
+		"particle": "westerosblocks:block/organ_jar/eyeball"
+	},
+	"elements": [
+		{
+			"name": "Body",
+			"from": [4, 1, 4],
+			"to": [12, 13, 12],
+			"faces": {
+				"north": {"uv": [0, 3, 8, 15], "texture": "#1"},
+				"east": {"uv": [0, 3, 8, 15], "texture": "#1"},
+				"south": {"uv": [0, 3, 8, 15], "texture": "#1"},
+				"west": {"uv": [0, 3, 8, 15], "texture": "#1"},
+				"up": {"uv": [8, 8, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Bottom",
+			"from": [4, 0, 4],
+			"to": [12, 1, 12],
+			"faces": {
+				"north": {"uv": [0, 15, 8, 16], "texture": "#1"},
+				"east": {"uv": [0, 15, 8, 16], "texture": "#1"},
+				"south": {"uv": [0, 15, 8, 16], "texture": "#1"},
+				"west": {"uv": [0, 15, 8, 16], "texture": "#1"},
+				"down": {"uv": [8, 8, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Lid",
+			"from": [4.5, 13, 4.5],
+			"to": [11.5, 14, 11.5],
+			"faces": {
+				"north": {"uv": [0, 0, 7, 1], "texture": "#1"},
+				"east": {"uv": [0, 0, 7, 1], "texture": "#1"},
+				"south": {"uv": [0, 0, 7, 1], "texture": "#1"},
+				"west": {"uv": [0, 0, 7, 1], "texture": "#1"},
+				"up": {"uv": [9, 0, 16, 7], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Organ",
+			"from": [2.5, 1, 8.5],
+			"to": [12.5, 13, 8.5],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 7, 8.5]},
+			"faces": {
+				"north": {"uv": [2, 1, 12, 13], "texture": "#4"},
+				"south": {"uv": [2, 1, 12, 13], "texture": "#4"}
+			}
+		},
+		{
+			"name": "Organ",
+			"from": [3.5, 1, 8],
+			"to": [13.5, 13, 8],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 7, 8.5]},
+			"faces": {
+				"north": {"uv": [2, 1, 12, 13], "texture": "#4"},
+				"south": {"uv": [2, 1, 12, 13], "texture": "#4"}
+			}
+		},
+		{
+			"name": "water_bottom",
+			"from": [4.5, 1.5, 4.5],
+			"to": [11.5, 1.5, 11.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.5, 1.5, -0.5]},
+			"faces": {
+				"up": {"uv": [9, 9, 16, 16], "texture": "#4"},
+				"down": {"uv": [9, 9, 16, 16], "texture": "#4"}
+			}
+		}
+	]
+}

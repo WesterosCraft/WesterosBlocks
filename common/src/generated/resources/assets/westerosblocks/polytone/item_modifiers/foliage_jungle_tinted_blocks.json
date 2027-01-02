@@ -1,0 +1,7 @@
+{
+  "colormap": "westerosblocks:foliage_jungle",
+  "targets": [
+    "minecraft:jungle_leaves",
+    "westerosblocks:jungle_hedge"
+  ]
+}

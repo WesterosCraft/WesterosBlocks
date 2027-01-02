@@ -1,0 +1,7 @@
+{
+  "colormap": "westerosblocks:birch",
+  "targets": [
+    "minecraft:birch_leaves",
+    "westerosblocks:birch_hedge"
+  ]
+}

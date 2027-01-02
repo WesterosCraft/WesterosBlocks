@@ -1,0 +1,7 @@
+{
+  "colormap": "westerosblocks:pine",
+  "targets": [
+    "minecraft:spruce_leaves",
+    "westerosblocks:spruce_hedge"
+  ]
+}

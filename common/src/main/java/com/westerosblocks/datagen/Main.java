@@ -44,6 +44,7 @@ public final class Main {
         }
         TagGenerator.generate(definitions, GENERATORS.keySet(), output);
         LangGenerator.generate(definitions, output);
+        PolytoneGenerator.generate(definitions, GENERATORS.keySet(), output);
         return output;
     }
 

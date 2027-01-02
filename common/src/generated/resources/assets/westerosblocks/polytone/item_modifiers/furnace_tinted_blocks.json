@@ -1,0 +1,6 @@
+{
+  "colormap": "westerosblocks:furnace",
+  "targets": [
+    "minecraft:furnace"
+  ]
+}

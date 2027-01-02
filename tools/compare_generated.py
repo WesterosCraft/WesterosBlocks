@@ -99,6 +99,22 @@ def main():
             rel = os.path.relpath(os.path.join(folder, name), new)
             if not os.path.exists(os.path.join(old, rel)):
                 note(rel, "tag is not in the reference")
+    # Polytone modifiers, cut down the same way. A file whose blocks are all still to come is absent.
+    poly = os.path.join(NS, "polytone")
+    seen = set()
+    for root in (old, new):
+        for folder, _, files in os.walk(os.path.join(root, poly)):
+            seen.update(os.path.relpath(os.path.join(folder, n), root) for n in files)
+    for rel in sorted(seen):
+        want = None
+        if os.path.exists(os.path.join(old, rel)):
+            want = load(os.path.join(old, rel))
+            want["targets"] = [t for t in want["targets"] if not t.startswith("westerosblocks:") or t in made]
+            if not want["targets"]:
+                want = None
+        have = load(os.path.join(new, rel)) if os.path.exists(os.path.join(new, rel)) else None
+        if want != have:
+            note(rel, "Polytone modifier differs")
     lang = "assets/westerosblocks/lang/en_us.json"
     if os.path.exists(os.path.join(new, lang)) and load(os.path.join(old, lang)) != load(os.path.join(new, lang)):
         note(lang, "names differ")

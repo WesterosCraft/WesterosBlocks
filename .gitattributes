@@ -15,3 +15,5 @@
 *.jks binary
 *.ogg binary
 *.gz binary
+*.properties text eol=lf
+*.mcmeta text eol=lf
