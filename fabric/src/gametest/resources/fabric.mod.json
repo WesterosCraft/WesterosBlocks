@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "id": "westerosblocks-gametest",
+    "version": "1.0.0",
+    "name": "WesterosBlocks game tests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": ["com.westerosblocks.fabric.gametest.WesterosBlocksGameTests"]
+    },
+    "depends": {
+        "westerosblocks": "*"
+    }
+}

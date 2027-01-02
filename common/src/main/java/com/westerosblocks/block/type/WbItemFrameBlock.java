@@ -101,7 +101,7 @@ public class WbItemFrameBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!player.getAbilities().instabuild) {
+        if (!player.isCreative()) {
             return InteractionResult.PASS;
         }
         if (!(level.getBlockEntity(pos) instanceof WbItemFrameBlockEntity frame) || !frame.item().isEmpty()
@@ -118,7 +118,7 @@ public class WbItemFrameBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
-        if (!player.getAbilities().instabuild
+        if (!player.isCreative()
                 || !(level.getBlockEntity(pos) instanceof WbItemFrameBlockEntity frame) || frame.item().isEmpty()) {
             return InteractionResult.PASS;
         }
@@ -136,7 +136,7 @@ public class WbItemFrameBlock extends Block implements EntityBlock {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (player.getAbilities().instabuild && level.getBlockEntity(pos) instanceof WbItemFrameBlockEntity frame) {
+        if (player.isCreative() && level.getBlockEntity(pos) instanceof WbItemFrameBlockEntity frame) {
             frame.clearSilently();
         }
         return super.playerWillDestroy(level, pos, state, player);

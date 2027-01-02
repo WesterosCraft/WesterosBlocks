@@ -9,6 +9,17 @@ dependencies {
     implementation("maven.modrinth:azurelib:${azurelib_fabric_file}")
 }
 
+// Game tests live in src/gametest and run in a real server as part of `gradlew build`.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'westerosblocks-gametest'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
+
 loom {
     def aw = project(':common').file("src/main/resources/${mod_id}.classtweaker")
     if (aw.exists()) {
