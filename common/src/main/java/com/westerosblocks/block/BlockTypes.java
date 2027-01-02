@@ -1,9 +1,14 @@
 package com.westerosblocks.block;
 
+import com.westerosblocks.block.type.WbBeaconBlock;
 import com.westerosblocks.block.type.WbCuboidBlock;
 import com.westerosblocks.block.type.WbCuboidNsewBlock;
 import com.westerosblocks.block.type.WbCuboidNsewStackBlock;
+import com.westerosblocks.block.type.WbFenceGateBlock;
+import com.westerosblocks.block.type.WbFlowerPotBlock;
 import com.westerosblocks.block.type.WbLayerBlock;
+import com.westerosblocks.block.type.WbSandBlock;
+import com.westerosblocks.block.type.WbSoulSandBlock;
 import com.westerosblocks.block.type.WbPlantBlock;
 import com.westerosblocks.block.type.WbWebBlock;
 import com.westerosblocks.block.type.WbFenceBlock;
@@ -59,6 +64,11 @@ public final class BlockTypes {
         add("plant", WbPlantBlock::new, WbPlantBlock::settings);
         add("web", WbWebBlock::new, WbWebBlock::settings);
         add("layer", WbLayerBlock::new, WbLayerBlock::settings);
+        add("flowerpot", WbFlowerPotBlock::new);
+        add("fencegate", WbFenceGateBlock::new);
+        add("sand", WbSandBlock::new);
+        add("soul-sand", WbSoulSandBlock::new);
+        add("beacon", WbBeaconBlock::new, WbCuboidBlock::settings);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 
