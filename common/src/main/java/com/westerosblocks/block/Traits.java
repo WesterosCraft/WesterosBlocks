@@ -94,6 +94,10 @@ public final class Traits {
         }
     }
 
+    public boolean toggleOnUse() {
+        return toggleOnUse;
+    }
+
     public StateProperty state() {
         return state;
     }

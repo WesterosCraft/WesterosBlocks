@@ -2,7 +2,10 @@ package com.westerosblocks.block;
 
 import com.westerosblocks.block.type.WbBeaconBlock;
 import com.westerosblocks.block.type.WbCuboidBlock;
+import com.westerosblocks.block.type.WbCuboidNeBlock;
 import com.westerosblocks.block.type.WbCuboidNsewBlock;
+import com.westerosblocks.block.type.WbCuboidNsewudBlock;
+import com.westerosblocks.block.type.WbCuboidTurnBlock;
 import com.westerosblocks.block.type.WbCuboidNsewStackBlock;
 import com.westerosblocks.block.type.WbFenceGateBlock;
 import com.westerosblocks.block.type.WbFlowerPotBlock;
@@ -69,6 +72,10 @@ public final class BlockTypes {
         add("sand", WbSandBlock::new);
         add("soul-sand", WbSoulSandBlock::new);
         add("beacon", WbBeaconBlock::new, WbCuboidBlock::settings);
+        add("cuboid-ne", WbCuboidNeBlock::new, WbCuboidNeBlock::settings);
+        add("cuboid-nsewud", WbCuboidNsewudBlock::new, WbCuboidBlock::settings);
+        add("cuboid-16way", WbCuboidTurnBlock::sixteenWay, WbCuboidBlock::settings);
+        add("cuboid-8way", WbCuboidTurnBlock::eightWay, WbCuboidBlock::settings);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 

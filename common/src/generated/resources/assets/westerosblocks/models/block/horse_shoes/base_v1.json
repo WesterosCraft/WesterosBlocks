@@ -1,0 +1,96 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/cuboid_block/horseshoes",
+    "txt0": "westerosblocks:block/cuboid_block/horseshoes",
+    "txt1": "westerosblocks:block/cuboid_block/horseshoes",
+    "txt2": "westerosblocks:block/cuboid_block/horseshoes",
+    "txt3": "westerosblocks:block/cuboid_block/horseshoes",
+    "txt4": "westerosblocks:block/cuboid_block/horseshoes",
+    "txt5": "westerosblocks:block/cuboid_block/horseshoes"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "to": [
+        16.0,
+        0.624,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt1"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            15.376,
+            16.0,
+            15.52
+          ],
+          "texture": "#txt2",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.376,
+            16.0,
+            15.52
+          ],
+          "texture": "#txt3",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.376,
+            16.0,
+            15.52
+          ],
+          "texture": "#txt4",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.376,
+            16.0,
+            15.52
+          ],
+          "texture": "#txt5",
+          "cullface": "east"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 0.0,
+        "rescale": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "axis=x,state=clothes1": {
+      "model": "westerosblocks:block/clothesline/clothes1_v1"
+    },
+    "axis=x,state=clothes2": {
+      "model": "westerosblocks:block/clothesline/clothes2_v1"
+    },
+    "axis=x,state=clothes3": {
+      "model": "westerosblocks:block/clothesline/clothes3_v1"
+    },
+    "axis=x,state=random": [
+      {
+        "model": "westerosblocks:block/clothesline/random_v1"
+      },
+      {
+        "model": "westerosblocks:block/clothesline/random_v2"
+      },
+      {
+        "model": "westerosblocks:block/clothesline/random_v3"
+      }
+    ],
+    "axis=z,state=clothes1": {
+      "model": "westerosblocks:block/clothesline/clothes1_v1",
+      "y": 90
+    },
+    "axis=z,state=clothes2": {
+      "model": "westerosblocks:block/clothesline/clothes2_v1",
+      "y": 90
+    },
+    "axis=z,state=clothes3": {
+      "model": "westerosblocks:block/clothesline/clothes3_v1",
+      "y": 90
+    },
+    "axis=z,state=random": [
+      {
+        "model": "westerosblocks:block/clothesline/random_v1",
+        "y": 90
+      },
+      {
+        "model": "westerosblocks:block/clothesline/random_v2",
+        "y": 90
+      },
+      {
+        "model": "westerosblocks:block/clothesline/random_v3",
+        "y": 90
+      }
+    ]
+  }
+}

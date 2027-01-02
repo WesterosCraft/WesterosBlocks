@@ -49,6 +49,27 @@ public record Cuboid(double xMin, double xMax, double yMin, double yMax, double 
         }
     }
 
+    /** This cuboid turned three quarter turns about the vertical axis, textures carried along. */
+    public Cuboid turnedY270() {
+        int[] from = {0, 1, 5, 4, 2, 3};
+        int[] textures = null;
+        if (sideTextures != null) {
+            textures = new int[6];
+            for (int i = 0; i < 6; i++) {
+                textures[i] = sideTextures[from[i]];
+            }
+        }
+        boolean[] untinted = null;
+        if (noTint != null) {
+            untinted = new boolean[6];
+            for (int i = 0; i < 6; i++) {
+                untinted[i] = noTint[from[i]];
+            }
+        }
+        return new Cuboid(zMin, zMax, yMin, yMax, 1.0 - xMax, 1.0 - xMin, textures,
+                new int[] {90, 270, 0, 0, 0, 0}, untinted, shape);
+    }
+
     /** The same cuboid moved up so its top is the top of the block. */
     public Cuboid atTop() {
         return new Cuboid(xMin, xMax, 1.0 - (yMax - yMin), 1.0, zMin, zMax, sideTextures, sideRotations, noTint, shape);

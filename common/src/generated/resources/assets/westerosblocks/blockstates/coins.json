@@ -1,0 +1,92 @@
+{
+  "variants": {
+    "axis=x,state=coins1": {
+      "model": "westerosblocks:block/coins/coins1_v1"
+    },
+    "axis=x,state=coins2": {
+      "model": "westerosblocks:block/coins/coins2_v1"
+    },
+    "axis=x,state=coins3": {
+      "model": "westerosblocks:block/coins/coins3_v1"
+    },
+    "axis=x,state=coins4": {
+      "model": "westerosblocks:block/coins/coins4_v1"
+    },
+    "axis=x,state=coins5": {
+      "model": "westerosblocks:block/coins/coins5_v1"
+    },
+    "axis=x,state=coins6": {
+      "model": "westerosblocks:block/coins/coins6_v1"
+    },
+    "axis=x,state=random": [
+      {
+        "model": "westerosblocks:block/coins/random_v1"
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v2"
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v3"
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v4"
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v5"
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v6"
+      }
+    ],
+    "axis=z,state=coins1": {
+      "model": "westerosblocks:block/coins/coins1_v1",
+      "y": 90
+    },
+    "axis=z,state=coins2": {
+      "model": "westerosblocks:block/coins/coins2_v1",
+      "y": 90
+    },
+    "axis=z,state=coins3": {
+      "model": "westerosblocks:block/coins/coins3_v1",
+      "y": 90
+    },
+    "axis=z,state=coins4": {
+      "model": "westerosblocks:block/coins/coins4_v1",
+      "y": 90
+    },
+    "axis=z,state=coins5": {
+      "model": "westerosblocks:block/coins/coins5_v1",
+      "y": 90
+    },
+    "axis=z,state=coins6": {
+      "model": "westerosblocks:block/coins/coins6_v1",
+      "y": 90
+    },
+    "axis=z,state=random": [
+      {
+        "model": "westerosblocks:block/coins/random_v1",
+        "y": 90
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v2",
+        "y": 90
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v3",
+        "y": 90
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v4",
+        "y": 90
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v5",
+        "y": 90
+      },
+      {
+        "model": "westerosblocks:block/coins/random_v6",
+        "y": 90
+      }
+    ]
+  }
+}

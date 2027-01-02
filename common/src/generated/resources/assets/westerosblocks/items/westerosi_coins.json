@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "westerosblocks:block/custom/westerosi_coins/coins_v1"
+  }
+}

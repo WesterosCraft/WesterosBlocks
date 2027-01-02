@@ -1,0 +1,158 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/sign_block/sign_bottom",
+    "txt0": "westerosblocks:block/sign_block/sign_bottom",
+    "txt1": "westerosblocks:block/sign_block/sign_top",
+    "txt2": "westerosblocks:block/profession_sign_base/cobbler",
+    "txt3": "westerosblocks:block/profession_sign_base/sign_cut2",
+    "txt4": "westerosblocks:block/transparent",
+    "txt5": "westerosblocks:block/transparent"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        7.2
+      ],
+      "to": [
+        16.0,
+        16.0,
+        8.8
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            7.2,
+            16.0,
+            8.8
+          ],
+          "texture": "#txt4",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            7.2,
+            16.0,
+            8.8
+          ],
+          "texture": "#txt4",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt2"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt2"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            0.0,
+            8.8,
+            16.0
+          ],
+          "texture": "#txt4",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            7.2,
+            0.0,
+            8.8,
+            16.0
+          ],
+          "texture": "#txt4",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        7.36
+      ],
+      "to": [
+        16.0,
+        16.0,
+        8.64
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            7.3599997,
+            16.0,
+            8.639999
+          ],
+          "texture": "#txt0",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            7.36,
+            16.0,
+            8.64
+          ],
+          "texture": "#txt1",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt3"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt3"
+        },
+        "west": {
+          "uv": [
+            7.36,
+            0.0,
+            8.64,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            7.3599997,
+            0.0,
+            8.639999,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

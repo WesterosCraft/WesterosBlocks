@@ -48,6 +48,11 @@ public class CuboidGenerator implements BlockGenerator {
         return "";
     }
 
+    /** The turn built into a state's models, in degrees. Null for none. */
+    protected Float modelRotation(StateDefinition state) {
+        return state.rotYOffsetOrNull() != null ? state.rotYOffsetOrNull().floatValue() : null;
+    }
+
     /** Writes every model of the block and returns the models of each state, in state order. */
     protected final Map<String, List<Choice>> models(BlockDefinition block, Assets assets) {
         boolean manyStates = block.states().size() > 1;
@@ -75,7 +80,7 @@ public class CuboidGenerator implements BlockGenerator {
                 boolean stateCuboids = state.cuboids() != null && !state.cuboids().isEmpty();
                 if (CuboidModels.hasCuboids(block) || stateCuboids) {
                     List<Cuboid> boxes = cuboids(block) != null ? cuboids(block) : block.cuboids();
-                    Float rotation = state.rotYOffsetOrNull() != null ? state.rotYOffsetOrNull().floatValue() : null;
+                    Float rotation = modelRotation(state);
                     CuboidModels.write(assets, id, block, textures, boxes, rotation);
                 } else if (textures.size() == 1) {
                     assets.model(id, "minecraft:block/cube_all", Map.of("all", Assets.textureId(textures.getFirst())));
