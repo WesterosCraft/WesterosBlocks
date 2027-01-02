@@ -1,17 +1,8 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "builtin/entity",
   "texture_size": [
     64,
     64
-  ],
-  "overrides": [
-    {
-      "predicate": {
-        "blocking": 1
-      },
-      "model": "westerosblocks:item/greyjoy_round_shield_blocking"
-    }
   ],
   "display": {
     "thirdperson_righthand": {

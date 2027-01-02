@@ -21,6 +21,9 @@ dependencies {
     // Fabric and NeoForge both bundle MixinExtras, so it is safe to use it in common
     compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.3'))
 
+    // AzureLib draws the big door and the shields. Its API is the same on both loaders.
+    compileOnly("maven.modrinth:azurelib:${azurelib_neoforge_file}")
+
     // The definition code is plain Java and Gson, so its tests run without the game
     testImplementation 'com.google.code.gson:gson:2.13.2'
     testImplementation platform('org.junit:junit-bom:5.13.4')

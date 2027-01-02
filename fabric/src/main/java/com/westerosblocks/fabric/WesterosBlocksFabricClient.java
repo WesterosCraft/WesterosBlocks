@@ -10,5 +10,6 @@ public final class WesterosBlocksFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         ModRenderers.entities(EntityRendererRegistry::register);
         ModRenderers.blockEntities(BlockEntityRenderers::register);
+        ModRenderers.items();
     }
 }

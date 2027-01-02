@@ -1,7 +1,10 @@
 package com.westerosblocks.client;
 
 import com.westerosblocks.block.ModBlockEntities;
+import com.westerosblocks.block.entity.WbBigDoorBlockEntity;
 import com.westerosblocks.block.entity.WbItemFrameBlockEntity;
+import com.westerosblocks.item.ModItems;
+import mod.azure.azurelib.render.item.AzItemRendererRegistry;
 import com.westerosblocks.entity.ModEntities;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -31,6 +34,17 @@ public final class ModRenderers {
     public static void blockEntities(BlockEntityRegistry registry) {
         for (BlockEntityType<WbItemFrameBlockEntity> type : ModBlockEntities.<WbItemFrameBlockEntity>ofBlockType("item-frame")) {
             registry.register(type, ItemFrameRenderer::new);
+        }
+        for (BlockEntityType<WbBigDoorBlockEntity> type : ModBlockEntities.<WbBigDoorBlockEntity>ofBlockType("bigdoor")) {
+            registry.register(type, BigDoorRenderer::new);
+        }
+    }
+
+    /** Hands the shields to AzureLib, which draws them wherever an item is shown. */
+    public static void items() {
+        for (int i = 0; i < ModItems.SHIELD_NAMES.size(); i++) {
+            String name = ModItems.SHIELD_NAMES.get(i);
+            AzItemRendererRegistry.register(ModItems.SHIELDS.get(i).get(), () -> new ShieldRenderer(name));
         }
     }
 

@@ -14,6 +14,7 @@ public final class WesterosBlocksNeoForgeClient {
                 event -> {
                     ModRenderers.entities(event::registerEntityRenderer);
                     ModRenderers.blockEntities(event::registerBlockEntityRenderer);
+                    ModRenderers.items();
                 });
     }
 }

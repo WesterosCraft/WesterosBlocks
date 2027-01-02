@@ -1,14 +1,5 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "builtin/entity",
-  "overrides": [
-    {
-      "predicate": {
-        "blocking": 1
-      },
-      "model": "westerosblocks:item/hedge_knight_heater_shield_blocking"
-    }
-  ],
   "textures": {
     "particle": "westerosblocks:item/hedge_knight_heater_shield"
   },

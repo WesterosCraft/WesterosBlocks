@@ -39,6 +39,10 @@ neoForge {
     }
 }
 
+dependencies {
+    implementation("maven.modrinth:azurelib:${azurelib_neoforge_file}")
+}
+
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 // Implement mcgradleconventions loader attribute
