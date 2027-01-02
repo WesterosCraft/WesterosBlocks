@@ -1,0 +1,18 @@
+{
+  "parent": "westerosblocks:block/tinted/cube_overlay",
+  "textures": {
+    "down": "westerosblocks:block/snowy_grass/all1",
+    "down_ov": "westerosblocks:block/snowy_grass_medium/snow1",
+    "east": "westerosblocks:block/snowy_grass/all1",
+    "east_ov": "westerosblocks:block/snowy_grass_medium/snow1",
+    "north": "westerosblocks:block/snowy_grass/all1",
+    "north_ov": "westerosblocks:block/snowy_grass_medium/snow1",
+    "particle": "westerosblocks:block/snowy_grass/all1",
+    "south": "westerosblocks:block/snowy_grass/all1",
+    "south_ov": "westerosblocks:block/snowy_grass_medium/snow1",
+    "up": "westerosblocks:block/snowy_grass/all1",
+    "up_ov": "westerosblocks:block/snowy_grass_medium/snow1",
+    "west": "westerosblocks:block/snowy_grass/all1",
+    "west_ov": "westerosblocks:block/snowy_grass_medium/snow1"
+  }
+}

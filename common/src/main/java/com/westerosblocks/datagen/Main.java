@@ -1,6 +1,9 @@
 package com.westerosblocks.datagen;
 
+import com.westerosblocks.datagen.type.ConnectorGenerator;
+import com.westerosblocks.datagen.type.SlabGenerator;
 import com.westerosblocks.datagen.type.SolidGenerator;
+import com.westerosblocks.datagen.type.StairGenerator;
 import com.westerosblocks.definition.BlockDefinition;
 import com.westerosblocks.definition.Definitions;
 
@@ -19,6 +22,10 @@ public final class Main {
 
     static {
         GENERATORS.put("solid", new SolidGenerator());
+        GENERATORS.put("slab", new SlabGenerator());
+        GENERATORS.put("stair", new StairGenerator());
+        GENERATORS.put("wall", new ConnectorGenerator(true));
+        GENERATORS.put("fence", new ConnectorGenerator(false));
     }
 
     private Main() {

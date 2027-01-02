@@ -1,0 +1,9 @@
+{
+  "parent": "westerosblocks:block/untinted/stairs",
+  "textures": {
+    "bottom": "westerosblocks:block/fieldstone/pink_sandstone_8/all",
+    "particle": "westerosblocks:block/fieldstone/pink_sandstone_8/all",
+    "side": "westerosblocks:block/fieldstone/pink_sandstone_8/all",
+    "top": "westerosblocks:block/fieldstone/pink_sandstone_8/all"
+  }
+}

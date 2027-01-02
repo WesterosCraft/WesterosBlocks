@@ -7,7 +7,8 @@ For every block that has a blockstate file in the new output it compares:
   - the blockstate file (variant keys are compared with their parts sorted),
   - every model under models/block/<block>/,
   - the item: 1.21.1 wrote models/item/<block>.json with a parent; Minecraft 26.1 wants
-    items/<block>.json naming a model. The two must name the same model.
+    items/<block>.json naming a model. The two must name the same model; when the item has
+    a model of its own (models/item/<block>.json), that file must be identical.
 Blocks with no blockstate in the new output are counted, not listed, so the tool is useful
 while generators are still being written. Exit code 1 on any difference.
 """
@@ -71,6 +72,10 @@ def main():
             parent = load(old_item).get("parent")
             if not os.path.exists(new_item):
                 note(block, "item definition missing")
+            elif load(new_item)["model"].get("model") == f"westerosblocks:item/{block}":
+                own = os.path.join(new, NS, "models/item", block + ".json")
+                if not os.path.exists(own) or load(own) != load(old_item):
+                    note(block, "item model differs")
             elif parent is not None and load(new_item)["model"].get("model") != parent:
                 note(block, f"item shows {load(new_item)['model'].get('model')}, reference {parent}")
             elif parent is None:

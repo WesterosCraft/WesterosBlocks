@@ -1,0 +1,106 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/cut/post_v1"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/cut/side_v1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/cut/side_v1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/cut/side_v1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/cut/side_v1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/base/post_v1"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/base/side_v1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/base/side_v1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/base/side_v1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/oak_jungle_vertical_stripped_log_fence/base/side_v1",
+        "y": 270,
+        "uvlock": true
+      }
+    }
+  ]
+}

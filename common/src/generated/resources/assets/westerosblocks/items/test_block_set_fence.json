@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "westerosblocks:item/test_block_set_fence"
+  }
+}

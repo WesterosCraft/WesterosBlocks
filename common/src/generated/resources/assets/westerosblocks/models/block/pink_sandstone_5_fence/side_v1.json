@@ -1,0 +1,9 @@
+{
+  "parent": "westerosblocks:block/untinted/fence_side",
+  "textures": {
+    "bottom": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "particle": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "side": "westerosblocks:block/fieldstone/pink_sandstone_5/all",
+    "top": "westerosblocks:block/fieldstone/pink_sandstone_5/all"
+  }
+}

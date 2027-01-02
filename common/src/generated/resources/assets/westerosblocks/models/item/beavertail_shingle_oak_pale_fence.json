@@ -1,0 +1,9 @@
+{
+  "parent": "westerosblocks:block/untinted/fence_inventory",
+  "textures": {
+    "bottom": "westerosblocks:block/roofing/beavertail/oak_pale",
+    "particle": "westerosblocks:block/roofing/beavertail/oak_pale",
+    "side": "westerosblocks:block/roofing/beavertail/oak_pale",
+    "top": "westerosblocks:block/roofing/beavertail/oak_pale"
+  }
+}

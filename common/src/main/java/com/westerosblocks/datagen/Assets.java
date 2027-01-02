@@ -8,6 +8,7 @@ import com.westerosblocks.definition.StateDefinition;
 import com.westerosblocks.definition.TextureSet;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -99,9 +100,43 @@ public final class Assets {
         return out;
     }
 
+    /**
+     * The face textures of a six-sided model from a texture list ordered bottom, top, north,
+     * south, east, west. A shorter list repeats its last entry.
+     */
+    public static Map<String, String> sixFaces(List<String> textures) {
+        Map<String, String> map = new LinkedHashMap<>();
+        map.put("down", textureId(texture(textures, 0)));
+        map.put("up", textureId(texture(textures, 1)));
+        map.put("north", textureId(texture(textures, 2)));
+        map.put("south", textureId(texture(textures, 3)));
+        map.put("east", textureId(texture(textures, 4)));
+        map.put("west", textureId(texture(textures, 5)));
+        map.put("particle", map.get("down"));
+        return map;
+    }
+
+    /** Adds the six overlay faces. Overlay lists are ordered bottom, top, north, south, west, east. */
+    public static void addOverlay(Map<String, String> map, List<String> overlay) {
+        map.put("down_ov", textureId(texture(overlay, 0)));
+        map.put("up_ov", textureId(texture(overlay, 1)));
+        map.put("north_ov", textureId(texture(overlay, 2)));
+        map.put("south_ov", textureId(texture(overlay, 3)));
+        map.put("west_ov", textureId(texture(overlay, 4)));
+        map.put("east_ov", textureId(texture(overlay, 5)));
+    }
+
     public void model(String id, String parent, Map<String, String> textures) {
+        model(id, parent, textures, true);
+    }
+
+    /** @param ambientOcclusion {@code false} writes {@code "ambientocclusion": false} into the model */
+    public void model(String id, String parent, Map<String, String> textures, boolean ambientOcclusion) {
         JsonObject json = new JsonObject();
         json.addProperty("parent", parent);
+        if (!ambientOcclusion) {
+            json.addProperty("ambientocclusion", false);
+        }
         if (!textures.isEmpty()) {
             JsonObject map = new JsonObject();
             new TreeMap<>(textures).forEach(map::addProperty);
@@ -135,6 +170,39 @@ public final class Assets {
         JsonObject json = new JsonObject();
         json.add("variants", map);
         output.put("assets/" + NAMESPACE + "/blockstates/" + block.name() + ".json", json);
+    }
+
+    /** One entry of a {@code multipart} blockstate file: the models drawn when every condition holds. */
+    public record Part(Map<String, String> when, List<Variant> apply) {
+    }
+
+    /** A {@code multipart} blockstate file. A part with no conditions is always drawn. */
+    public void multipart(BlockDefinition block, List<Part> parts) {
+        JsonArray array = new JsonArray();
+        for (Part part : parts) {
+            JsonObject entry = new JsonObject();
+            if (!part.when().isEmpty()) {
+                JsonObject when = new JsonObject();
+                part.when().forEach(when::addProperty);
+                entry.add("when", when);
+            }
+            if (part.apply().size() == 1) {
+                entry.add("apply", part.apply().getFirst().toJson());
+            } else {
+                JsonArray apply = new JsonArray();
+                part.apply().forEach(variant -> apply.add(variant.toJson()));
+                entry.add("apply", apply);
+            }
+            array.add(entry);
+        }
+        JsonObject json = new JsonObject();
+        json.add("multipart", array);
+        output.put("assets/" + NAMESPACE + "/blockstates/" + block.name() + ".json", json);
+    }
+
+    /** {@code westerosblocks:item/<block>}: a model made only for the block's item. */
+    public static String itemModelId(BlockDefinition block) {
+        return NAMESPACE + ":item/" + block.name();
     }
 
     /** The item definition for a block's item, drawing it as one of the block's models. */

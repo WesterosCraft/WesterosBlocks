@@ -1,0 +1,194 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "true",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/post_v1"
+      }
+    },
+    {
+      "when": {
+        "north": "low",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_v1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "north": "tall",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_tall_v1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "low",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_v1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "tall",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_tall_v1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "low",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_v1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "tall",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_tall_v1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "low",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_v1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "tall",
+        "state": "cut"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/cut/side_tall_v1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/post_v1"
+      }
+    },
+    {
+      "when": {
+        "north": "low",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_v1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "north": "tall",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_tall_v1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "low",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_v1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "tall",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_tall_v1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "low",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_v1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "tall",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_tall_v1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "low",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_v1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "tall",
+        "state": "base"
+      },
+      "apply": {
+        "model": "westerosblocks:block/grey_wood_wall/base/side_tall_v1",
+        "y": 270,
+        "uvlock": true
+      }
+    }
+  ]
+}
