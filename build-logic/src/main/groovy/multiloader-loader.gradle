@@ -39,3 +39,21 @@ tasks.named('sourcesJar', Jar) {
     dependsOn(configurations.commonResources)
     from(configurations.commonResources)
 }
+
+// The generated blockstates, models, names and tags live in the common project. A jar
+// without them still builds and starts, so make their absence a build failure.
+tasks.named('jar') {
+    doLast {
+        def jar = new java.util.zip.ZipFile(archiveFile.get().asFile)
+        try {
+            ['assets/westerosblocks/lang/en_us.json', 'data/minecraft/tags/block/walls.json',
+             'definitions/WesterosBlocks.json'].each { path ->
+                if (jar.getEntry(path) == null) {
+                    throw new GradleException("${archiveFile.get().asFile.name} is missing ${path}")
+                }
+            }
+        } finally {
+            jar.close()
+        }
+    }
+}

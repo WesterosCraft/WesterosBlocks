@@ -42,7 +42,9 @@ configurations {
 
 artifacts {
     commonJava sourceSets.main.java.sourceDirectories.singleFile
-    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+    // Hand-made resources and the generated ones; the loader projects copy both.
+    commonResources file('src/main/resources')
+    commonResources file('src/generated/resources')
 }
 
 // Implement mcgradleconventions loader attribute
