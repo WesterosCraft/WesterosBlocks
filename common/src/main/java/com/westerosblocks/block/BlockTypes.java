@@ -1,5 +1,6 @@
 package com.westerosblocks.block;
 
+import com.westerosblocks.block.type.WbCuboidBlock;
 import com.westerosblocks.block.type.WbFenceBlock;
 import com.westerosblocks.block.type.WbSlabBlock;
 import com.westerosblocks.block.type.WbSolidBlock;
@@ -23,22 +24,40 @@ public final class BlockTypes {
         Block create(BlockDefinition definition, BlockBehaviour.Properties properties);
     }
 
-    private static final Map<String, Factory> FACTORIES = new LinkedHashMap<>();
-
-    static {
-        FACTORIES.put("solid", WbSolidBlock::new);
-        FACTORIES.put("slab", WbSlabBlock::new);
-        FACTORIES.put("stair", WbStairBlock::new);
-        FACTORIES.put("wall", WbWallBlock::new);
-        FACTORIES.put("fence", WbFenceBlock::new);
+    /** Changes a type makes to the settings every block gets from its definition. */
+    @FunctionalInterface
+    public interface Settings {
+        void apply(BlockDefinition definition, BlockBehaviour.Properties properties);
     }
 
-    /** The factory for a {@code blockType}, or {@code null} while that type is not written yet. */
-    public static Factory get(String type) {
-        return FACTORIES.get(type);
+    public record Type(String id, Factory factory, Settings settings) {
+    }
+
+    private static final Map<String, Type> TYPES = new LinkedHashMap<>();
+
+    private static void add(String id, Factory factory) {
+        add(id, factory, (definition, properties) -> { });
+    }
+
+    private static void add(String id, Factory factory, Settings settings) {
+        TYPES.put(id, new Type(id, factory, settings));
+    }
+
+    static {
+        add("solid", WbSolidBlock::new);
+        add("slab", WbSlabBlock::new);
+        add("stair", WbStairBlock::new);
+        add("wall", WbWallBlock::new);
+        add("fence", WbFenceBlock::new);
+        add("cuboid", WbCuboidBlock::new, WbCuboidBlock::settings);
+    }
+
+    /** The type for a {@code blockType} id, or {@code null} while that type is not written yet. */
+    public static Type get(String id) {
+        return TYPES.get(id);
     }
 
     public static Set<String> ids() {
-        return FACTORIES.keySet();
+        return TYPES.keySet();
     }
 }

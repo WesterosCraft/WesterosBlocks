@@ -11,6 +11,7 @@
     },
     "license": "${license}",
     "environment": "*",
+    "accessWidener": "westerosblocks.classtweaker",
     "entrypoints": {
         "main": ["com.westerosblocks.fabric.WesterosBlocksFabric"]
     },

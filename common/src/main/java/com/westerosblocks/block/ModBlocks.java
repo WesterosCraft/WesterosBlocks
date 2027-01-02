@@ -6,6 +6,7 @@ import com.westerosblocks.platform.Platform;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -22,13 +23,15 @@ public final class ModBlocks {
 
     public static void register(Definitions definitions) {
         for (BlockDefinition def : definitions.all()) {
-            BlockTypes.Factory factory = BlockTypes.get(def.type());
-            if (factory == null) {
+            BlockTypes.Type type = BlockTypes.get(def.type());
+            if (type == null) {
                 UNWRITTEN.merge(def.type(), 1, Integer::sum);
                 continue;
             }
+            BlockBehaviour.Properties settings = BlockSettings.properties(def);
+            type.settings().apply(def, settings);
             Supplier<Block> block = Platform.INSTANCE.registerBlock(def.name(),
-                    properties -> factory.create(def, properties), BlockSettings.properties(def));
+                    properties -> type.factory().create(def, properties), settings);
             Platform.INSTANCE.registerItem(def.name(),
                     properties -> new BlockItem(block.get(), properties),
                     new Item.Properties().useBlockDescriptionPrefix());

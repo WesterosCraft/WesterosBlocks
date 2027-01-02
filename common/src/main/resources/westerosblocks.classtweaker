@@ -1,0 +1,4 @@
+classTweaker v1 official
+
+# Blocks that sit lower on snow, slabs and layers move their model and shape by a function of the state.
+accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties offsetFunction Lnet/minecraft/world/level/block/state/BlockBehaviour$OffsetFunction;
