@@ -2,6 +2,8 @@ package com.westerosblocks.block;
 
 import com.westerosblocks.block.entity.WbFurnaceBlockEntity;
 import com.westerosblocks.block.type.WbBeaconBlock;
+import com.westerosblocks.block.type.WbBenchBlock;
+import com.westerosblocks.block.type.WbChairBlock;
 import com.westerosblocks.block.type.WbArrowSlitBlock;
 import com.westerosblocks.block.type.WbAwningBlock;
 import com.westerosblocks.block.type.WbBalconyBlock;
@@ -159,6 +161,8 @@ public final class BlockTypes {
         add("awning", WbAwningBlock::new);
         add("balcony", WbBalconyBlock::new);
         add("talldoor", WbTallDoorBlock::new, WbTallDoorBlock::settings);
+        add("chair", WbChairBlock::new);
+        add("bench", WbBenchBlock::new);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 

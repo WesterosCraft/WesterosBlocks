@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
@@ -45,6 +47,9 @@ public interface Platform {
     /** Registers a block entity type that belongs to one block. */
     <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String name, BlockEntityFactory<T> factory,
             Supplier<? extends Block> block);
+
+    /** Registers an entity type. The platform sets the type's id when it builds it. */
+    <T extends Entity> Supplier<EntityType<T>> registerEntity(String name, EntityType.Builder<T> builder);
 
     /** Registers a creative tab. {@code items} is asked each time the game fills the tab. */
     void registerCreativeTab(String name, Component title, Supplier<ItemStack> icon,

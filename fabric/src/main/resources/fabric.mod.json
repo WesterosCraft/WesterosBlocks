@@ -13,7 +13,8 @@
     "environment": "*",
     "accessWidener": "westerosblocks.classtweaker",
     "entrypoints": {
-        "main": ["com.westerosblocks.fabric.WesterosBlocksFabric"]
+        "main": ["com.westerosblocks.fabric.WesterosBlocksFabric"],
+        "client": ["com.westerosblocks.fabric.WesterosBlocksFabricClient"]
     },
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",

@@ -7,6 +7,8 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -25,6 +27,8 @@ public final class NeoForgePlatform implements Platform {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, WesterosBlocks.MOD_ID);
     static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, WesterosBlocks.MOD_ID);
+    static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, WesterosBlocks.MOD_ID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(WesterosBlocks.MOD_ID);
 
     @Override
@@ -50,6 +54,11 @@ public final class NeoForgePlatform implements Platform {
     public <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String name,
             BlockEntityFactory<T> factory, Supplier<? extends Block> block) {
         return BLOCK_ENTITIES.register(name, () -> new BlockEntityType<T>(factory::create, block.get()));
+    }
+
+    @Override
+    public <T extends Entity> Supplier<EntityType<T>> registerEntity(String name, EntityType.Builder<T> builder) {
+        return ENTITIES.register(name, id -> builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     }
 
     @Override
