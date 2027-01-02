@@ -50,6 +50,6 @@ public final class ModRenderers {
 
     public static void entities(EntityRegistry registry) {
         registry.register(ModEntities.SEAT.get(), NoopRenderer::new);
-        registry.register(ModEntities.ROPE.get(), NoopRenderer::new);
+        registry.register(ModEntities.ROPE.get(), RopeRenderer::new);
     }
 }
