@@ -68,6 +68,11 @@ public final class FacingShapes {
         return cuboids == null || cuboids.isEmpty() ? new FacingShapes(Shapes.block()) : new FacingShapes(cuboids, drawnFor);
     }
 
+    /** The shapes of a list of cuboids drawn for {@code drawnFor}; an empty list is a full block. */
+    public static FacingShapes of(List<Cuboid> cuboids, Direction drawnFor) {
+        return cuboids == null || cuboids.isEmpty() ? new FacingShapes(Shapes.block()) : new FacingShapes(cuboids, drawnFor);
+    }
+
     /** The shapes of every state of a block, in state order. */
     public static List<FacingShapes> ofStates(BlockDefinition definition, Direction drawnFor) {
         return definition.states().stream().map(state -> of(state, drawnFor)).toList();

@@ -56,6 +56,10 @@ public class CuboidGenerator implements BlockGenerator {
             String prefix = (manyStates ? state.id() : "base") + nameSuffix();
             List<Choice> choices = new ArrayList<>();
             List<TextureSet> sets = state.randomTextures() == null ? List.of() : state.randomTextures();
+            if (sets.isEmpty() && state.customModel()) {
+                // A hand-made model needs no textures from the definition.
+                choices.add(new Choice(Assets.NAMESPACE + ":block/custom/" + block.name() + "/" + prefix + "_v1", 1));
+            }
             for (int i = 0; i < sets.size(); i++) {
                 String name = prefix + "_v" + (i + 1);
                 int weight = sets.get(i).weight() != null ? sets.get(i).weight() : 1;

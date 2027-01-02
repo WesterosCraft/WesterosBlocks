@@ -1,0 +1,97 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/wood/northern/shutters_alt",
+    "txt0": "westerosblocks:block/wood/northern/shutters_alt",
+    "txt1": "westerosblocks:block/wood/northern/shutters_alt",
+    "txt2": "westerosblocks:block/wood/northern/shutters_alt",
+    "txt3": "westerosblocks:block/wood/northern/shutters_alt",
+    "txt4": "westerosblocks:block/wood/northern/shutters_alt",
+    "txt5": "westerosblocks:block/wood/northern/shutters_alt"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        3.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            13.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            13.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            13.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            13.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "east"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 0.0,
+        "rescale": false
+      }
+    }
+  ]
+}

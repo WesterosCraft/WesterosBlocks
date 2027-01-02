@@ -117,9 +117,13 @@ public class WbCuboidBlock extends Block implements SimpleWaterloggedBlock {
         return Direction.EAST;
     }
 
+    /** Which of the definition's states this block state shows. */
+    protected final int stateIndex(BlockState state) {
+        return traits.state() == null ? 0 : traits.state().getInternalIndex(state.getValue(traits.state()));
+    }
+
     protected VoxelShape shapeFor(BlockState state) {
-        int index = traits.state() == null ? 0 : traits.state().getInternalIndex(state.getValue(traits.state()));
-        VoxelShape shape = shapesByState.get(index).get(shapeFacing(state));
+        VoxelShape shape = shapesByState.get(stateIndex(state)).get(shapeFacing(state));
         return layerSensitive ? LayerSupport.offsetShape(shape, state) : shape;
     }
 

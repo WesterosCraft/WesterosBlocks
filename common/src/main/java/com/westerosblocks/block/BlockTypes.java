@@ -1,6 +1,7 @@
 package com.westerosblocks.block;
 
 import com.westerosblocks.block.type.WbCuboidBlock;
+import com.westerosblocks.block.type.WbCuboidNsewBlock;
 import com.westerosblocks.block.type.WbFenceBlock;
 import com.westerosblocks.block.type.WbSlabBlock;
 import com.westerosblocks.block.type.WbSolidBlock;
@@ -50,6 +51,7 @@ public final class BlockTypes {
         add("wall", WbWallBlock::new);
         add("fence", WbFenceBlock::new);
         add("cuboid", WbCuboidBlock::new, WbCuboidBlock::settings);
+        add("cuboid-nsew", WbCuboidNsewBlock::new, WbCuboidBlock::settings);
     }
 
     /** The type for a {@code blockType} id, or {@code null} while that type is not written yet. */

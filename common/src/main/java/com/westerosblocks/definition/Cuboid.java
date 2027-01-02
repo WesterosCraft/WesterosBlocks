@@ -32,4 +32,46 @@ public record Cuboid(double xMin, double xMax, double yMin, double yMax, double 
         }
         return new Box(minX, maxX, minY, maxY, minZ, maxZ);
     }
+
+    /** A quarter turn about the Z axis, with how the six faces' textures move and turn with it. */
+    public enum Tip {
+        /** East face ends up facing down. */
+        DOWN(new int[] {5, 4, 2, 3, 0, 1}, new int[] {270, 90, 270, 90, 90, 90}),
+        /** East face ends up facing up. */
+        UP(new int[] {4, 5, 2, 3, 1, 0}, new int[] {90, 270, 90, 270, 270, 270});
+
+        private final int[] faceFrom;
+        private final int[] faceTurn;
+
+        Tip(int[] faceFrom, int[] faceTurn) {
+            this.faceFrom = faceFrom;
+            this.faceTurn = faceTurn;
+        }
+    }
+
+    /** The same cuboid moved up so its top is the top of the block. */
+    public Cuboid atTop() {
+        return new Cuboid(xMin, xMax, 1.0 - (yMax - yMin), 1.0, zMin, zMax, sideTextures, sideRotations, noTint, shape);
+    }
+
+    /** This cuboid tipped over, textures carried along. */
+    public Cuboid tipped(Tip tip) {
+        int[] textures = null;
+        if (sideTextures != null) {
+            textures = new int[6];
+            for (int i = 0; i < 6; i++) {
+                textures[i] = sideTextures[tip.faceFrom[i]];
+            }
+        }
+        boolean[] untinted = null;
+        if (noTint != null) {
+            untinted = new boolean[6];
+            for (int i = 0; i < 6; i++) {
+                untinted[i] = noTint[tip.faceFrom[i]];
+            }
+        }
+        return tip == Tip.DOWN
+                ? new Cuboid(yMin, yMax, 1.0 - xMax, 1.0 - xMin, zMin, zMax, textures, tip.faceTurn.clone(), untinted, shape)
+                : new Cuboid(1.0 - yMax, 1.0 - yMin, xMin, xMax, zMin, zMax, textures, tip.faceTurn.clone(), untinted, shape);
+    }
 }

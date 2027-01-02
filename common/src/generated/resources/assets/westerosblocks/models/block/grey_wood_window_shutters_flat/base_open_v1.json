@@ -1,0 +1,103 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/wood/grey/shutters",
+    "txt0": "westerosblocks:block/wood/grey/shutters",
+    "txt1": "westerosblocks:block/wood/grey/shutters",
+    "txt2": "westerosblocks:block/wood/grey/shutters",
+    "txt3": "westerosblocks:block/wood/grey/shutters",
+    "txt4": "westerosblocks:block/wood/grey/shutters",
+    "txt5": "westerosblocks:block/wood/grey/shutters"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        3.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ],
+          "texture": "#txt0",
+          "rotation": 90,
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ],
+          "texture": "#txt0",
+          "rotation": 270,
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            13.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "rotation": 90,
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ],
+          "texture": "#txt0",
+          "rotation": 270,
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "rotation": 270,
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "rotation": 270
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 0.0,
+        "rescale": false
+      }
+    }
+  ]
+}

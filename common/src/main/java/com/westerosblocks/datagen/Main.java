@@ -2,6 +2,7 @@ package com.westerosblocks.datagen;
 
 import com.westerosblocks.datagen.type.ConnectorGenerator;
 import com.westerosblocks.datagen.type.CuboidGenerator;
+import com.westerosblocks.datagen.type.CuboidNsewGenerator;
 import com.westerosblocks.datagen.type.SlabGenerator;
 import com.westerosblocks.datagen.type.SolidGenerator;
 import com.westerosblocks.datagen.type.StairGenerator;
@@ -25,6 +26,7 @@ public final class Main {
         GENERATORS.put("solid", new SolidGenerator());
         GENERATORS.put("slab", new SlabGenerator());
         GENERATORS.put("cuboid", new CuboidGenerator());
+        GENERATORS.put("cuboid-nsew", new CuboidNsewGenerator());
         GENERATORS.put("stair", new StairGenerator());
         GENERATORS.put("wall", new ConnectorGenerator(true));
         GENERATORS.put("fence", new ConnectorGenerator(false));

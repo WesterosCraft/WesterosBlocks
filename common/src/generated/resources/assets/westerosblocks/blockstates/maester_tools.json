@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,state=tools1": {
+      "model": "westerosblocks:block/custom/maester_tools/tools1_v1"
+    },
+    "facing=east,state=tools2": {
+      "model": "westerosblocks:block/custom/maester_tools/tools2_v1"
+    },
+    "facing=east,state=tools3": {
+      "model": "westerosblocks:block/custom/maester_tools/tools3_v1"
+    },
+    "facing=east,state=tools4": {
+      "model": "westerosblocks:block/custom/maester_tools/tools4_v1"
+    },
+    "facing=north,state=tools1": {
+      "model": "westerosblocks:block/custom/maester_tools/tools1_v1",
+      "y": 270
+    },
+    "facing=north,state=tools2": {
+      "model": "westerosblocks:block/custom/maester_tools/tools2_v1",
+      "y": 270
+    },
+    "facing=north,state=tools3": {
+      "model": "westerosblocks:block/custom/maester_tools/tools3_v1",
+      "y": 270
+    },
+    "facing=north,state=tools4": {
+      "model": "westerosblocks:block/custom/maester_tools/tools4_v1",
+      "y": 270
+    },
+    "facing=south,state=tools1": {
+      "model": "westerosblocks:block/custom/maester_tools/tools1_v1",
+      "y": 90
+    },
+    "facing=south,state=tools2": {
+      "model": "westerosblocks:block/custom/maester_tools/tools2_v1",
+      "y": 90
+    },
+    "facing=south,state=tools3": {
+      "model": "westerosblocks:block/custom/maester_tools/tools3_v1",
+      "y": 90
+    },
+    "facing=south,state=tools4": {
+      "model": "westerosblocks:block/custom/maester_tools/tools4_v1",
+      "y": 90
+    },
+    "facing=west,state=tools1": {
+      "model": "westerosblocks:block/custom/maester_tools/tools1_v1",
+      "y": 180
+    },
+    "facing=west,state=tools2": {
+      "model": "westerosblocks:block/custom/maester_tools/tools2_v1",
+      "y": 180
+    },
+    "facing=west,state=tools3": {
+      "model": "westerosblocks:block/custom/maester_tools/tools3_v1",
+      "y": 180
+    },
+    "facing=west,state=tools4": {
+      "model": "westerosblocks:block/custom/maester_tools/tools4_v1",
+      "y": 180
+    }
+  }
+}

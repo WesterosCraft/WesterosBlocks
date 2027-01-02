@@ -1,0 +1,97 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/bark/oak_birch/stripped",
+    "txt0": "westerosblocks:block/bark/oak_birch/stripped",
+    "txt1": "westerosblocks:block/bark/oak_birch/stripped",
+    "txt2": "westerosblocks:block/bark/oak_birch/stripped",
+    "txt3": "westerosblocks:block/bark/oak_birch/stripped",
+    "txt4": "westerosblocks:block/bark/oak_birch/stripped",
+    "txt5": "westerosblocks:block/bark/oak_birch/stripped"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        3.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ],
+          "texture": "#txt1",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt2",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            16.0
+          ],
+          "texture": "#txt3",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt4",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt5"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 0.0,
+        "rescale": false
+      }
+    }
+  ]
+}

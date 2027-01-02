@@ -1,0 +1,97 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/shutter_block/shutters_lannisport",
+    "txt0": "westerosblocks:block/shutter_block/shutters_lannisport",
+    "txt1": "westerosblocks:block/shutter_block/shutters_lannisport",
+    "txt2": "westerosblocks:block/shutter_block/shutters_lannisport",
+    "txt3": "westerosblocks:block/shutter_block/shutters_lannisport",
+    "txt4": "westerosblocks:block/shutter_block/shutters_lannisport",
+    "txt5": "westerosblocks:block/shutter_block/shutters_lannisport"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ],
+          "texture": "#txt0",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ],
+          "texture": "#txt0",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ],
+          "texture": "#txt0",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3.0
+          ],
+          "texture": "#txt0",
+          "cullface": "east"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 0.0,
+        "rescale": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/transparent",
+    "txt0": "westerosblocks:block/transparent",
+    "txt1": "westerosblocks:block/transparent",
+    "txt2": "westerosblocks:block/transparent",
+    "txt3": "westerosblocks:block/transparent",
+    "txt4": "westerosblocks:block/road_marker_block/river_road",
+    "txt5": "westerosblocks:block/road_marker_block/river_road"
+  },
+  "elements": [
+    {
+      "from": [
+        15.376,
+        0.0,
+        0.0
+      ],
+      "to": [
+        15.52,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            15.376,
+            0.0,
+            15.52,
+            16.0
+          ],
+          "texture": "#txt0",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [
+            15.376,
+            0.0,
+            15.52,
+            16.0
+          ],
+          "texture": "#txt1",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.47999954,
+            0.0,
+            0.6239996,
+            16.0
+          ],
+          "texture": "#txt2",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            15.376,
+            0.0,
+            15.52,
+            16.0
+          ],
+          "texture": "#txt3",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt4"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt5"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 0.0,
+        "rescale": false
+      }
+    }
+  ]
+}
