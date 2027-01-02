@@ -8,6 +8,18 @@ import com.westerosblocks.definition.BlockDefinition;
 import com.westerosblocks.definition.StateDefinition;
 import com.westerosblocks.definition.TextureSet;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -16,7 +28,8 @@ import java.util.Map;
 /**
  * Block types {@code plant} and {@code web}: two crossed planes showing one picture. A
  * {@code layerSensitive} block has eight models per texture set, one for each height it can
- * sit at. The item shows the flat picture.
+ * sit at. A {@code hangingLayer} block has one hand-made model and seven lowered copies of it.
+ * The item shows the flat picture.
  */
 public final class CrossGenerator implements BlockGenerator {
     /** The {@code layers} value of each model group: the first, unnamed group is the full height. */
@@ -24,6 +37,10 @@ public final class CrossGenerator implements BlockGenerator {
 
     @Override
     public void generate(BlockDefinition block, Assets assets) {
+        if (block.options().hangingLayer()) {
+            hangingLayers(block, assets);
+            return;
+        }
         boolean layered = block.options().layerSensitive();
         boolean manyStates = block.states().size() > 1;
         int rotations = block.options().rotateRandom() ? 4 : 1;
@@ -58,6 +75,60 @@ public final class CrossGenerator implements BlockGenerator {
         }
         assets.model(Assets.itemModelId(block), "minecraft:item/generated", Map.of("layer0", Assets.textureId(icon)));
         assets.blockItem(block, Assets.itemModelId(block));
+    }
+
+    /**
+     * A hanging plant: one hand-made model, drawn 2 pixels lower for each step of {@code layer}.
+     * Layer 0 is the hand-made model itself; the others are copies of it with the heights moved.
+     */
+    private static void hangingLayers(BlockDefinition block, Assets assets) {
+        StateDefinition state = block.states().getFirst();
+        String name = block.states().size() > 1 ? state.id() : "base";
+        String handMade = Assets.NAMESPACE + ":block/custom/" + block.name() + "/" + name + "_v1";
+        Map<String, List<Variant>> variants = new LinkedHashMap<>();
+        variants.put("layer=0", List.of(new Variant(handMade, 0, 0, false, 1)));
+        for (int layer = 1; layer <= 7; layer++) {
+            String lowered = Assets.modelId(block, "layer" + layer + "_v1");
+            assets.model(lowered, lowered(handMade, 2 * layer));
+            variants.put("layer=" + layer, List.of(new Variant(lowered, 0, 0, false, 1)));
+        }
+        assets.blockstate(block, variants);
+        assets.model(Assets.itemModelId(block), "minecraft:item/generated",
+                Map.of("layer0", Assets.textureId(sets(state).getFirst().textures().getFirst())));
+        assets.blockItem(block, Assets.itemModelId(block));
+    }
+
+    /** The hand-made model {@code id} with every element moved down by {@code pixels}. */
+    private static JsonObject lowered(String id, int pixels) {
+        String path = "/assets/" + id.replace(":", "/models/") + ".json";
+        JsonObject source;
+        try (InputStream in = CrossGenerator.class.getResourceAsStream(path)) {
+            if (in == null) {
+                throw new IllegalStateException("No hand-made model at " + path);
+            }
+            source = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        JsonObject model = new JsonObject();
+        for (String key : List.of("parent", "ambientocclusion", "textures", "elements")) {
+            if (source.has(key)) {
+                model.add(key, source.get(key));
+            }
+        }
+        for (JsonElement entry : model.getAsJsonArray("elements")) {
+            JsonObject element = entry.getAsJsonObject();
+            lower(element.getAsJsonArray("from"), pixels);
+            lower(element.getAsJsonArray("to"), pixels);
+            if (element.has("rotation")) {
+                lower(element.getAsJsonObject("rotation").getAsJsonArray("origin"), pixels);
+            }
+        }
+        return model;
+    }
+
+    private static void lower(JsonArray point, int pixels) {
+        point.set(1, new JsonPrimitive(point.get(1).getAsBigDecimal().subtract(BigDecimal.valueOf(pixels))));
     }
 
     private static String stateName(BlockDefinition block, StateDefinition state, int group) {

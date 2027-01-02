@@ -1,5 +1,9 @@
 package com.westerosblocks.platform;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import java.util.ServiceLoader;
 import java.util.List;
 import java.util.function.Function;
@@ -59,6 +63,12 @@ public interface Platform {
 
     /** Adds items to the end of one of the game's own creative tabs. */
     void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<List<Item>> items);
+
+    /**
+     * Asks the loader's "a player used a block" listeners, as a real click does, so a mod that
+     * protects an area can refuse. False means one of them refused.
+     */
+    boolean mayUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit);
 
     /** True in a development run, false in a game a player starts. */
     boolean isDevelopment();

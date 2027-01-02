@@ -1,0 +1,173 @@
+{
+  "textures": {
+    "0": "westerosblocks:block/web_block/dusk_rose",
+    "1": "westerosblocks:block/web_block/dusk_rose_2",
+    "particle": "westerosblocks:block/web_block/dusk_rose"
+  },
+  "elements": [
+    {
+      "from": [
+        7.65393,
+        -2,
+        0.23785
+      ],
+      "to": [
+        7.65393,
+        14,
+        16.23785
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          3.39402,
+          7.91504
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.19487,
+        -2,
+        7.99799
+      ],
+      "to": [
+        15.80513,
+        14,
+        7.99799
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          3.39402,
+          7.91504
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        7.80447,
+        -2,
+        0.04433
+      ],
+      "to": [
+        7.80447,
+        14,
+        16.04433
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          3.39402,
+          7.91504
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.04433,
+        -2,
+        7.80447
+      ],
+      "to": [
+        15.95567,
+        14,
+        7.80447
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          7.69113,
+          3.39402,
+          7.91504
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

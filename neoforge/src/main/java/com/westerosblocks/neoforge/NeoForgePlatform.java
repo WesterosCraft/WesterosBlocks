@@ -1,5 +1,10 @@
 package com.westerosblocks.neoforge;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.CommonHooks;
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.platform.Platform;
 import java.util.List;
@@ -86,6 +91,11 @@ public final class NeoForgePlatform implements Platform {
         for (Supplier<List<Item>> items : TAB_ADDITIONS.getOrDefault(event.getTabKey(), List.of())) {
             items.get().forEach(event::accept);
         }
+    }
+
+    @Override
+    public boolean mayUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
+        return !CommonHooks.onRightClickBlock(player, hand, hit.getBlockPos(), hit).isCanceled();
     }
 
     @Override

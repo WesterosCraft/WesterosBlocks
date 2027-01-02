@@ -5,6 +5,7 @@ import com.westerosblocks.definition.Companions;
 import com.westerosblocks.definition.Definitions;
 import com.westerosblocks.platform.Platform;
 import com.westerosblocks.CreativeTabs;
+import com.westerosblocks.item.HangingPlantItem;
 import com.westerosblocks.item.WbBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -45,7 +46,9 @@ public final class ModBlocks {
             Supplier<Block> block = Platform.INSTANCE.registerBlock(def.name(),
                     properties -> type.factory().create(def, properties), settings);
             Platform.INSTANCE.registerItem(def.name(),
-                    properties -> new WbBlockItem(block.get(), def, properties),
+                    properties -> def.options().hangingLayer()
+                            ? new HangingPlantItem(block.get(), def, properties)
+                            : new WbBlockItem(block.get(), def, properties),
                     new Item.Properties().useBlockDescriptionPrefix());
             BLOCKS.put(def.name(), block);
             if (type.blockEntity() != null) {

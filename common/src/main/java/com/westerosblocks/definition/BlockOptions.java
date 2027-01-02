@@ -20,6 +20,7 @@ public final class BlockOptions {
     Boolean locked;
     Boolean alwaysOn;
     Boolean noInWeb;
+    Boolean hangingLayer;
     Boolean noClimb;
     Boolean toggleOnUse;
     Boolean layerSensitive;
@@ -56,6 +57,7 @@ public final class BlockOptions {
         locked = other.locked;
         alwaysOn = other.alwaysOn;
         noInWeb = other.noInWeb;
+        hangingLayer = other.hangingLayer;
         noClimb = other.noClimb;
         toggleOnUse = other.toggleOnUse;
         layerSensitive = other.layerSensitive;
@@ -92,6 +94,7 @@ public final class BlockOptions {
     public boolean locked() { return on(locked); }
     public boolean alwaysOn() { return on(alwaysOn); }
     public boolean noInWeb() { return on(noInWeb); }
+    public boolean hangingLayer() { return on(hangingLayer); }
     public boolean noClimb() { return on(noClimb); }
     public boolean toggleOnUse() { return on(toggleOnUse); }
     public boolean layerSensitive() { return on(layerSensitive); }

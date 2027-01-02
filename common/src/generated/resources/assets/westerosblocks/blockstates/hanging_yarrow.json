@@ -1,7 +1,28 @@
 {
   "variants": {
-    "": {
+    "layer=0": {
       "model": "westerosblocks:block/custom/hanging_yarrow/base_v1"
+    },
+    "layer=1": {
+      "model": "westerosblocks:block/hanging_yarrow/layer1_v1"
+    },
+    "layer=2": {
+      "model": "westerosblocks:block/hanging_yarrow/layer2_v1"
+    },
+    "layer=3": {
+      "model": "westerosblocks:block/hanging_yarrow/layer3_v1"
+    },
+    "layer=4": {
+      "model": "westerosblocks:block/hanging_yarrow/layer4_v1"
+    },
+    "layer=5": {
+      "model": "westerosblocks:block/hanging_yarrow/layer5_v1"
+    },
+    "layer=6": {
+      "model": "westerosblocks:block/hanging_yarrow/layer6_v1"
+    },
+    "layer=7": {
+      "model": "westerosblocks:block/hanging_yarrow/layer7_v1"
     }
   }
 }

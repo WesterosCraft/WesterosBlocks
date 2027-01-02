@@ -50,4 +50,14 @@ public final class WesterosBlocksGameTests {
     public void ropeItemStringsARope(GameTestHelper helper) {
         BlockTests.ALL.get("rope_item_strings_a_rope").accept(helper);
     }
+
+    @GameTest(maxTicks = 200)
+    public void hangingPlantHangsFromARope(GameTestHelper helper) {
+        BlockTests.ALL.get("hanging_plant_hangs_from_a_rope").accept(helper);
+    }
+
+    @GameTest(maxTicks = 200)
+    public void ropeFollowsAMoveAndATurn(GameTestHelper helper) {
+        BlockTests.ALL.get("rope_follows_a_move_and_a_turn").accept(helper);
+    }
 }

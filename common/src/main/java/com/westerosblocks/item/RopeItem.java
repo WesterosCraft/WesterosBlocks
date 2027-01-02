@@ -8,11 +8,11 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -26,11 +26,12 @@ import java.util.function.Consumer;
 
 /**
  * Strings a rope between two points: use it on one block, then on another. The first point is
- * kept on the item until the second is chosen. Sneaking and using it on a block a rope hangs
- * from changes how tight that rope is.
+ * kept on the item until the second is chosen; sneaking and using the item on the air forgets
+ * it. Sneaking and using it on a block a rope hangs from changes how tight that rope is.
  */
 public class RopeItem extends Item {
     private static final String START = "RopeStartPos";
+    private static final String START_WORLD = "RopeWorld";
     private static final String START_X = "RopeSOx";
     private static final String START_Y = "RopeSOy";
     private static final String START_Z = "RopeSOz";
@@ -43,21 +44,14 @@ public class RopeItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         if (level.isClientSide()) {
-            return InteractionResult.PASS;
+            return InteractionResult.SUCCESS;
         }
         ItemStack stack = context.getItemInHand();
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
 
-        if (player != null && player.isUsingItem() && player.getUseItem().is(Items.SHEARS)) {
-            RopeEntity rope = ropeAt(level, pos);
-            if (rope != null) {
-                rope.cycleVariant();
-            }
-            return tell(player, rope != null, rope != null ? "Rope style toggled." : "No rope found on this anchor.");
-        }
         if (player != null && player.isShiftKeyDown()) {
-            RopeEntity rope = ropeAt(level, pos);
+            RopeEntity rope = ropeAt(level, pos, context.getClickLocation());
             if (rope != null) {
                 rope.cycleTension();
             }
@@ -68,7 +62,12 @@ public class RopeItem extends Item {
         Vec3 offset = onSurface(level, pos, context.getClickLocation(), context.getClickedFace())
                 .subtract(Vec3.atLowerCornerOf(pos));
         CompoundTag data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if (!data.contains(START)) {
+        String world = level.dimension().identifier().toString();
+        // A first point from another world is replaced by this one
+        boolean hasStart = data.contains(START)
+                && (!data.contains(START_WORLD) || data.getStringOr(START_WORLD, "").equals(world));
+        if (!hasStart) {
+            data.putString(START_WORLD, world);
             data.putLong(START, pos.asLong());
             data.putFloat(START_X, (float) offset.x);
             data.putFloat(START_Y, (float) offset.y);
@@ -84,8 +83,35 @@ public class RopeItem extends Item {
             return tell(player, false, "Pick a different second point.");
         }
         level.addFreshEntity(new RopeEntity(level, start, startOffset, pos, offset));
-        stack.remove(DataComponents.CUSTOM_DATA);
+        forgetStart(stack);
         return tell(player, true, "Rope connected!");
+    }
+
+    /** Sneaking and using the item on the air forgets the first point. */
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isShiftKeyDown()
+                || !stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains(START)) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
+            forgetStart(stack);
+            player.sendOverlayMessage(Component.literal("Point 1 cleared."));
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    private static void forgetStart(ItemStack stack) {
+        CompoundTag data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        for (String key : new String[] {START, START_WORLD, START_X, START_Y, START_Z}) {
+            data.remove(key);
+        }
+        if (data.isEmpty()) {
+            stack.remove(DataComponents.CUSTOM_DATA);
+        } else {
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+        }
     }
 
     private static InteractionResult tell(Player player, boolean worked, String message) {
@@ -98,9 +124,12 @@ public class RopeItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> lines, TooltipFlag flag) {
-        lines.accept(Component.literal("Right-click rope: toggle tension").withStyle(ChatFormatting.GRAY));
+        lines.accept(Component.literal("Right-click rope, or sneak + right-click its end: change tension")
+                .withStyle(ChatFormatting.GRAY));
         lines.accept(Component.literal("Empty hand on rope: cycle between rope and chain")
                 .withStyle(ChatFormatting.GRAY));
+        lines.accept(Component.literal("Sneak + right-click rope, or hit it: remove").withStyle(ChatFormatting.GRAY));
+        lines.accept(Component.literal("Sneak + right-click air: cancel point 1").withStyle(ChatFormatting.GRAY));
     }
 
     /**
@@ -139,13 +168,21 @@ public class RopeItem extends Item {
         return best != null ? corner.add(best) : Vec3.atCenterOf(pos);
     }
 
-    /** A rope one of whose ends is on, or right next to, the block at {@code anchor}. */
-    private static RopeEntity ropeAt(Level level, BlockPos anchor) {
-        for (RopeEntity rope : level.getEntitiesOfClass(RopeEntity.class, new AABB(anchor).inflate(6.0))) {
-            if (rope.start().closerThan(anchor, 1.5) || rope.end().closerThan(anchor, 1.5)) {
-                return rope;
+    /** The rope with an end nearest to {@code click}, among ropes that end at or beside {@code anchor}. */
+    private static RopeEntity ropeAt(Level level, BlockPos anchor, Vec3 click) {
+        RopeEntity nearest = null;
+        double best = Double.POSITIVE_INFINITY;
+        for (RopeEntity rope : level.getEntitiesOfClass(RopeEntity.class,
+                new AABB(anchor).inflate(RopeEntity.SEARCH_RANGE))) {
+            if (!rope.start().closerThan(anchor, 1.5) && !rope.end().closerThan(anchor, 1.5)) {
+                continue;
+            }
+            double distance = Math.min(rope.startPoint().distanceToSqr(click), rope.endPoint().distanceToSqr(click));
+            if (distance < best) {
+                best = distance;
+                nearest = rope;
             }
         }
-        return null;
+        return nearest;
     }
 }

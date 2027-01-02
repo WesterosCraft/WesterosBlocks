@@ -1,5 +1,11 @@
 package com.westerosblocks.fabric;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.InteractionResult;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import com.westerosblocks.WesterosBlocks;
 import com.westerosblocks.platform.Platform;
 import java.util.List;
@@ -76,6 +82,11 @@ public final class FabricPlatform implements Platform {
     @Override
     public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<List<Item>> items) {
         CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> items.get().forEach(output::accept));
+    }
+
+    @Override
+    public boolean mayUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
+        return UseBlockCallback.EVENT.invoker().interact(player, level, hand, hit) == InteractionResult.PASS;
     }
 
     @Override

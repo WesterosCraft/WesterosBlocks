@@ -28,7 +28,7 @@ class WorldContractTest {
         long states = contract.blocks().values().stream()
                 .mapToLong(b -> b.properties().values().stream().mapToLong(List::size).reduce(1, (x, y) -> x * y))
                 .sum();
-        assertEquals(586_363, states);
+        assertEquals(586_643, states);
     }
 
     @Test
