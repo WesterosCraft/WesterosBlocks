@@ -32,6 +32,14 @@ public final class Assets {
             return new Variant(model, 0, 0, false, 1);
         }
 
+        public Variant turnedX(int degrees) {
+            return new Variant(model, Math.floorMod(x + degrees, 360), y, uvlock, weight);
+        }
+
+        public Variant uvlocked() {
+            return new Variant(model, x, y, true, weight);
+        }
+
         public Variant turnedY(int degrees) {
             return new Variant(model, x, Math.floorMod(y + degrees, 360), uvlock, weight);
         }
@@ -183,7 +191,15 @@ public final class Assets {
     }
 
     /** One entry of a {@code multipart} blockstate file: the models drawn when every condition holds. */
-    public record Part(Map<String, String> when, List<Variant> apply) {
+    public record Part(Map<String, String> when, List<Map<String, String>> anyOf, List<Variant> apply) {
+        public Part(Map<String, String> when, List<Variant> apply) {
+            this(when, List.of(), apply);
+        }
+
+        /** A part drawn when any one of the condition groups holds. */
+        public static Part anyOf(List<Map<String, String>> groups, List<Variant> apply) {
+            return new Part(Map.of(), groups, apply);
+        }
     }
 
     /** A {@code multipart} blockstate file. A part with no conditions is always drawn. */
@@ -191,7 +207,17 @@ public final class Assets {
         JsonArray array = new JsonArray();
         for (Part part : parts) {
             JsonObject entry = new JsonObject();
-            if (!part.when().isEmpty()) {
+            if (!part.anyOf().isEmpty()) {
+                JsonArray groups = new JsonArray();
+                for (Map<String, String> group : part.anyOf()) {
+                    JsonObject one = new JsonObject();
+                    group.forEach(one::addProperty);
+                    groups.add(one);
+                }
+                JsonObject when = new JsonObject();
+                when.add("OR", groups);
+                entry.add("when", when);
+            } else if (!part.when().isEmpty()) {
                 JsonObject when = new JsonObject();
                 part.when().forEach(when::addProperty);
                 entry.add("when", when);

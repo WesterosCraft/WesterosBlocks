@@ -2,6 +2,14 @@ package com.westerosblocks.block;
 
 import com.westerosblocks.block.entity.WbFurnaceBlockEntity;
 import com.westerosblocks.block.type.WbBeaconBlock;
+import com.westerosblocks.block.type.WbBedBlock;
+import com.westerosblocks.block.type.WbCropBlock;
+import com.westerosblocks.block.type.WbPaneBlock;
+import com.westerosblocks.block.type.WbLadderBlock;
+import com.westerosblocks.block.type.WbOrientedLadderBlock;
+import com.westerosblocks.block.type.WbRailBlock;
+import com.westerosblocks.block.type.WbFireBlock;
+import com.westerosblocks.block.type.WbVinesBlock;
 import com.westerosblocks.block.type.WbBuntingBlock;
 import com.westerosblocks.block.type.WbCeilingBuntingBlock;
 import com.westerosblocks.block.type.WbFlowerbedBlock;
@@ -119,6 +127,14 @@ public final class BlockTypes {
         add("flowerbed", WbFlowerbedBlock::new, WbFlowerbedBlock::settings);
         add("bunting", WbBuntingBlock::new);
         companion("bunting", WbCeilingBuntingBlock::new);
+        add("bed", WbBedBlock::new);
+        add("crop", WbCropBlock::new, WbCropBlock::settings);
+        add("pane", WbPaneBlock::new);
+        add("ladder", WbLadderBlock::new, WbLadderBlock::settings);
+        add("oriented_ladder", WbOrientedLadderBlock::new, WbOrientedLadderBlock::settings);
+        add("rail", WbRailBlock::new, WbRailBlock::settings);
+        add("fire", WbFireBlock::new);
+        add("vines", WbVinesBlock::new);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 

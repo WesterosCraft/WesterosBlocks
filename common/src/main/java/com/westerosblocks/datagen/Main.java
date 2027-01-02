@@ -1,6 +1,14 @@
 package com.westerosblocks.datagen;
 
 import com.westerosblocks.datagen.type.ConnectorGenerator;
+import com.westerosblocks.datagen.type.FireGenerator;
+import com.westerosblocks.datagen.type.RailGenerator;
+import com.westerosblocks.datagen.type.PaneGenerator;
+import com.westerosblocks.datagen.type.BedGenerator;
+import com.westerosblocks.datagen.type.VinesGenerator;
+import com.westerosblocks.datagen.type.OrientedLadderGenerator;
+import com.westerosblocks.datagen.type.LadderGenerator;
+import com.westerosblocks.datagen.type.CropGenerator;
 import com.westerosblocks.datagen.type.CuboidGenerator;
 import com.westerosblocks.datagen.type.CrossGenerator;
 import com.westerosblocks.datagen.type.CuboidFacingGenerator;
@@ -62,6 +70,14 @@ public final class Main {
         GENERATORS.put("furnace", new FurnaceGenerator());
         GENERATORS.put("flowerbed", new FlowerbedGenerator());
         GENERATORS.put("bunting", new BuntingGenerator());
+        GENERATORS.put("crop", new CropGenerator());
+        GENERATORS.put("ladder", new LadderGenerator());
+        GENERATORS.put("oriented_ladder", new OrientedLadderGenerator());
+        GENERATORS.put("vines", new VinesGenerator());
+        GENERATORS.put("bed", new BedGenerator());
+        GENERATORS.put("pane", new PaneGenerator());
+        GENERATORS.put("rail", new RailGenerator());
+        GENERATORS.put("fire", new FireGenerator());
         GENERATORS.put("stair", new StairGenerator());
         GENERATORS.put("wall", new ConnectorGenerator(true));
         GENERATORS.put("fence", new ConnectorGenerator(false));

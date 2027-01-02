@@ -1,0 +1,128 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "up": "false"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/safe_fire/floor0"
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/floor1"
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/safe_fire/side0"
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side1"
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt0"
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt1"
+        }
+      ]
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/safe_fire/side0",
+          "y": 90
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side1",
+          "y": 90
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt0",
+          "y": 90
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt1",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/safe_fire/side0",
+          "y": 180
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side1",
+          "y": 180
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt0",
+          "y": 180
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt1",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/safe_fire/side0",
+          "y": 270
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side1",
+          "y": 270
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt0",
+          "y": 270
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/side_alt1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/safe_fire/up0"
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/up1"
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/up_alt0"
+        },
+        {
+          "model": "westerosblocks:block/safe_fire/up_alt1"
+        }
+      ]
+    }
+  ]
+}

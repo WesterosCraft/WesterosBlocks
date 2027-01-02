@@ -1,0 +1,309 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/post_v1"
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/post_v2"
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/post_v3"
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/post_v4"
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/post_v5"
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/side_v1",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v2",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v3",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v4",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v5",
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/side_v1",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v2",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v3",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v4",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v5",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/side_v1",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v2",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v3",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v4",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v5",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/side_v1",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v2",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v3",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v4",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/side_v5",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v1",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v2",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v3",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v4",
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v5",
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v1",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v2",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v3",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v4",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v5",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v1",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v2",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v3",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v4",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v5",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": [
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v1",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v2",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v3",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v4",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "westerosblocks:block/vertical_net/noside_v5",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    }
+  ]
+}

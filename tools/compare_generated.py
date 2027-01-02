@@ -39,6 +39,9 @@ def blockstate(path):
     if "variants" in data:
         data["variants"] = {",".join(sorted(k.split(","))): no_zero_turns(v)
                             for k, v in data["variants"].items()}
+    if "multipart" in data:
+        for part in data["multipart"]:
+            part["apply"] = no_zero_turns(part["apply"])
     return data
 
 
