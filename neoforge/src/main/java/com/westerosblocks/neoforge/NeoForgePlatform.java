@@ -10,6 +10,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +33,7 @@ public final class NeoForgePlatform implements Platform {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, WesterosBlocks.MOD_ID);
     static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.ENTITY_TYPE, WesterosBlocks.MOD_ID);
+    private static final Map<ResourceKey<CreativeModeTab>, List<Supplier<List<Item>>>> TAB_ADDITIONS = new HashMap<>();
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(WesterosBlocks.MOD_ID);
 
     @Override
@@ -69,6 +74,18 @@ public final class NeoForgePlatform implements Platform {
                 .icon(icon)
                 .displayItems((parameters, output) -> items.get().forEach(output::accept))
                 .build());
+    }
+
+    @Override
+    public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<List<Item>> items) {
+        TAB_ADDITIONS.computeIfAbsent(tab, key -> new ArrayList<>()).add(items);
+    }
+
+    /** Called when the game fills a creative tab. */
+    static void fillTab(BuildCreativeModeTabContentsEvent event) {
+        for (Supplier<List<Item>> items : TAB_ADDITIONS.getOrDefault(event.getTabKey(), List.of())) {
+            items.get().forEach(event::accept);
+        }
     }
 
     @Override

@@ -4,6 +4,8 @@ import com.westerosblocks.block.entity.WbFurnaceBlockEntity;
 import com.westerosblocks.block.type.WbBeaconBlock;
 import com.westerosblocks.block.type.WbBenchBlock;
 import com.westerosblocks.block.type.WbChairBlock;
+import com.westerosblocks.block.type.WbBigDoorBlock;
+import com.westerosblocks.block.entity.WbBigDoorBlockEntity;
 import com.westerosblocks.block.type.WbItemFrameBlock;
 import com.westerosblocks.block.entity.WbItemFrameBlockEntity;
 import com.westerosblocks.block.type.WbArrowSlitBlock;
@@ -165,6 +167,8 @@ public final class BlockTypes {
         add("talldoor", WbTallDoorBlock::new, WbTallDoorBlock::settings);
         add("item-frame", WbItemFrameBlock::new, WbItemFrameBlock::settings);
         blockEntity("item-frame", WbItemFrameBlockEntity::new);
+        add("bigdoor", WbBigDoorBlock::new, WbBigDoorBlock::settings);
+        blockEntity("bigdoor", WbBigDoorBlockEntity::new);
         add("chair", WbChairBlock::new);
         add("bench", WbBenchBlock::new);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);

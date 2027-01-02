@@ -2,6 +2,7 @@ package com.westerosblocks;
 
 import com.westerosblocks.block.ModBlocks;
 import com.westerosblocks.entity.ModEntities;
+import com.westerosblocks.item.ModItems;
 import com.westerosblocks.contract.RegisteredContent;
 import com.westerosblocks.contract.WorldContract;
 import com.westerosblocks.definition.Definitions;
@@ -49,6 +50,7 @@ public final class WesterosBlocks {
         contract = WorldContract.load();
         ModEntities.register();
         ModBlocks.register(definitions);
+        ModItems.register();
         CreativeTabs.register(definitions);
         LOG.info("WesterosBlocks on {}: {} definitions, {} blocks registered", Platform.INSTANCE.name(),
                 definitions.size(), ModBlocks.all().size());

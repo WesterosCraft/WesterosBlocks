@@ -7,6 +7,8 @@ import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
@@ -54,6 +56,9 @@ public interface Platform {
     /** Registers a creative tab. {@code items} is asked each time the game fills the tab. */
     void registerCreativeTab(String name, Component title, Supplier<ItemStack> icon,
             Supplier<List<Item>> items);
+
+    /** Adds items to the end of one of the game's own creative tabs. */
+    void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<List<Item>> items);
 
     /** True in a development run, false in a game a player starts. */
     boolean isDevelopment();

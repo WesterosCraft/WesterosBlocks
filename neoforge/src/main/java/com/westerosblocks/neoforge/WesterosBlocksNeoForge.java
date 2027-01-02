@@ -13,6 +13,7 @@ public final class WesterosBlocksNeoForge {
         NeoForgePlatform.ITEMS.register(modBus);
         NeoForgePlatform.BLOCK_ENTITIES.register(modBus);
         NeoForgePlatform.ENTITIES.register(modBus);
+        modBus.addListener(NeoForgePlatform::fillTab);
         NeoForgePlatform.TABS.register(modBus);
         modBus.addListener(FMLCommonSetupEvent.class, event -> WesterosBlocks.afterRegistration());
     }

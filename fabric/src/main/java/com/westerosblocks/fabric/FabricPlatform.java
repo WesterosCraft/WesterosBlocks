@@ -9,6 +9,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.entity.Entity;
@@ -70,6 +71,11 @@ public final class FabricPlatform implements Platform {
                 .displayItems((parameters, output) -> items.get().forEach(output::accept))
                 .build();
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WesterosBlocks.id(name), tab);
+    }
+
+    @Override
+    public void addToCreativeTab(ResourceKey<CreativeModeTab> tab, Supplier<List<Item>> items) {
+        CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> items.get().forEach(output::accept));
     }
 
     @Override

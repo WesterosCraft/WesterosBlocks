@@ -38,6 +38,7 @@ import com.westerosblocks.datagen.type.LogGenerator;
 import com.westerosblocks.datagen.type.CuboidNsewStackGenerator;
 import com.westerosblocks.datagen.type.SlabGenerator;
 import com.westerosblocks.datagen.type.SolidGenerator;
+import com.westerosblocks.datagen.type.BigDoorGenerator;
 import com.westerosblocks.datagen.type.ItemFrameGenerator;
 import com.westerosblocks.datagen.type.StairGenerator;
 import com.westerosblocks.definition.BlockDefinition;
@@ -58,6 +59,7 @@ public final class Main {
 
     static {
         GENERATORS.put("solid", new SolidGenerator());
+        GENERATORS.put("bigdoor", new BigDoorGenerator());
         GENERATORS.put("item-frame", new ItemFrameGenerator());
         GENERATORS.put("slab", new SlabGenerator());
         GENERATORS.put("cuboid", new CuboidGenerator());

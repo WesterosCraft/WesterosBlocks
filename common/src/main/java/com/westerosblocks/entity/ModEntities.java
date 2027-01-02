@@ -13,7 +13,11 @@ public final class ModEntities {
 
     public static Supplier<EntityType<SeatEntity>> SEAT;
 
+    public static Supplier<EntityType<RopeEntity>> ROPE;
+
     public static void register() {
+        ROPE = Platform.INSTANCE.registerEntity("rope_entity",
+                EntityType.Builder.<RopeEntity>of(RopeEntity::new, MobCategory.MISC).sized(0.5F, 0.5F));
         SEAT = Platform.INSTANCE.registerEntity("chair_entity",
                 EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC)
                         .sized(0.5F, 0.5F)
