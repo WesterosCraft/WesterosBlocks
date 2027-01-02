@@ -1,0 +1,10 @@
+{
+  "parent": "westerosblocks:item/cuboid_nsew_stack_item",
+  "textures": {
+    "particle": "westerosblocks:block/banner/house/uffering/top",
+    "txt1": "westerosblocks:block/banner/house/uffering/top",
+    "txt2": "westerosblocks:block/banner/house/uffering/bottom",
+    "txt5": "westerosblocks:block/banner/house/uffering/top",
+    "txt6": "westerosblocks:block/banner/house/uffering/bottom"
+  }
+}
