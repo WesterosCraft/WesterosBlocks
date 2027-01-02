@@ -172,6 +172,11 @@ public final class Assets {
         output.put("assets/" + NAMESPACE + "/blockstates/" + block.name() + ".json", json);
     }
 
+    /** A model given as finished JSON, for models that carry their own elements. */
+    public void model(String id, JsonObject json) {
+        output.put("assets/" + namespace(id) + "/models/" + path(id) + ".json", json);
+    }
+
     /** One entry of a {@code multipart} blockstate file: the models drawn when every condition holds. */
     public record Part(Map<String, String> when, List<Variant> apply) {
     }

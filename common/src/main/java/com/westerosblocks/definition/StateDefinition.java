@@ -32,5 +32,7 @@ public final class StateDefinition {
     public Box boundingBox() { return boundingBox; }
     public List<Cuboid> cuboids() { return cuboids; }
     public int rotYOffset() { return rotYOffset != null ? rotYOffset : 0; }
+    /** Null when the state names no turn; a model then gets no rotation entry at all. */
+    public Integer rotYOffsetOrNull() { return rotYOffset; }
     public boolean customModel() { return Boolean.TRUE.equals(isCustomModel); }
 }

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "westerosblocks:block/flowstone_hopper/base_v1"
+  }
+}

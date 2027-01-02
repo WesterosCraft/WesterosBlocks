@@ -1,0 +1,96 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "westerosblocks:block/duckweed/top_bottom2",
+    "txt0": "westerosblocks:block/duckweed/top_bottom2",
+    "txt1": "westerosblocks:block/duckweed/top_bottom2",
+    "txt2": "westerosblocks:block/transparent",
+    "txt3": "westerosblocks:block/transparent",
+    "txt4": "westerosblocks:block/transparent",
+    "txt5": "westerosblocks:block/transparent"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.32,
+        0.0
+      ],
+      "to": [
+        16.0,
+        0.464,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt0"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#txt1"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            15.536,
+            16.0,
+            15.68
+          ],
+          "texture": "#txt2",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.536,
+            16.0,
+            15.68
+          ],
+          "texture": "#txt3",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.536,
+            16.0,
+            15.68
+          ],
+          "texture": "#txt4",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.536,
+            16.0,
+            15.68
+          ],
+          "texture": "#txt5",
+          "cullface": "east"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "axis": "y",
+        "angle": 0.0,
+        "rescale": false
+      }
+    }
+  ]
+}
