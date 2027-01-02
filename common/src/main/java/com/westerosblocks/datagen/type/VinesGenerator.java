@@ -6,7 +6,6 @@ import com.westerosblocks.datagen.Assets.Part;
 import com.westerosblocks.datagen.Assets.Variant;
 import com.westerosblocks.datagen.BlockGenerator;
 import com.westerosblocks.definition.BlockDefinition;
-import com.westerosblocks.definition.StateDefinition;
 import com.westerosblocks.definition.TextureSet;
 
 import java.util.ArrayList;

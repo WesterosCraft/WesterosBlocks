@@ -1,0 +1,724 @@
+{
+  "variants": {
+    "east=false,facing=east,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 270
+    },
+    "east=false,facing=east,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 270
+    },
+    "east=false,facing=north,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 180
+    },
+    "east=false,facing=north,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 180
+    },
+    "east=false,facing=south,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left"
+    },
+    "east=false,facing=south,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left"
+    },
+    "east=false,facing=south,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left"
+    },
+    "east=false,facing=south,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left"
+    },
+    "east=false,facing=south,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle"
+    },
+    "east=false,facing=south,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle"
+    },
+    "east=false,facing=south,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle"
+    },
+    "east=false,facing=south,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle"
+    },
+    "east=false,facing=south,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right"
+    },
+    "east=false,facing=south,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right"
+    },
+    "east=false,facing=south,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right"
+    },
+    "east=false,facing=south,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right"
+    },
+    "east=false,facing=south,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left"
+    },
+    "east=false,facing=south,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left"
+    },
+    "east=false,facing=south,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left"
+    },
+    "east=false,facing=south,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left"
+    },
+    "east=false,facing=south,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle"
+    },
+    "east=false,facing=south,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle"
+    },
+    "east=false,facing=south,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle"
+    },
+    "east=false,facing=south,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle"
+    },
+    "east=false,facing=south,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right"
+    },
+    "east=false,facing=south,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right"
+    },
+    "east=false,facing=south,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right"
+    },
+    "east=false,facing=south,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right"
+    },
+    "east=false,facing=west,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 90
+    },
+    "east=false,facing=west,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 90
+    },
+    "east=true,facing=east,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 270
+    },
+    "east=true,facing=east,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 270
+    },
+    "east=true,facing=north,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 180
+    },
+    "east=true,facing=north,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 180
+    },
+    "east=true,facing=south,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left"
+    },
+    "east=true,facing=south,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left"
+    },
+    "east=true,facing=south,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left"
+    },
+    "east=true,facing=south,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left"
+    },
+    "east=true,facing=south,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle"
+    },
+    "east=true,facing=south,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle"
+    },
+    "east=true,facing=south,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle"
+    },
+    "east=true,facing=south,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle"
+    },
+    "east=true,facing=south,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right"
+    },
+    "east=true,facing=south,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right"
+    },
+    "east=true,facing=south,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right"
+    },
+    "east=true,facing=south,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right"
+    },
+    "east=true,facing=south,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left"
+    },
+    "east=true,facing=south,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left"
+    },
+    "east=true,facing=south,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left"
+    },
+    "east=true,facing=south,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left"
+    },
+    "east=true,facing=south,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle"
+    },
+    "east=true,facing=south,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle"
+    },
+    "east=true,facing=south,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle"
+    },
+    "east=true,facing=south,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle"
+    },
+    "east=true,facing=south,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right"
+    },
+    "east=true,facing=south,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right"
+    },
+    "east=true,facing=south,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right"
+    },
+    "east=true,facing=south,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right"
+    },
+    "east=true,facing=west,north=false,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/single_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=false,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/right_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=left,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_left",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=middle,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_middle",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=false,west=false": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=false,west=true": {
+      "model": "westerosblocks:block/northern_bench/left_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=true,west=false": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 90
+    },
+    "east=true,facing=west,north=true,offset=right,south=true,west=true": {
+      "model": "westerosblocks:block/northern_bench/middle_right",
+      "y": 90
+    }
+  }
+}

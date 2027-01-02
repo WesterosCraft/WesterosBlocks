@@ -1,6 +1,5 @@
 package com.westerosblocks.block.type;
 
-import com.westerosblocks.block.BlockSettings;
 import com.westerosblocks.definition.BlockDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffects;

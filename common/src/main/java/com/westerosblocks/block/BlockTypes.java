@@ -2,6 +2,14 @@ package com.westerosblocks.block;
 
 import com.westerosblocks.block.entity.WbFurnaceBlockEntity;
 import com.westerosblocks.block.type.WbBeaconBlock;
+import com.westerosblocks.block.type.WbMountedBlock;
+import com.westerosblocks.block.type.WbMountedSlabBlock;
+import com.westerosblocks.block.type.WbFanBlock;
+import com.westerosblocks.block.type.WbWallFanBlock;
+import com.westerosblocks.block.type.WbTorchBlock;
+import com.westerosblocks.block.type.WbWallTorchBlock;
+import com.westerosblocks.block.type.WbParticleBlock;
+import com.westerosblocks.block.type.WbTableBlock;
 import com.westerosblocks.block.type.WbBedBlock;
 import com.westerosblocks.block.type.WbCropBlock;
 import com.westerosblocks.block.type.WbPaneBlock;
@@ -135,6 +143,14 @@ public final class BlockTypes {
         add("rail", WbRailBlock::new, WbRailBlock::settings);
         add("fire", WbFireBlock::new);
         add("vines", WbVinesBlock::new);
+        add("mounted", WbMountedBlock::new);
+        add("mounted_slab", WbMountedSlabBlock::new);
+        add("fan", WbFanBlock::new);
+        companion("fan", WbWallFanBlock::new);
+        add("torch", WbTorchBlock::new);
+        companion("torch", WbWallTorchBlock::new);
+        add("particle", WbParticleBlock::new, WbParticleBlock::settings);
+        add("table", WbTableBlock::new);
         add("cuboid-nsew-stack", WbCuboidNsewStackBlock::new, WbCuboidNsewStackBlock::settings);
     }
 

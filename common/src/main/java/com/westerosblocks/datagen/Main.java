@@ -1,6 +1,12 @@
 package com.westerosblocks.datagen;
 
 import com.westerosblocks.datagen.type.ConnectorGenerator;
+import com.westerosblocks.datagen.type.RowGenerator;
+import com.westerosblocks.datagen.type.ParticleGenerator;
+import com.westerosblocks.datagen.type.TorchGenerator;
+import com.westerosblocks.datagen.type.FanGenerator;
+import com.westerosblocks.datagen.type.MountedSlabGenerator;
+import com.westerosblocks.datagen.type.MountedGenerator;
 import com.westerosblocks.datagen.type.FireGenerator;
 import com.westerosblocks.datagen.type.RailGenerator;
 import com.westerosblocks.datagen.type.PaneGenerator;
@@ -78,6 +84,13 @@ public final class Main {
         GENERATORS.put("pane", new PaneGenerator());
         GENERATORS.put("rail", new RailGenerator());
         GENERATORS.put("fire", new FireGenerator());
+        GENERATORS.put("mounted", new MountedGenerator());
+        GENERATORS.put("mounted_slab", new MountedSlabGenerator());
+        GENERATORS.put("fan", new FanGenerator());
+        GENERATORS.put("torch", new TorchGenerator());
+        GENERATORS.put("particle", new ParticleGenerator());
+        GENERATORS.put("table", RowGenerator.table());
+        GENERATORS.put("bench", RowGenerator.bench());
         GENERATORS.put("stair", new StairGenerator());
         GENERATORS.put("wall", new ConnectorGenerator(true));
         GENERATORS.put("fence", new ConnectorGenerator(false));
