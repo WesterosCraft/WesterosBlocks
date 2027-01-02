@@ -7556,6 +7556,9 @@ broom_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=
   [2 states #4528a57d] opacity=0 collision=[0,0,0..0.03125,1,1]
   [2 states #7eb8ea4e] opacity=1 collision=[0,0,0..1,1,0.03125]
   [2 states #00811b8f] opacity=0 collision=[0,0,0..1,1,0.03125]
+broom_block class=WCCuboidNSEWBlock states=8 resistance=5.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/broom_block item=westerosblocks:broom_block light=0 hardness=5.0 toolRequired=false opaque=false mapColor=48 sound=wood piston=NORMAL replaceable=false randomTicks=false solid=false blocksMovement=false collision=[0,0,0..1,0.0625,1] outline=same
+  [4 states #e233d17c] opacity=1
+  [4 states #689368c3] opacity=0
 brown_banner class=WCCuboidNSEWStackBlock states=16 resistance=0.0 slipperiness=0.6 velocity=1.0 jump=1.0 loot=westerosblocks:blocks/brown_banner item=westerosblocks:brown_banner light=0 hardness=1.0 toolRequired=false opaque=false mapColor=51 sound=wool piston=NORMAL replaceable=false randomTicks=false solid=true blocksMovement=true outline=same
   [2 states #5c19235b] opacity=1 collision=[0.96875,0,0..1,1,1]
   [2 states #9a121c7f] opacity=0 collision=[0.96875,0,0..1,1,1]
